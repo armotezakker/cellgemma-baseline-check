@@ -1,0 +1,17 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "baselinefirst"
+version = "0.1.0"
+description = "Simple baselines and honest metrics for perturbation-response prediction"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26", "scipy>=1.11", "pandas>=2.0"]
+
+[project.optional-dependencies]
+data = ["h5py>=3.10", "fsspec", "aiohttp", "requests"]
+dev = ["pytest"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/baselinefirst"]
