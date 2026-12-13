@@ -27,6 +27,7 @@ import glob
 import json
 import pathlib
 import struct
+import zlib
 
 import numpy as np
 import pandas as pd
@@ -128,6 +129,38 @@ def checks(text, gene_to_idx):
     }
 
 
+def merge_extra(recs, folder):
+    """Join output 1 (a single-output run) with extra single outputs of the same prompt into one record per gene.
+    Every output must have the same prompt, controls and settings, and a seed of its own."""
+    extra = {}
+    for f in folder.glob("*__s*.json"):
+        r = json.loads(f.read_text())
+        extra.setdefault(r["name"], []).append(r)
+    want = max(len(v) for v in extra.values()) if extra else 0
+    out = []
+    for r in recs:
+        ex = sorted(extra.get(r["name"], []), key=lambda e: e["sample_index"])
+        if len(ex) < want:
+            print(f"{r['name']}: {len(ex)} of {want} extra outputs, left out")
+            continue
+        assert r.get("n_samples", 1) == 1 and "texts" not in r, f"{r['name']}: output 1 must be a single output"
+        assert [e["sample_index"] for e in ex] == list(range(2, 2 + want)), f"{r['name']}: sample numbers"
+        for e in ex:
+            for k in ("prompt_sha256", "ctrl_idx", "prior", "settings", "stage"):
+                assert e[k] == r.get(k, "global" if k == "prior" else None), f"{r['name']} output {e['sample_index']}: {k} differs"
+        seeds = [zlib.crc32(r["name"].encode())] + [e["seed"] for e in ex]
+        assert len(set(seeds)) == len(seeds), f"{r['name']}: repeated seed"
+        all_ = [r] + ex
+        out.append({**r, "n_samples": len(all_), "texts": [x["text"] for x in all_],
+                    "n_new_tokens_each": [x["n_new_tokens"] for x in all_],
+                    "stopped_each": [x["stopped_by_itself"] for x in all_],
+                    "n_new_tokens": max(x["n_new_tokens"] for x in all_),
+                    "stopped_by_itself": all(x["stopped_by_itself"] for x in all_), "seeds": seeds})
+    assert out, "no gene has all its extra outputs"
+    print(f"merged: {len(out)} genes x {1 + want} outputs (output 1 from the single-output run)")
+    return out
+
+
 def find_decoder():
     hits = glob.glob(str(pathlib.Path.home() / ".cache/huggingface/hub/models--google--cellgemma-e4b/snapshots/*/decoders/vcc"))
     if not hits:
@@ -143,6 +176,9 @@ def main():
     ap.add_argument("--out", default=str(ROOT / "data/processed"))
     ap.add_argument("--checks", default=str(ROOT / "results"))
     ap.add_argument("--status", default="preliminary", help="added to the checks file name until the setup is settled")
+    ap.add_argument("--extra", default=None,
+                    help="folder of extra single outputs (GENE__s2.json, ...) from the notebook's EXTRA_SAMPLES mode: "
+                         "they join output 1 from OUTPUTS, and only genes with every extra output are kept")
     a = ap.parse_args()
 
     inputs = np.load(ROOT / "data/processed/cellgemma_vcc_inputs.npz")
@@ -156,6 +192,8 @@ def main():
 
     recs = sorted((json.loads(p.read_text()) for p in pathlib.Path(a.outputs).glob("*.json")),
                   key=lambda r: (r["stage"] != "pilot", r["name"]))
+    if a.extra:
+        recs = merge_extra(recs, pathlib.Path(a.extra))
     modes = {r["mode"] for r in recs}
     assert len(modes) == 1, f"mixed precision modes: {modes}"
     mode = modes.pop()
