@@ -25,8 +25,13 @@ Split by status (descriptive only; the groups are different genes), Pearson Δ a
 | Mean shift in prompt | 0.171 | 0.173 |
 | Linear | 0.233 | 0.203 |
 
-## List quality falls with length
-Checks on the full text of each output (`..._output_checks.csv`, made by `scripts/rebuild_cellgemma_predictions.py`):
+## List quality along the list (1 sample, preliminary): clear with the global prompt, not shown with the cell prompt
+This section describes the lists CellGemma wrote in **our** runs (1 sampled list per knockdown). The clear decline in
+sign accuracy is a finding about the **global prompt**. It is not shown for the cell prompt, so it should not be read as
+how CellGemma behaves in general.
+
+**Global prompt, 1 sample (100 test genes).** From the full text of each output (`..._output_checks.csv`, made by
+`scripts/rebuild_cellgemma_predictions.py`):
 - **No loops.** No run of 10 consecutive words appears twice in any output.
 - **More repeats later in the list.** In cut-off outputs, the share of genes already listed earlier rises from 5% in the
   first quarter of the list to 26% in the last quarter (complete outputs: 4% to 11%).
@@ -34,16 +39,35 @@ Checks on the full text of each output (`..._output_checks.csv`, made by `script
   prompt's control profile rises from 9% in the first quarter to 28% in the last.
 - **Signs drift towards chance.** Among listed genes that truly changed (FDR < 0.05), the + or − is right 65% of the time in
   the first quarter of cut-off outputs and 53% in the last.
-- **Decoder sign flips.** About 42% of listed genes get a decoded change of the opposite sign to their + or −, in both
-  cut-off and complete outputs. A community rerun reports 41.7% on VCC, so this comes from the released decoder.
 - Cut-off outputs list a median of about 3,900 genes; complete ones about 2,200.
-- **Measure position as a share of each list.** Binning by absolute position (gene 1-250, 251-500, ...) is misleading:
-  short lists drop out, so later bins hold only the knockdowns with long lists. On the 20-gene cell-prompt run this
-  made sign accuracy seem to *rise* along the list (from 58% to 72%), only because the long lists came from easy
-  knockdowns (MED15, TSFM). Binned by tenths of each list, both prompts fall: global 72% to 59%, cell 65% to 63%
-  (cell: 20 lists, wide interval). `figures/fig2_list_quality` uses tenths.
 - In the most typical global-prompt list (CYFIP1, picked by rule), sign accuracy over the last 100 truly changed genes
-  falls from about 90% at the start to chance by gene 2,500 (`figures/fig3_list_animation`).
+  falls from about 90% at the start to chance by gene 2,500 (`figures/fig3_list_animation_global`).
+
+**Both prompts, first to last tenth of each list** (`figures/fig2_list_quality`, numbers in
+`figures/fig2_list_quality_change.csv`; 95% intervals resample whole lists):
+
+| Change, first to last tenth | Global, 100 lists | Global, same 20 genes | Cell, 20 lists |
+|---|---|---|---|
+| Sign right (truly changed genes) | **−14 points [−19, −8]** | −8 [−28, +9] | −2 [−19, +17] |
+| Already listed earlier | +24 [+23, +26] | +23 [+21, +26] | +18 [+11, +28] |
+| Not expressed in the control cells | +23 [+21, +25] | +24 [+20, +28] | +15 [+9, +20] |
+
+- **Sign accuracy:** a clear decline with the global prompt over 100 lists. With the cell prompt it changes little
+  (65% to 63%). But with only 20 lists the intervals are wide: on the same 20 genes the global decline is not clear
+  either, so we cannot yet say the prompts differ here.
+- **Repeats and unexpressed genes:** these rise clearly with **both** prompts, a little less with the cell prompt.
+  Cell-prompt lists are also shorter (median 2,525 genes against 3,913).
+- In CYFIP1 with the cell prompt, the list stops by itself at 2,372 genes, and the last 100 truly changed genes are about
+  65% right at the end (`figures/fig3_list_animation_cell`; side by side with the global list in
+  `figures/fig3_list_animation_side_by_side`). One gene and one sample: an illustration, not evidence.
+
+**Decoder sign flips (both prompts).** About 42% of listed genes get a decoded change of the opposite sign to their + or −,
+in cut-off and complete outputs alike. A community rerun reports 41.7% on VCC, so this comes from the released decoder.
+
+**Method note: measure position as a share of each list.** Binning by absolute position (gene 1–250, 251–500, ...) is
+misleading: short lists drop out, so later bins hold only the knockdowns with long lists. On the 20-gene cell-prompt run
+this made sign accuracy seem to *rise* along the list (from 58% to 72%), only because the long lists came from easy
+knockdowns (MED15, TSFM). Figure 2 uses tenths of each list, so every list counts in every bin.
 
 ## Cell prompt vs global prompt, 1 sample, preliminary (same 20 test genes)
 Rerun of 20 test genes (fixed list, crc32 seed "cell_prompt_rerun_v1") with the "cell line" wording plus

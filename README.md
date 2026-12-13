@@ -44,9 +44,11 @@ Secrets (`HF_TOKEN`); never write it in the notebook.
 1. `fig1_pearson_delta`: Pearson Δ (all genes) with 95% intervals for every method, on all 100 test genes and on the
    10 averaging-test genes (same genes in every row). The 4-output average fills in once its results are scored.
 2. `fig2_list_quality`: sign accuracy, repeats and unexpressed genes along the generated list (tenths of each list).
-3. `fig3_list_animation` (MP4 and GIF, 15 s): the most typical global-prompt list appearing gene by gene.
+3. `fig3_list_animation_{global,cell,side_by_side}` (MP4 and GIF, 15 s): one generated list appearing gene by gene,
+   coloured by right or wrong sign. The gene is picked by rule (the most typical list); both prompts pick CYFIP1.
 
-All figures are labelled preliminary.
+All figures are labelled preliminary, with the prompt wording and samples per knockdown in the caption. The clear
+decline along the list is a global-prompt finding; see `results/NOTES.md`.
 
 ## Is the comparison fair?
 On VCC, every method is scored on the same genes, against the same truth, from the same control cells:

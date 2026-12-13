@@ -67,9 +67,11 @@ A running list. Add to it whenever something could change how a result should be
     genes, against 16 of the same 20 with the "global" prompt, so the prompt text looks like the main cause. That rerun
     changes the wording and the Cell name line at once, so the drop cannot be put down to one of the two. Its scores did not
     clearly differ from the global prompt's (see `results/NOTES.md`).
-    The long lists do not loop (no run of 10 words appears twice in any output), but they get worse as they go on: in cut-off
-    lists, repeated genes rise from 5% of the first quarter to 26% of the last, genes not expressed in the cell become more
-    common, and the sign is right for truly changed genes about 65% of the time at the start and 53% at the end.
+    With the global prompt, the long lists do not loop (no run of 10 words appears twice in any output), but they get worse
+    as they go on: in cut-off lists, repeated genes rise from 5% of the first quarter to 26% of the last, genes not expressed in the cell become more
+    common, and the sign is right for truly changed genes about 65% of the time at the start and 53% at the end. With the
+    cell prompt (20 lists), repeats and unexpressed genes also rise, but sign accuracy changes little; 20 lists are too
+    few to say whether the prompts differ in this (`results/NOTES.md`).
 23. **Prompt wording for VCC is not stated in the report.** The model card's knockdown example uses the "global mean" wording.
     The report's Table M.2 assigns the "cell line mean" wording to unseen perturbations, which is what VCC tests, and the
     community rerun used that. VCC has one cell line, so the mean is the same, but the wording and one decoder input differ.

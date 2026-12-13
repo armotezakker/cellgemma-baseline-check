@@ -1,12 +1,13 @@
 """Release figures for the CellGemma VCC check. All labelled preliminary until the setup is settled.
 
     python scripts/make_figures.py all            # or: main | quality | animation
-    python scripts/make_figures.py animation --run cell --gene TSFM
+    python scripts/make_figures.py animation --run side_by_side --gene TSFM
 
 Writes to figures/:
   fig1_pearson_delta.{pdf,svg,png} + _data.csv   dot chart, 95% intervals, every method
   fig2_list_quality.{pdf,svg,png}  + _data.csv   list quality vs position in the generated list
-  fig3_list_animation.{mp4,gif}    + _data.csv   one generated list appearing gene by gene
+  fig3_list_animation_{global,cell,side_by_side}.{mp4,gif} + _data.csv
+                                                 one generated list appearing gene by gene (15 s)
 
 Inputs are the results/*.csv files and the raw notebook outputs under data/kaggle_output*/. The 4-sample
 averaging run is picked up as soon as its per-gene results exist; until then its rows say "pending".
@@ -117,8 +118,8 @@ def figure1():
     D = fig1_values()
     FIG.mkdir(exist_ok=True)
     D.to_csv(FIG / "fig1_pearson_delta_data.csv", index=False)
-    fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.5), sharey=True, gridspec_kw=dict(wspace=0.08))
-    fig.subplots_adjust(left=0.29, right=0.98, top=0.9, bottom=0.3)
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.65), sharey=True, gridspec_kw=dict(wspace=0.08))
+    fig.subplots_adjust(left=0.29, right=0.98, top=0.9, bottom=0.33)
     y = np.arange(len(ROWS))[::-1]
     for ax, (panel, d) in zip(axes, D.groupby("panel", sort=False)):
         ax.axvline(0, color=INK2, lw=0.6, zorder=1)
@@ -139,16 +140,18 @@ def figure1():
         title = {"all 100 test genes": "All 100 VCC test genes",
                  "10 averaging-test genes": "Same 10 averaging-test genes in every row"}[panel]
         ax.set_title(title, loc="left", fontweight="bold")
-    fig.supxlabel("Pearson Δ, all genes (mean over test knockdowns, 95% interval)", x=0.635, y=0.19, fontsize=8)
+    fig.supxlabel("Pearson Δ, all genes (mean over test knockdowns, 95% interval)", x=0.635, y=0.215, fontsize=8)
     axes[0].set_yticks(y, [lab for _, lab, _ in ROWS])
     for t, (_, _, kind) in zip(axes[0].get_yticklabels(), ROWS):
         t.set_color(CG if kind == "cg" else INK)
     axes[0].set_ylim(-0.6, len(ROWS) - 0.4)
-    fig.text(0.01, 0.105,
-             "PRELIMINARY. Pearson correlation between predicted and observed expression change over all measured genes, "
-             "per VCC test knockdown;\n"
-             "dot = mean over knockdowns, line = 95% bootstrap interval. CellGemma (google/cellgemma-e4b) in bf16 on Kaggle T4 "
-             "GPUs, sampled at T = 0.7.\n"
+    fig.text(0.01, 0.125,
+             "PRELIMINARY. CellGemma rows give the prompt wording (global or cell) and the samples per knockdown "
+             "(1 sampled output, or the average of 4).\n"
+             "Pearson correlation between predicted and observed expression change over all measured genes, per VCC "
+             "test knockdown;\n"
+             "dot = mean over knockdowns, line = 95% bootstrap interval. CellGemma (google/cellgemma-e4b) in bf16 on "
+             "Kaggle T4 GPUs, sampled at T = 0.7.\n"
              "Split-half: two halves of each knockdown's cells compared with each other (a rough noise ceiling).",
              fontsize=6.5, color=INK2, va="top")
     save(fig, "fig1_pearson_delta", tight=False)
@@ -232,6 +235,25 @@ def bin_stats(run, rng, n_boot=2000):
     return pd.DataFrame(rows)
 
 
+def change_first_to_last(run, rng, n_boot=4000):
+    """Change from the first to the last tenth of each list (pooled over lists), 95% interval resampling lists."""
+    rows = []
+    for measure, col, den in (("sign_right", "right", "changed"), ("repeated", "repeat", None),
+                              ("unexpressed", "unexpressed", None)):
+        A = []
+        for e, _ in run.values():
+            b = ((e.pos - 1) * NBIN // len(e)).clip(0, NBIN - 1)
+            f, l = e[b == 0], e[b == NBIN - 1]
+            nf, nl = (f[den].sum(), l[den].sum()) if den else (len(f), len(l))
+            A.append([np.nansum(f[col].astype(float)), nf, np.nansum(l[col].astype(float)), nl])
+        A = np.array(A, float)
+        est = lambda X: X[:, 2].sum() / X[:, 3].sum() - X[:, 0].sum() / X[:, 1].sum()
+        bs = [est(A[rng.integers(0, len(A), len(A))]) for _ in range(n_boot)]
+        rows.append(dict(measure=measure, first_tenth=A[:, 0].sum() / A[:, 1].sum(), last_tenth=A[:, 2].sum() / A[:, 3].sum(),
+                         change=est(A), ci_low=np.percentile(bs, 2.5), ci_high=np.percentile(bs, 97.5), n_lists=len(A)))
+    return pd.DataFrame(rows)
+
+
 def figure2():
     truth, rng = Truth(), np.random.default_rng(0)
     g, c = load_run(truth, "vcc_bf16"), load_run(truth, "vcc_bf16_cellprompt")
@@ -245,8 +267,8 @@ def figure2():
     panels = [("sign_right", "Sign right\n(truly changed genes)", (0.3, 0.85)),
               ("repeated", "Already listed\nearlier", (0, 0.35)),
               ("unexpressed", "Not expressed in the\nprompt's control cells", (0, 0.35))]
-    fig, axes = plt.subplots(3, 1, figsize=(3.6, 5.3), sharex=True, gridspec_kw=dict(hspace=0.16))
-    fig.subplots_adjust(left=0.2, right=0.96, top=0.91, bottom=0.2)
+    fig, axes = plt.subplots(3, 1, figsize=(3.6, 5.95), sharex=True, gridspec_kw=dict(hspace=0.16))
+    fig.subplots_adjust(left=0.2, right=0.96, top=0.92, bottom=0.27)
     x = np.arange(NBIN) * 10 + 5
     handles = []
     for run, d in S[S.run.isin(colours)].groupby("run", sort=False):
@@ -272,12 +294,21 @@ def figure2():
     axes[2].xaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(100, decimals=0))
     axes[2].set_xlabel("Position in the generated list (share of the list's length)")
     fig.align_ylabels(axes)
-    fig.text(0.02, 0.105,
-             "PRELIMINARY. CellGemma, 1 sampled list per VCC test knockdown, bf16.\n"
-             "Each list is cut into tenths of its own length; band = 95% interval,\n"
-             "resampling whole lists. Truly changed: FDR < 0.05 for that knockdown.\n"
-             "The two lines are different knockdowns (100 vs 20); the global run\n"
-             "on the same 20 is in the data file and looks the same.",
+    C = pd.concat([change_first_to_last(r, rng).assign(run=k) for k, r in runs.items()], ignore_index=True)
+    C.to_csv(FIG / "fig2_list_quality_change.csv", index=False)
+    ch = C.set_index(["run", "measure"])
+    f = lambda run, m: "{:+.0f} points [{:+.0f}, {:+.0f}]".format(
+        *(100 * ch.loc[(run, m), ["change", "ci_low", "ci_high"]])).replace("-", "−")
+    fig.text(0.02, 0.165,
+             "PRELIMINARY · global prompt and cell prompt · 1 sample (one sampled\n"
+             "list) per knockdown · bf16 on Kaggle T4.\n"
+             "Each list is cut into tenths of its own length; band = 95% interval, resampling whole lists.\n"
+             "Truly changed: FDR < 0.05 for that knockdown. First to last tenth, sign right:\n"
+             f"global {f('Global prompt', 'sign_right')} (100 lists); cell {f('Cell prompt', 'sign_right')}\n"
+             f"(20 lists); global on the same 20 knockdowns {f('Global prompt, same 20 genes', 'sign_right')}.\n"
+             "The clear sign decline is seen with the global prompt only; with 20 lists\n"
+             "the prompts cannot be told apart. Repeats and unexpressed genes rise\n"
+             "with both prompts.",
              fontsize=6, color=INK2, va="top")
     save(fig, "fig2_list_quality", tight=False)
     print(S.groupby("run", sort=False)[["sign_right", "repeated", "unexpressed"]].agg(["first", "last"]).round(3))
@@ -291,117 +322,156 @@ def pick_representative(run):
                       for n, (e, _) in run.items()}).T.astype(float)
     r = d.rank()
     score = sum((r[c] - r[c].median()).abs() for c in r)
-    return score.idxmin(), d
+    return score.idxmin(), d, score
 
 
-def figure3(run_name="global", gene=None, seconds=15, fps=20, hold=2.0, cols=80):
+RUN_FOLDER = {"global": "vcc_bf16", "cell": "vcc_bf16_cellprompt"}
+
+
+def figure3(variant="global", gene=None, seconds=15, fps=20, hold=2.0):
+    """variant: 'global' or 'cell' (one list), or 'side_by_side' (same knockdown, both prompts)."""
     truth = Truth()
-    folder = {"global": "vcc_bf16", "cell": "vcc_bf16_cellprompt"}[run_name]
-    run = load_run(truth, folder)
+    runs = {k: load_run(truth, f) for k, f in RUN_FOLDER.items()}
+    shown = ["global", "cell"] if variant == "side_by_side" else [variant]
     if gene is None:
-        gene, d = pick_representative(run)
-        print(f"representative list ({run_name} prompt): {gene}, {len(run[gene][0])} genes listed, "
-              f"{int(run[gene][0].changed.sum())} truly changed, sign right {run[gene][0].right.mean():.3f} "
-              f"(run medians: {d.length.median():.0f} genes, {d.changed.median():.0f} truly changed, {d.acc.median():.3f})")
-    E, stopped = run[gene]
+        if variant == "side_by_side":
+            # the gene each single-prompt rule picks, if they agree; otherwise most typical in both runs together
+            picks = {pick_representative(runs[k])[0] for k in shown}
+            common = sorted(set(runs["global"]) & set(runs["cell"]))
+            if len(picks) == 1 and picks <= set(common):
+                gene = picks.pop()
+            else:
+                gene = sum(pick_representative({g: runs[k][g] for g in common})[2] for k in shown).idxmin()
+        else:
+            gene = pick_representative(runs[variant])[0]
+    cols_data = []
+    foot = ("Each square is one +/− gene, in the order written (left to right, then down). One knockdown and one "
+            "sampled list" + (" per prompt: an illustration, not a comparison of the prompts (see figures 1 and 2)."
+                              if variant == "side_by_side" else ": an illustration of one list (see figure 2)."))
+    for k in shown:
+        E, stopped = runs[k][gene]
+        cols_data.append((k, E, stopped))
+        print(f"{variant}: {gene}, {k} prompt: {len(E)} genes listed, {int(E.changed.sum())} truly changed, "
+              f"sign right {E.right.mean():.3f}, {'stopped by itself' if stopped else 'cut off'}")
     FIG.mkdir(exist_ok=True)
-    E.to_csv(FIG / "fig3_list_animation_data.csv", index=False)
-    n = len(E)
-    state = np.where(E.changed, np.where(E.right == 1, 1, 2), 0)  # 0 not truly changed, 1 right, 2 wrong
+    stem = f"fig3_list_animation_{variant}"
+    pd.concat([E.assign(prompt=k) for k, E, _ in cols_data]).to_csv(FIG / f"{stem}_data.csv", index=False)
+    n_max = max(len(E) for _, E, _ in cols_data)
+    ncol = len(cols_data)
+
+    W, H, dpi = (8.0, 5.8, 100) if ncol == 1 else (12.8, 6.4, 100)
+    fig = plt.figure(figsize=(W, H), dpi=dpi, facecolor="white")
+    fig.text(0.03, 0.965, f"CellGemma's generated list for knockdown of {gene} (VCC test gene)", fontsize=12,
+             fontweight="bold", va="top")
+    what = "global prompt vs cell prompt" if ncol == 2 else f"{shown[0]} prompt"
+    fig.text(0.03, 0.925, f"PRELIMINARY · {what} · 1 sample (one sampled list) per prompt · bf16 on Kaggle T4",
+             fontsize=8.5, color=INK2, va="top")
+    fig.text(0.03, 0.015, foot, fontsize=7.5, color=INK2, va="bottom")
+    fig.legend(handles=[Patch(color=CG, label="Sign right"), Patch(color=WRONG, label="Sign wrong"),
+                        Patch(color=NEUTRAL, label="Gene not truly changed (FDR ≥ 0.05)")],
+               loc="upper left", bbox_to_anchor=(0.025, 0.905), frameon=False, fontsize=8.5, ncol=3,
+               handlelength=1.1, columnspacing=1.5)
+    cols = 80 if ncol == 1 else 100
     rgb = {0: NEUTRAL, 1: CG, 2: WRONG}
     rgb = {k: np.array(matplotlib.colors.to_rgb(v)) for k, v in rgb.items()}
-    rows = int(np.ceil(n / cols))
-    W, H, dpi = 8.0, 5.6, 100
-    # whole screen pixels per square, so every gap is the same width (no scaling stripes)
-    px, gap = int(min(0.64 * W * dpi / cols, 0.52 * H * dpi / rows)), 1
-    img = np.ones((rows * px, cols * px, 3))
-    chg = E.changed.values
-    right = np.nan_to_num(E.right.values.astype(float))
-    cum = np.cumsum(right) / np.maximum(np.cumsum(chg), 1)
-    win = 100  # rolling over the last 100 truly changed genes listed
-    ci = np.flatnonzero(chg)
-    roll_pos = E.pos.values[ci]
-    roll = pd.Series(right[ci]).rolling(win, min_periods=win).mean().values
-
-    fig = plt.figure(figsize=(W, H), dpi=dpi, facecolor="white")
-    fig.text(0.04, 0.955, f"CellGemma's generated list for knockdown of {gene} (VCC test gene)", fontsize=12,
-             fontweight="bold", va="top")
-    fig.text(0.04, 0.915, f"Preliminary · {run_name} prompt · 1 sample · bf16 on Kaggle T4 · "
-             f"{'stopped by itself' if stopped else 'cut off at the 8,192-token cap'}", fontsize=9, color=INK2, va="top")
-    gw, gh = cols * px / (W * dpi), rows * px / (H * dpi)
-    axg = fig.add_axes([0.03, 0.865 - gh, gw, gh])
-    axg.set_axis_off()
-    im = axg.imshow(img, interpolation="nearest", aspect="auto")
-    fig.legend(handles=[Patch(color=CG, label="Sign right"), Patch(color=WRONG, label="Sign wrong"),
-                        Patch(color=NEUTRAL, label="Gene not truly changed")],
-               loc="upper left", bbox_to_anchor=(0.69, 0.86), frameon=False, fontsize=9, handlelength=1.2)
-    fig.text(0.69, 0.66, "Each square is one +/− gene,\nin the order the model wrote\nthem (left to right, then down).\n"
-             "Truly changed: FDR < 0.05.", fontsize=8, color=INK2, va="top")
-    counter = fig.text(0.69, 0.47, "", fontsize=10, va="top", family="DejaVu Sans Mono")
-    axl = fig.add_axes([0.08, 0.08, 0.86, 0.22])
-    axl.set_xlim(0, n * 1.02)
-    axl.set_ylim(0.3, 1.0)
-    axl.axhline(0.5, color=INK2, lw=0.7, ls=(0, (3, 2)))
-    axl.text(n * 1.01, 0.5, "chance", color=INK2, fontsize=8, va="bottom", ha="right")
-    axl.grid(axis="y", color=GRID, lw=0.5)
-    axl.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1, decimals=0))
-    axl.set_xlabel("Position in the list (gene number)")
-    axl.set_ylabel("Sign right")
-    (l_cum,) = axl.plot([], [], color=BASE, lw=1.0)
-    (l_roll,) = axl.plot([], [], color=CG, lw=1.8)
-    axl.legend(handles=[Line2D([], [], color=CG, lw=1.8, label=f"Last {win} truly changed genes"),
-                        Line2D([], [], color=BASE, lw=1.0, label="All so far")],
-               loc="upper right", frameon=False, fontsize=8, ncol=2)
+    rows_max = int(np.ceil(n_max / cols))
+    colw = 0.94 / ncol
+    # same square size in both columns, so list lengths compare directly
+    px = int(min((colw - 0.03) * W * dpi / cols, 0.36 * H * dpi / rows_max))
+    gap = 1
+    panels = []
+    for j, (k, E, stopped) in enumerate(cols_data):
+        x0 = 0.03 + j * colw
+        n = len(E)
+        state = np.where(E.changed, np.where(E.right == 1, 1, 2), 0)
+        rows = int(np.ceil(n / cols))
+        img = np.ones((rows_max * px, cols * px, 3))
+        gw, gh = cols * px / (W * dpi), rows_max * px / (H * dpi)
+        top = 0.785
+        fig.text(x0, top + 0.035, f"{k.capitalize()} prompt · 1 sample · "
+                 f"{'stopped by itself' if stopped else 'cut off at the 8,192-token cap'}",
+                 fontsize=10, fontweight="bold", va="bottom")
+        axg = fig.add_axes([x0, top - gh, gw, gh])
+        axg.set_axis_off()
+        im = axg.imshow(img, interpolation="nearest", aspect="auto")
+        counter = fig.text(x0, top - gh - 0.012, "", fontsize=9, va="top", family="DejaVu Sans Mono")
+        axl = fig.add_axes([x0 + 0.06, 0.115, colw - 0.09, 0.19])
+        axl.set_xlim(0, n_max * 1.02)
+        axl.set_ylim(0.3, 1.0)
+        axl.axhline(0.5, color=INK2, lw=0.7, ls=(0, (3, 2)))
+        axl.text(n_max * 1.01, 0.5, "chance", color=INK2, fontsize=7.5, va="bottom", ha="right")
+        axl.grid(axis="y", color=GRID, lw=0.5)
+        axl.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1, decimals=0))
+        axl.set_xlabel("Position in the list (gene number)", fontsize=8)
+        axl.set_ylabel("Sign right", fontsize=8)
+        axl.tick_params(labelsize=7.5)
+        (l_cum,) = axl.plot([], [], color=BASE, lw=1.0)
+        (l_roll,) = axl.plot([], [], color=CG, lw=1.8)
+        axl.legend(handles=[Line2D([], [], color=CG, lw=1.8, label="Last 100 truly changed genes"),
+                            Line2D([], [], color=BASE, lw=1.0, label="All so far")],
+                   loc="upper right", frameon=False, fontsize=7.5, ncol=2)
+        chg = E.changed.values
+        right = np.nan_to_num(E.right.values.astype(float))
+        ci = np.flatnonzero(chg)
+        panels.append(dict(E=E, n=n, state=state, img=img, im=im, counter=counter, l_cum=l_cum, l_roll=l_roll,
+                           chg=chg, nchg=np.cumsum(chg), cum=np.cumsum(right) / np.maximum(np.cumsum(chg), 1),
+                           roll_pos=E.pos.values[ci],
+                           roll=pd.Series(right[ci]).rolling(100, min_periods=100).mean().values, shown=0))
 
     n_draw = int(round((seconds - hold) * fps))
     n_frames = int(round(seconds * fps))
-    shown = 0
     frames = []
     for f in range(n_frames):
-        upto = n if f >= n_draw - 1 else int(np.ceil(n * (f + 1) / n_draw))
-        for k in range(shown, upto):
-            r, c = divmod(k, cols)
-            img[r * px:(r + 1) * px - gap, c * px:(c + 1) * px - gap] = rgb[state[k]]
-        shown = upto
-        im.set_data(img)
-        m = upto
-        ok = chg[:m] & (np.cumsum(chg)[:m] >= 20)  # start once 20 truly changed genes are in
-        l_cum.set_data(E.pos.values[:m][ok], cum[:m][ok])
-        k = np.searchsorted(roll_pos, m, side="right")
-        l_roll.set_data(roll_pos[:k], roll[:k])
-        last = E.iloc[m - 1]
-        acc = cum[m - 1] if chg[:m].any() else np.nan
-        counter.set_text(f"gene {m:>5,} of {n:,}\nlatest   {'+' if last.sign == '+' else '−'}{last.gene}\n"
-                         f"right so far {acc:6.1%}")
+        # same speed (genes per second) in every column, so a shorter list finishes earlier
+        upto_all = n_max if f >= n_draw - 1 else int(np.ceil(n_max * (f + 1) / n_draw))
+        for P in panels:
+            upto = min(upto_all, P["n"])
+            for k in range(P["shown"], upto):
+                r, c = divmod(k, cols)
+                P["img"][r * px:(r + 1) * px - gap, c * px:(c + 1) * px - gap] = rgb[P["state"][k]]
+            P["shown"] = upto
+            P["im"].set_data(P["img"])
+            ok = P["chg"][:upto] & (P["nchg"][:upto] >= 20)  # start once 20 truly changed genes are in
+            P["l_cum"].set_data(P["E"].pos.values[:upto][ok], P["cum"][:upto][ok])
+            kk = np.searchsorted(P["roll_pos"], upto, side="right")
+            P["l_roll"].set_data(P["roll_pos"][:kk], P["roll"][:kk])
+            last = P["E"].iloc[upto - 1]
+            acc = P["cum"][upto - 1] if P["chg"][:upto].any() else np.nan
+            end = "   (end of list)" if upto == P["n"] and upto_all > P["n"] else ""
+            P["counter"].set_text(f"gene {upto:>5,} of {P['n']:,}{end}\nlatest {'+' if last.sign == '+' else '−'}"
+                                  f"{last.gene:<9}  right so far {acc:5.1%}")
         fig.canvas.draw()
         frames.append(np.asarray(fig.canvas.buffer_rgba())[:, :, :3].copy())
     plt.close(fig)
+    write_video(frames, fps, stem)
 
+
+def write_video(frames, fps, stem):
     h, w = frames[0].shape[:2]
     h2, w2 = h - h % 2, w - w % 2
     ff = shutil.which("ffmpeg")
     assert ff, "ffmpeg is needed for the MP4"
     p = subprocess.Popen([ff, "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w2}x{h2}",
                           "-r", str(fps), "-i", "-", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "18",
-                          "-movflags", "+faststart", str(FIG / "fig3_list_animation.mp4")], stdin=subprocess.PIPE)
+                          "-movflags", "+faststart", str(FIG / f"{stem}.mp4")], stdin=subprocess.PIPE)
     for fr in frames:
         p.stdin.write(fr[:h2, :w2].tobytes())
     p.stdin.close()
     assert p.wait() == 0
     from PIL import Image
-    step = 2  # GIF at half the frame rate, same 15 seconds, to keep the file small
+    step = 2  # GIF at half the frame rate, same length, to keep the file small
     gif = [Image.fromarray(fr).convert("P", palette=Image.Palette.ADAPTIVE, colors=32) for fr in frames[::step]]
-    gif[0].save(FIG / "fig3_list_animation.gif", save_all=True, append_images=gif[1:], loop=0,
+    gif[0].save(FIG / f"{stem}.gif", save_all=True, append_images=gif[1:], loop=0,
                 duration=int(1000 * step / fps), optimize=True)
-    Image.fromarray(frames[-1]).save(FIG / "fig3_list_animation_last_frame.png")
-    print(f"wrote figures/fig3_list_animation.{{mp4,gif}} ({len(frames)} frames, {len(frames) / fps:.1f} s) "
-          f"and the last frame as PNG")
+    Image.fromarray(frames[-1]).save(FIG / f"{stem}_last_frame.png")
+    print(f"wrote figures/{stem}.{{mp4,gif}} ({len(frames)} frames, {len(frames) / fps:.1f} s) and the last frame")
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("which", choices=["all", "main", "quality", "animation"])
-    ap.add_argument("--run", default="global", choices=["global", "cell"], help="which run the animation shows")
+    ap.add_argument("--run", default=None, choices=["global", "cell", "side_by_side"],
+                    help="animation to make (default with 'all' or 'animation': all three)")
     ap.add_argument("--gene", default=None, help="gene for the animation (default: the most typical list)")
     a = ap.parse_args()
     if a.which in ("all", "main"):
@@ -409,7 +479,8 @@ def main():
     if a.which in ("all", "quality"):
         figure2()
     if a.which in ("all", "animation"):
-        figure3(a.run, a.gene)
+        for v in ([a.run] if a.run else ["global", "cell", "side_by_side"]):
+            figure3(v, a.gene)
 
 
 if __name__ == "__main__":
