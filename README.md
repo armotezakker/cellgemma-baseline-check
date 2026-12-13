@@ -30,8 +30,12 @@ to the training-mean baseline, the changed-genes scores, and `discrimination` (0
 ```bash
 python scripts/make_cellgemma_inputs.py      # writes data/processed/cellgemma_vcc_inputs.npz (2 MB); upload it as a private Kaggle dataset
 # run notebooks/cellgemma_vcc_kaggle.ipynb on Kaggle (instructions inside); it saves after every gene and resumes
-python scripts/score_cellgemma_vcc.py cellgemma_vcc_bf16_predictions.npz
+kaggle kernels output <user>/<notebook> -p data/kaggle_output   # download the per-gene outputs
+python scripts/rebuild_cellgemma_predictions.py data/kaggle_output/cellgemma_outputs/vcc_bf16 --prompt global
+python scripts/score_cellgemma_vcc.py data/processed/cellgemma_vcc_bf16_global_prompt_1sample_predictions.npz
 ```
+Every CellGemma result is labelled with its prompt wording, the number of outputs per gene, and its status
+(`preliminary` until the setup questions in `results/NOTES.md` are settled). Read `results/NOTES.md` before the numbers.
 CellGemma downloads without a Hugging Face token at present. If one is ever needed, the notebook reads it from Kaggle
 Secrets (`HF_TOKEN`); never write it in the notebook.
 

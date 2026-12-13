@@ -8,7 +8,8 @@ A running list. Add to it whenever something could change how a result should be
    only non-perturbation data was used. We cannot tell which release or filter was used.
 2. **VCC is not ruled out.** We have not checked whether VCC cells are in scBaseCount or the other pretraining
    sources. The report says the VCC test genes were held out of fine-tuning; it does not describe a check of
-   the pretraining cells.
+   the pretraining cells. Its overlap section argues from dates and text matching against
+   the base Gemma 4 corpus; it does not mention checking scBaseCount, HCA or CellxGene for VCC cells.
 3. **Norman, Replogle and Nadig were used for fine-tuning**, and the held-out lists are not published. Any result
    on them uses a community *estimate* of the held-out part and is supporting evidence only.
 4. **Adamson** has the same cell type and method as Replogle K562, so many of its genes may have been seen.
@@ -56,3 +57,26 @@ A running list. Add to it whenever something could change how a result should be
 20. **Free Kaggle T4 GPUs have no native bfloat16 units.** The notebook checks that the model gives finite numbers and a
     proper gene list, but small numerical differences from the hardware Google used are possible. Any 4-bit run is
     labelled as such and is not the official precision.
+21. **Outputs cut off at 8,192 tokens.** The report does not say how it handled them or how many there were. The model card
+    gives 8,192 as the evaluation setting, and its code decodes whatever was written; genes that were never listed stay at
+    the mean shift. We do the same, keep every cut-off gene, report the count, and split the scores by cut-off and complete.
+    Cut-off lists also change the list-length inputs of the decoder, so their predicted sizes are less certain.
+22. **Cut-offs are far more common here than in a community rerun**: 74 of 100 VCC test genes with the "global" prompt,
+    against 19.5% reported by the community rerun, which used the "cell line" prompt, vLLM on H100 GPUs, and 16 outputs per
+    gene. The cause is not known. A 20-gene rerun with the community's prompt ("cell line" wording plus a "Cell name: H1" line) is planned. It changes
+    both at once, so a difference cannot be put down to one of the two.
+    The long lists do not loop (no run of 10 words appears twice in any output), but they get worse as they go on: in cut-off
+    lists, repeated genes rise from 5% of the first quarter to 26% of the last, genes not expressed in the cell become more
+    common, and the sign is right for truly changed genes about 65% of the time at the start and 53% at the end.
+23. **Prompt wording for VCC is not stated in the report.** The model card's knockdown example uses the "global mean" wording.
+    The report's Table M.2 assigns the "cell line mean" wording to unseen perturbations, which is what VCC tests, and the
+    community rerun used that. VCC has one cell line, so the mean is the same, but the wording and one decoder input differ.
+24. **One output per gene, not an average.** The report scores "averaged predicted profiles", and the community rerun averages
+    16 outputs per gene. We generate one sampled output per gene (to fit free GPU time), and every baseline gives one fixed
+    answer. Sampling noise in a single output lowers CellGemma's correlation scores, so our scores may understate what
+    averaging would give. A 10-gene test with 4 outputs per gene (same control profile for all 4) is planned to measure it.
+25. **Other differences from the community rerun's VCC setup.** It adds a "Cell name: H1" line to the prompt (the report's
+    Table M.3 has such lines; the model card's example does not; our "cell" prompt now adds it, our "global" run did not), builds its own cell line mean from the 150 training genes
+    (ours is the mean shipped with the decoder, which matches the training-gene mean at r = 0.98 and the test-gene mean at
+    r = 0.87, so we see no sign that it contains test genes), and runs on different software and GPUs. The sampling settings,
+    stop tokens, length limit, chat format, knockdown text and expression scaling are the same.
