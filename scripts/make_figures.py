@@ -58,6 +58,14 @@ def per_gene(prompt, n):
     return d, f"cellgemma_bf16_{prompt}_prompt_{n}{s}_{STATUS}"
 
 
+XLABEL = "Correlation with measured change (Pearson Δ)"
+
+
+def preliminary(fig, size=7):
+    """The only text kept inside a figure besides its labels: full captions are in the README."""
+    fig.text(0.995, 0.995, "Preliminary", ha="right", va="top", fontsize=size, color=INK2, style="italic")
+
+
 def save(fig, stem, tight=True):
     FIG.mkdir(exist_ok=True)
     for ext in ("pdf", "svg", "png"):
@@ -118,8 +126,9 @@ def figure1():
     D = fig1_values()
     FIG.mkdir(exist_ok=True)
     D.to_csv(FIG / "fig1_pearson_delta_data.csv", index=False)
-    fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.65), sharey=True, gridspec_kw=dict(wspace=0.08))
-    fig.subplots_adjust(left=0.29, right=0.98, top=0.9, bottom=0.33)
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.9), sharey=True, gridspec_kw=dict(wspace=0.08))
+    fig.subplots_adjust(left=0.29, right=0.98, top=0.88, bottom=0.17)
+    preliminary(fig)
     y = np.arange(len(ROWS))[::-1]
     for ax, (panel, d) in zip(axes, D.groupby("panel", sort=False)):
         ax.axvline(0, color=INK2, lw=0.6, zorder=1)
@@ -140,22 +149,56 @@ def figure1():
         title = {"all 100 test genes": "All 100 VCC test genes",
                  "10 averaging-test genes": "Same 10 averaging-test genes in every row"}[panel]
         ax.set_title(title, loc="left", fontweight="bold")
-    fig.supxlabel("Pearson Δ, all genes (mean over test knockdowns, 95% interval)", x=0.635, y=0.215, fontsize=8)
+    fig.supxlabel(XLABEL, x=0.635, y=0.02, fontsize=8)
     axes[0].set_yticks(y, [lab for _, lab, _ in ROWS])
     for t, (_, _, kind) in zip(axes[0].get_yticklabels(), ROWS):
         t.set_color(CG if kind == "cg" else INK)
     axes[0].set_ylim(-0.6, len(ROWS) - 0.4)
-    fig.text(0.01, 0.125,
-             "PRELIMINARY. CellGemma rows give the prompt wording (global or cell) and the samples per knockdown "
-             "(1 sampled output, or the average of 4).\n"
-             "Pearson correlation between predicted and observed expression change over all measured genes, per VCC "
-             "test knockdown;\n"
-             "dot = mean over knockdowns, line = 95% bootstrap interval. CellGemma (google/cellgemma-e4b) in bf16 on "
-             "Kaggle T4 GPUs, sampled at T = 0.7.\n"
-             "Split-half: two halves of each knockdown's cells compared with each other (a rough noise ceiling).",
-             fontsize=6.5, color=INK2, va="top")
     save(fig, "fig1_pearson_delta", tight=False)
     print(D[["panel", "label", "mean", "ci_low", "ci_high", "n_genes", "note"]].round(3).to_string(index=False))
+
+
+LINKEDIN_LABELS = {"prompt_prior": "Average change\n(given to CellGemma)", "training_mean": "Training mean",
+                   "linear": "Linear model", "cg_global_1": "CellGemma\nglobal prompt, 1 sample",
+                   "cg_cell_1": "CellGemma\ncell prompt, 1 sample", "cg_cell_4": "CellGemma\ncell prompt, average of 4",
+                   "split_half": "Split-half agreement\n(noise ceiling)"}
+
+
+def figure1_linkedin(out=None, force=False):
+    """One panel (all 100 test genes), 4:5, phone-readable. Only rows measured on all 100 genes; no text-only rows."""
+    if per_gene("cell", 4) is None and not force:
+        raise SystemExit("figure 1 (LinkedIn) is made after the averaging results arrive; use --force for a preview")
+    D = fig1_values()
+    d = D[(D.panel == "all 100 test genes") & D["mean"].notna() & D.method.isin(LINKEDIN_LABELS)]
+    order = [k for k, _, _ in ROWS if k in set(d.method)]
+    d = d.set_index("method").loc[order]
+    fig, ax = plt.subplots(figsize=(5.4, 6.75), dpi=200)  # 1080 x 1350 px
+    fig.subplots_adjust(left=0.44, right=0.95, top=0.84, bottom=0.12)
+    fig.text(0.04, 0.965, "Predicting the effect of\ngene knockdowns", fontsize=17, fontweight="bold", va="top")
+    fig.text(0.04, 0.875, "100 test knockdowns (Virtual Cell Challenge)", fontsize=11, color=INK2, va="top")
+    preliminary(fig, size=11)
+    y = np.arange(len(d))[::-1]
+    ax.axvline(0, color=INK2, lw=0.8)
+    ax.grid(axis="x", color=GRID, lw=0.7)
+    ax.set_axisbelow(True)
+    for yi, (k, r) in zip(y, d.iterrows()):
+        col = CG if r.kind == "cg" else BASE
+        ax.plot([r.ci_low, r.ci_high], [yi, yi], color=col, lw=3, solid_capstyle="round")
+        ax.plot(r["mean"], yi, "o", ms=11, mfc="white" if r.kind == "ceiling" else col, mec=col, mew=2.2)
+        ax.text(r.ci_high + 0.03, yi, f"{r['mean']:.2f}", va="center", fontsize=12, color=INK)
+    ax.set_yticks(y, [LINKEDIN_LABELS[k] for k in d.index], fontsize=12)
+    for t, kind in zip(ax.get_yticklabels(), d.kind):
+        t.set_color(CG if kind == "cg" else INK)
+    ax.set_ylim(-0.6, len(d) - 0.4)
+    ax.set_xlim(-0.05, 0.85)
+    ax.set_xticks([0, 0.2, 0.4, 0.6, 0.8])
+    ax.tick_params(axis="x", labelsize=11)
+    ax.set_xlabel(XLABEL.replace(" (", "\n("), fontsize=12)
+    out = pathlib.Path(out) if out else FIG
+    out.mkdir(exist_ok=True)
+    fig.savefig(out / "fig1_pearson_delta_linkedin.png", dpi=200, facecolor="white")
+    plt.close(fig)
+    print(f"wrote {out}/fig1_pearson_delta_linkedin.png (1080 x 1350)")
 
 
 # ---------------------------------------------------------------- list parsing (shared by figures 2 and 3)
@@ -267,8 +310,9 @@ def figure2():
     panels = [("sign_right", "Sign right\n(truly changed genes)", (0.3, 0.85)),
               ("repeated", "Already listed\nearlier", (0, 0.35)),
               ("unexpressed", "Not expressed in the\nprompt's control cells", (0, 0.35))]
-    fig, axes = plt.subplots(3, 1, figsize=(3.6, 5.95), sharex=True, gridspec_kw=dict(hspace=0.16))
-    fig.subplots_adjust(left=0.2, right=0.96, top=0.92, bottom=0.27)
+    fig, axes = plt.subplots(3, 1, figsize=(3.6, 4.6), sharex=True, gridspec_kw=dict(hspace=0.16))
+    fig.subplots_adjust(left=0.2, right=0.96, top=0.875, bottom=0.1)
+    preliminary(fig)
     x = np.arange(NBIN) * 10 + 5
     handles = []
     for run, d in S[S.run.isin(colours)].groupby("run", sort=False):
@@ -296,20 +340,6 @@ def figure2():
     fig.align_ylabels(axes)
     C = pd.concat([change_first_to_last(r, rng).assign(run=k) for k, r in runs.items()], ignore_index=True)
     C.to_csv(FIG / "fig2_list_quality_change.csv", index=False)
-    ch = C.set_index(["run", "measure"])
-    f = lambda run, m: "{:+.0f} points [{:+.0f}, {:+.0f}]".format(
-        *(100 * ch.loc[(run, m), ["change", "ci_low", "ci_high"]])).replace("-", "−")
-    fig.text(0.02, 0.165,
-             "PRELIMINARY · global prompt and cell prompt · 1 sample (one sampled\n"
-             "list) per knockdown · bf16 on Kaggle T4.\n"
-             "Each list is cut into tenths of its own length; band = 95% interval, resampling whole lists.\n"
-             "Truly changed: FDR < 0.05 for that knockdown. First to last tenth, sign right:\n"
-             f"global {f('Global prompt', 'sign_right')} (100 lists); cell {f('Cell prompt', 'sign_right')}\n"
-             f"(20 lists); global on the same 20 knockdowns {f('Global prompt, same 20 genes', 'sign_right')}.\n"
-             "The clear sign decline is seen with the global prompt only; with 20 lists\n"
-             "the prompts cannot be told apart. Repeats and unexpressed genes rise\n"
-             "with both prompts.",
-             fontsize=6, color=INK2, va="top")
     save(fig, "fig2_list_quality", tight=False)
     print(S.groupby("run", sort=False)[["sign_right", "repeated", "unexpressed"]].agg(["first", "last"]).round(3))
 
@@ -345,9 +375,6 @@ def figure3(variant="global", gene=None, seconds=15, fps=20, hold=2.0):
         else:
             gene = pick_representative(runs[variant])[0]
     cols_data = []
-    foot = ("Each square is one +/− gene, in the order written (left to right, then down). One knockdown and one "
-            "sampled list" + (" per prompt: an illustration, not a comparison of the prompts (see figures 1 and 2)."
-                              if variant == "side_by_side" else ": an illustration of one list (see figure 2)."))
     for k in shown:
         E, stopped = runs[k][gene]
         cols_data.append((k, E, stopped))
@@ -364,9 +391,8 @@ def figure3(variant="global", gene=None, seconds=15, fps=20, hold=2.0):
     fig.text(0.03, 0.965, f"CellGemma's generated list for knockdown of {gene} (VCC test gene)", fontsize=12,
              fontweight="bold", va="top")
     what = "global prompt vs cell prompt" if ncol == 2 else f"{shown[0]} prompt"
-    fig.text(0.03, 0.925, f"PRELIMINARY · {what} · 1 sample (one sampled list) per prompt · bf16 on Kaggle T4",
+    fig.text(0.03, 0.925, f"Preliminary · {what} · 1 sample",
              fontsize=8.5, color=INK2, va="top")
-    fig.text(0.03, 0.015, foot, fontsize=7.5, color=INK2, va="bottom")
     fig.legend(handles=[Patch(color=CG, label="Sign right"), Patch(color=WRONG, label="Sign wrong"),
                         Patch(color=NEUTRAL, label="Gene not truly changed (FDR ≥ 0.05)")],
                loc="upper left", bbox_to_anchor=(0.025, 0.905), frameon=False, fontsize=8.5, ncol=3,
@@ -395,7 +421,7 @@ def figure3(variant="global", gene=None, seconds=15, fps=20, hold=2.0):
         axg.set_axis_off()
         im = axg.imshow(img, interpolation="nearest", aspect="auto")
         counter = fig.text(x0, top - gh - 0.012, "", fontsize=9, va="top", family="DejaVu Sans Mono")
-        axl = fig.add_axes([x0 + 0.06, 0.115, colw - 0.09, 0.19])
+        axl = fig.add_axes([x0 + 0.06, 0.09, colw - 0.09, 0.2])
         axl.set_xlim(0, n_max * 1.02)
         axl.set_ylim(0.3, 1.0)
         axl.axhline(0.5, color=INK2, lw=0.7, ls=(0, (3, 2)))
@@ -469,13 +495,16 @@ def write_video(frames, fps, stem):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("which", choices=["all", "main", "quality", "animation"])
+    ap.add_argument("which", choices=["all", "main", "quality", "animation", "linkedin"])
+    ap.add_argument("--force", action="store_true", help="linkedin: make it before the averaging results arrive")
     ap.add_argument("--run", default=None, choices=["global", "cell", "side_by_side"],
                     help="animation to make (default with 'all' or 'animation': all three)")
     ap.add_argument("--gene", default=None, help="gene for the animation (default: the most typical list)")
     a = ap.parse_args()
     if a.which in ("all", "main"):
         figure1()
+    if a.which == "linkedin" or (a.which == "all" and per_gene("cell", 4) is not None):
+        figure1_linkedin(force=a.force)
     if a.which in ("all", "quality"):
         figure2()
     if a.which in ("all", "animation"):

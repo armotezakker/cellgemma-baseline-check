@@ -40,15 +40,51 @@ CellGemma downloads without a Hugging Face token at present. If one is ever need
 Secrets (`HF_TOKEN`); never write it in the notebook.
 
 ## Figures
-`python scripts/make_figures.py all` writes to `figures/` (each with a `_data.csv` of the plotted numbers):
-1. `fig1_pearson_delta`: Pearson Δ (all genes) with 95% intervals for every method, on all 100 test genes and on the
-   10 averaging-test genes (same genes in every row). The 4-output average fills in once its results are scored.
-2. `fig2_list_quality`: sign accuracy, repeats and unexpressed genes along the generated list (tenths of each list).
-3. `fig3_list_animation_{global,cell,side_by_side}` (MP4 and GIF, 15 s): one generated list appearing gene by gene,
-   coloured by right or wrong sign. The gene is picked by rule (the most typical list); both prompts pick CYFIP1.
+All figures are **preliminary**: the CellGemma setup is not settled yet (see `results/NOTES.md`). Make them with
+`python scripts/make_figures.py all`. Each writes to `figures/` with a `_data.csv` of the plotted numbers.
 
-All figures are labelled preliminary, with the prompt wording and samples per knockdown in the caption. The clear
-decline along the list is a global-prompt finding; see `results/NOTES.md`.
+![Figure 1](figures/fig1_pearson_delta.png)
+
+**Figure 1. CellGemma and simple baselines on the Virtual Cell Challenge (VCC) test knockdowns (preliminary).**
+For each test knockdown, the score is the Pearson correlation between predicted and measured expression change over all
+measured genes (Pearson Δ). Dots show the mean over knockdowns, and lines the 95% bootstrap interval over knockdowns.
+*Left:* all 100 test knockdowns. *Right:* the 10 knockdowns of the averaging test, with the same knockdowns in every row,
+so rows can be compared directly. CellGemma rows give the prompt wording (global or cell line) and the samples per
+knockdown: one sampled output, or the average of 4 sampled outputs. CellGemma (google/cellgemma-e4b) ran in bf16 on
+Kaggle T4 GPUs and was sampled at temperature 0.7. "Mean shift in CellGemma's prompt" is the average change CellGemma
+is given in its own prompt. "No change" has no score, because a prediction of zero change everywhere has no
+correlation. Split-half agreement compares two halves of each knockdown's cells with each other, a rough noise
+ceiling. Rows marked "pending" or "run on N of these genes only" have no score on that panel's knockdowns.
+
+`figures/fig1_pearson_delta_linkedin.png` (made only after the averaging results arrive): one-panel 4:5 version for
+social media, all 100 knockdowns, rows measured on all 100 only.
+
+![Figure 2](figures/fig2_list_quality.png)
+
+**Figure 2. Quality along CellGemma's generated lists, global and cell prompts, 1 sample per knockdown (preliminary).**
+CellGemma writes a ranked list of +GENE and −GENE words. Each list is cut into tenths of its own length, so every list
+counts in every bin. *Top:* the share of listed genes that truly changed (FDR < 0.05 for that knockdown) whose + or −
+matches the measured direction. *Middle:* the share of listed genes already listed earlier in the same list. *Bottom:*
+the share of listed genes with zero expression in the control cells shown in the prompt. Bands are 95% intervals,
+resampling whole lists. Global prompt: 100 lists (74 cut off at the 8,192-token cap). Cell prompt: 20 lists (4 cut off).
+The two lines are different knockdowns. From the first to the last tenth, sign accuracy changes by −14 points
+[−19, −8] with the global prompt, −2 points [−19, +17] with the cell prompt, and −8 points [−28, +9] with the global
+prompt on the same 20 knockdowns. The clear decline is therefore a **global-prompt** finding; with 20 lists the
+prompts cannot be told apart. Repeats and unexpressed genes rise with both prompts, by about 15–24 points
+(`figures/fig2_list_quality_change.csv`).
+
+![Figure 3](figures/fig3_list_animation_side_by_side.gif)
+
+**Figure 3. One generated list per prompt for the knockdown of CYFIP1, 1 sample each (preliminary).** Each square is
+one +GENE or −GENE word, in the order CellGemma wrote them (left to right, then down): blue if the gene truly changed
+and the sign is right, orange if it truly changed and the sign is wrong, grey if the gene did not truly change
+(FDR ≥ 0.05). Both lists fill in at the same speed, so the shorter one ends first. *Below:* sign accuracy over the last
+100 truly changed genes (blue) and over all so far (grey); the dashed line is chance. CYFIP1 was picked by a fixed rule:
+the list closest to the run's median in length, number of truly changed genes and overall sign accuracy. The rule
+picks CYFIP1 for both prompts independently. Global prompt: 3,908 genes, cut off at the token cap, 64% of signs right.
+Cell prompt: 2,372 genes, stopped by itself, 74% of signs right. This is one knockdown and one sampled list per prompt:
+an illustration, not a comparison of the prompts (see Figures 1 and 2). Single-prompt versions:
+`figures/fig3_list_animation_global` and `figures/fig3_list_animation_cell` (MP4 and GIF, 15 s each).
 
 ## Is the comparison fair?
 On VCC, every method is scored on the same genes, against the same truth, from the same control cells:
