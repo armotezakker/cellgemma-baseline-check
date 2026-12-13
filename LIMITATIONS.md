@@ -63,8 +63,10 @@ A running list. Add to it whenever something could change how a result should be
     Cut-off lists also change the list-length inputs of the decoder, so their predicted sizes are less certain.
 22. **Cut-offs are far more common here than in a community rerun**: 74 of 100 VCC test genes with the "global" prompt,
     against 19.5% reported by the community rerun, which used the "cell line" prompt, vLLM on H100 GPUs, and 16 outputs per
-    gene. The cause is not known. A 20-gene rerun with the community's prompt ("cell line" wording plus a "Cell name: H1" line) is planned. It changes
-    both at once, so a difference cannot be put down to one of the two.
+    gene. A 20-gene rerun with the community's prompt ("cell line" wording plus a "Cell name: H1" line) cut off 4 of 20
+    genes, against 16 of the same 20 with the "global" prompt, so the prompt text looks like the main cause. That rerun
+    changes the wording and the Cell name line at once, so the drop cannot be put down to one of the two. Its scores did not
+    clearly differ from the global prompt's (see `results/NOTES.md`).
     The long lists do not loop (no run of 10 words appears twice in any output), but they get worse as they go on: in cut-off
     lists, repeated genes rise from 5% of the first quarter to 26% of the last, genes not expressed in the cell become more
     common, and the sign is right for truly changed genes about 65% of the time at the start and 53% at the end.

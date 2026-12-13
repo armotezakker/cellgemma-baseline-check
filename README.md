@@ -39,6 +39,15 @@ Every CellGemma result is labelled with its prompt wording, the number of output
 CellGemma downloads without a Hugging Face token at present. If one is ever needed, the notebook reads it from Kaggle
 Secrets (`HF_TOKEN`); never write it in the notebook.
 
+## Figures
+`python scripts/make_figures.py all` writes to `figures/` (each with a `_data.csv` of the plotted numbers):
+1. `fig1_pearson_delta`: Pearson Δ (all genes) with 95% intervals for every method, on all 100 test genes and on the
+   10 averaging-test genes (same genes in every row). The 4-output average fills in once its results are scored.
+2. `fig2_list_quality`: sign accuracy, repeats and unexpressed genes along the generated list (tenths of each list).
+3. `fig3_list_animation` (MP4 and GIF, 15 s): the most typical global-prompt list appearing gene by gene.
+
+All figures are labelled preliminary.
+
 ## Is the comparison fair?
 On VCC, every method is scored on the same genes, against the same truth, from the same control cells:
 - **Same starting profile.** Each test gene has one control profile (an average of 3 control cells). It is in CellGemma's
