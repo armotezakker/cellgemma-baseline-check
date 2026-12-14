@@ -2,7 +2,8 @@
 
 **Status: preliminary.** The main CellGemma numbers come from one setup: the "global" prompt wording, **1 sampled
 output per gene**, bf16 on free Kaggle T4 GPUs. That setup differs from the report's in ways that may lower CellGemma's
-scores (see "Open questions"). A 20-gene rerun with the "cell" prompt is below. These numbers are not a verdict on CellGemma.
+scores (see "Open questions"). A 20-gene rerun with the "cell" prompt and a 10-gene averaging test (cell prompt,
+4 outputs per gene) are below. These numbers are not a verdict on CellGemma.
 
 Files: `cellgemma_vcc_bf16_global_prompt_1sample_preliminary_{summary,per_gene,by_cutoff,output_checks}.csv`.
 
@@ -97,12 +98,52 @@ Mean over the 20 genes; differences are paired, 95% bootstrap interval.
   complete global-prompt outputs.
 - 20 genes is a small sample: the intervals are wide, and the two prompts mostly differ by less than the noise.
 
+## Averaging test: cell prompt, 4 samples vs 1 sample, preliminary (same 10 test genes)
+Ten genes from the cell-prompt rerun (ADNP, CD276, FIBP, LBR, MED15, RRM2, SCCPDH, SETDB1, TOR1A, ZNF32). Output 1 is
+the existing cell-prompt output; outputs 2–4 were generated one after another with the same prompt, control profile and
+settings, and their own seeds (crc32 of `"<gene>|sample<k>"`). Each output is decoded, and the 4 decoded profiles are
+averaged. Files: `cellgemma_vcc_bf16_cell_prompt_4samples_preliminary_{summary,per_gene,by_cutoff,output_checks}.csv` and
+`cellgemma_vcc_bf16_cell_prompt_4samples_preliminary_vs_bf16_global_prompt_1sample_preliminary_{summary,per_gene}.csv`.
+
+**Cut-off status:** 10 of 40 outputs hit the 8,192-token cap (MED15 4 of 4, TOR1A 3, SCCPDH 2, CD276 1); 4 of the 10
+genes have at least one cut-off output. All were kept and decoded as written.
+
+Mean over the 10 genes, 95% bootstrap interval. Pearson Δ, all genes:
+
+| Method | Pearson Δ |
+|---|---|
+| Training mean | 0.153 [0.061, 0.259] |
+| Mean shift in prompt | 0.165 [0.076, 0.268] |
+| Linear | 0.231 [0.106, 0.403] |
+| CellGemma, global prompt, 1 sample | 0.072 [0.019, 0.134] |
+| CellGemma, cell prompt, 1 sample (output 1) | 0.074 [0.022, 0.137] |
+| **CellGemma, cell prompt, average of 4** | **0.106 [0.027, 0.202]** |
+| Split-half agreement | 0.614 [0.432, 0.790] |
+
+Paired differences, same genes (average of 4 minus each):
+
+| Average of 4 minus | Pearson Δ, all genes | Pearson Δ, changed genes | MAE, all genes |
+|---|---|---|---|
+| Output 1 alone | +0.032 [−0.002, +0.069] | +0.073 [+0.009, +0.158] | −0.004 [−0.007, −0.002] |
+| Training mean | −0.047 [−0.090, −0.008] | −0.072 [−0.203, +0.103] | +0.014 [+0.011, +0.018] |
+| Mean shift in prompt | −0.059 [−0.101, −0.020] | −0.078 [−0.206, +0.098] | +0.014 [+0.011, +0.018] |
+| Linear | −0.125 [−0.218, −0.050] | −0.191 [−0.296, −0.089] | +0.015 [+0.010, +0.019] |
+| Global prompt, 1 sample | +0.034 [+0.002, +0.071] | +0.053 [−0.034, +0.168] | −0.012 [−0.015, −0.007] |
+
+**Conclusion (preliminary): averaging 4 outputs gives +0.03, small and not clearly above zero, still below all baselines.**
+- The average is higher than output 1 on 6 of 10 genes.
+- On changed genes the gain is larger (+0.07) and its interval excludes zero, but that interval is wide.
+- Averaging lowers the error a little, but the error stays clearly above every baseline's.
+- 10 genes is a small sample. We did not test 16 outputs (the community rerun's number); the gain from 4 to 16 is unknown.
+
 ## Open questions before any conclusion
 1. **Prompt wording.** The report does not say which wording it used for VCC. Its Table M.2 links the "cell line" wording to
    unseen perturbations, and a community rerun used it with a "Cell name: H1" line. The 20-gene rerun with that prompt
    (above) cut cut-offs from 16 to 4 but did not clearly change the scores.
 2. **One output vs an average.** The report scores averaged predictions; the community averages 16 outputs per gene. A single
-   sampled output is noisier. A 10-gene test with 4 outputs per gene is planned.
+   sampled output is noisier. The 10-gene test with 4 outputs per gene (above) gave +0.03 Pearson Δ [−0.002, +0.069]:
+   small and not clearly above zero, still below all baselines. The final run uses 1 output per gene (cell prompt) on
+   all 100 test genes, so its scores may be slightly lower than an averaged run would give.
 3. **Cut-offs.** 74% with the global prompt against 19.5% in the community rerun. With the cell prompt, 4 of 20 (20%),
    in line with the community. The prompt wording seems to be the main cause.
 

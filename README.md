@@ -1,7 +1,8 @@
 # CellGemma baseline check
 
 An independent test of whether CellGemma beats simple baselines at predicting how gene expression changes after a
-perturbation. **Status: baselines done on CPU. CellGemma notebook ready for Kaggle (2×T4); not run yet.**
+perturbation. **Status: baselines done on CPU. CellGemma runs on Kaggle (2×T4) are preliminary: global prompt on all 100 VCC test
+genes, cell prompt on 20, and a 4-output averaging test on 10. The final run (cell prompt, 1 output, all 100) is under way.**
 
 `baselinefirst` (in `src/`) is the small reusable part: baselines, metrics and pseudobulk tools.
 
@@ -54,10 +55,12 @@ knockdown: one sampled output, or the average of 4 sampled outputs. CellGemma (g
 Kaggle T4 GPUs and was sampled at temperature 0.7. "Mean shift in CellGemma's prompt" is the average change CellGemma
 is given in its own prompt. "No change" has no score, because a prediction of zero change everywhere has no
 correlation. Split-half agreement compares two halves of each knockdown's cells with each other, a rough noise
-ceiling. Rows marked "pending" or "run on N of these genes only" have no score on that panel's knockdowns.
+ceiling. Rows marked "run on N of these genes only" have no score on that panel's knockdowns. On the 10 knockdowns,
+averaging 4 outputs raised CellGemma's mean from 0.074 to 0.106 (paired difference +0.032 [−0.002, +0.069]): small,
+not clearly above zero, and still below every baseline.
 
-`figures/fig1_pearson_delta_linkedin.png` (made only after the averaging results arrive): one-panel 4:5 version for
-social media, all 100 knockdowns, rows measured on all 100 only.
+`figures/fig1_pearson_delta_linkedin.png`: one-panel 4:5 version for social media, all 100 knockdowns, rows measured on
+all 100 only (so the cell-prompt rows are not in it yet).
 
 ![Figure 2](figures/fig2_list_quality.png)
 

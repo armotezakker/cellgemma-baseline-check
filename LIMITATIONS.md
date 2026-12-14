@@ -78,7 +78,9 @@ A running list. Add to it whenever something could change how a result should be
 24. **One output per gene, not an average.** The report scores "averaged predicted profiles", and the community rerun averages
     16 outputs per gene. We generate one sampled output per gene (to fit free GPU time), and every baseline gives one fixed
     answer. Sampling noise in a single output lowers CellGemma's correlation scores, so our scores may understate what
-    averaging would give. A 10-gene test with 4 outputs per gene (same control profile for all 4) is planned to measure it.
+    averaging would give. A 10-gene test with 4 outputs per gene (cell prompt, same control profile for all 4) measured it:
+    +0.032 Pearson Δ [−0.002, +0.069] over one output, small and not clearly above zero, and the average was still below
+    all baselines. We did not test 16 outputs, so the gain from 4 to 16 is unknown.
 25. **Other differences from the community rerun's VCC setup.** It adds a "Cell name: H1" line to the prompt (the report's
     Table M.3 has such lines; the model card's example does not; our "cell" prompt now adds it, our "global" run did not), builds its own cell line mean from the 150 training genes
     (ours is the mean shipped with the decoder, which matches the training-gene mean at r = 0.98 and the test-gene mean at
