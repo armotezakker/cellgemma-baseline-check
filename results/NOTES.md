@@ -136,6 +136,53 @@ Paired differences, same genes (average of 4 minus each):
 - Averaging lowers the error a little, but the error stays clearly above every baseline's.
 - 10 genes is a small sample. We did not test 16 outputs (the community rerun's number); the gain from 4 to 16 is unknown.
 
+## Reconciliation with the report's own VCC number (separate from our main scoring)
+The report gives CellGemma 0.156 ± 0.016 Pearson Δ on VCC ("Unseen gene KD", Table A.5), with mean shift 0.108 ± 0.008,
+split-half upper bound 0.923 ± 0.004 and control cell −0.004 ± 0.003. We get 0.081. `scripts/reconcile_report_scoring.py`
+re-scores our existing outputs under the report's definition and writes `results/reconcile_report_scoring.csv`. Our main
+scoring is unchanged.
+
+**How the report defines it** (Section M.3.3.2): Pearson Δ is the correlation between the predicted effect
+`d_hat = y_pred − x_ctrl` and the measured effect `d = y_real − x_ctrl` over all G measured genes, per perturbation,
+then averaged over perturbations. The **same `x_ctrl` is on both sides**. Our main scoring instead measures the truth
+from the mean of all test control groups, so the prompt control's noise is not shared by prediction and truth.
+Preprocessing (Table M.4) is what we already use for VCC: groups of 3 cells, depth 52,343, log1p.
+
+| | Ours (truth vs mean control) | Report's convention (same control both sides) | Report |
+|---|---|---|---|
+| CellGemma, cell prompt, 1 sample | 0.081 | 0.071 | **0.156** |
+| Mean shift | 0.172 | 0.056 | **0.108** |
+| Split-half ceiling | 0.639 | 0.655 | **0.923** |
+| Control cell (no change) | not defined | −0.002 | **−0.004** |
+
+**What this settles.**
+- The **convention explains the ordering**, not the level. Under the report's convention CellGemma (0.071) is above the
+  mean shift (0.056), as in the report, because the mean shift is scored against a truth that carries the prompt
+  control's noise. Under ours the mean shift is well ahead. Neither convention gets CellGemma near 0.156.
+- The **no-change baseline matches** (−0.002 against −0.004). That number depends only on the data and the metric, not on
+  the model, so our preprocessing and metric code are not the problem.
+- The **ceiling does not match**: 0.655 against 0.923. The same cells, grouped the same way, give us a much noisier
+  ground truth than the report's. This is the largest single unexplained difference, and it caps everything we score.
+- Gene set is not the cause: restricting to expressed genes changes nothing (0.071), and to the top 5,000 expressed
+  moves CellGemma to 0.083 and the mean shift to 0.048.
+- Our spread over genes is much smaller than theirs (SEM 0.004 against 0.016), i.e. nearly every gene scores near 0.07
+  for us, while their per-gene scores vary widely.
+
+**Possible reasons for the rest of the gap, most likely first.**
+1. **Outputs per perturbation.** The report reconstructs profiles per control cell and evaluates condition means; we use
+   1 output and 1 control profile per gene. Averaging 4 outputs raised 10 genes from 0.068 to 0.097 under the report's
+   convention. Test: generate 16 outputs per gene, each with its own control profile, on a subset.
+2. **Ground-truth construction.** Their ceiling of 0.923 implies much less noise in the measured effect. The report adds
+   OT control pairing and clustering-based pseudobulks, where ours are random groups. Test: rebuild the truth with
+   k-means pseudobulks and OT-paired controls and recompute the ceiling.
+3. **Which perturbations.** The report does not list the VCC held-out genes. If its split is not the official 100 test
+   genes (for example genes held out of the training file, which have more cells), both the ceiling and the scores would
+   differ. Test: ask, or recompute our ceiling on held-out training genes.
+4. **Decoder input and prompt.** The report pairs each prompt with the decoder slot for that wording; a mismatch would
+   lower our scores. Test: score both decoder slots for the same outputs.
+5. **Our run itself** (bf16 on T4, cut-offs). Cut-off and complete genes score about the same here, so this is unlikely
+   to be the main cause.
+
 ## Open questions before any conclusion
 1. **Prompt wording.** The report does not say which wording it used for VCC. Its Table M.2 links the "cell line" wording to
    unseen perturbations, and a community rerun used it with a "Cell name: H1" line. Running all 100 test genes with that

@@ -40,8 +40,11 @@ A running list. Add to it whenever something could change how a result should be
     were in the training set (for example MED and TAF genes). The typical gene gains almost nothing.
 
 ## Comparing with published CellGemma numbers
-16. **Numbers in the CellGemma report are not directly comparable with ours** until we run the model through the same
-    scoring code. The report gives two definitions of Pearson delta (all genes, or changed genes only).
+16. **Numbers in the CellGemma report are not directly comparable with ours.** The report's Pearson Δ subtracts the
+    same control from prediction and truth (Section M.3.3.2); ours measures the truth from the mean of all test
+    controls. Re-scoring our outputs under the report's definition gives 0.071, not its 0.156, and our split-half
+    ceiling is 0.655 against its 0.923, so its ground truth is much less noisy than ours. The no-change baseline does
+    match (−0.002 against −0.004). See the reconciliation section in `results/NOTES.md`.
 17. **T cell gene filter.** We keep test genes with a working knockdown, no off-target flag and at least 20 cells in
     every donor. The cutoff was lowered from 50 after seeing that 50 left only 28-32 genes per condition. This was
     decided before any CellGemma run.
