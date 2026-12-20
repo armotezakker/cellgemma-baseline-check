@@ -1,604 +1,895 @@
 method,convention,gene,value
 split_half,independent controls,AASS,0.5035627178501637
 split_half,shared control,AASS,0.5218736943507535
+split_half,"DEGs, shared control",AASS,0.975184199357799
 split_half,independent controls,ACTN1,0.7903377028618739
 split_half,shared control,ACTN1,0.8044013275455992
+split_half,"DEGs, shared control",ACTN1,0.9634887420128777
 split_half,independent controls,ADNP,0.8640151978627747
 split_half,shared control,ADNP,0.8661089262078222
+split_half,"DEGs, shared control",ADNP,0.9393275976856512
 split_half,independent controls,ANKZF1,0.6892903578815107
 split_half,shared control,ANKZF1,0.6998139031855019
+split_half,"DEGs, shared control",ANKZF1,0.9466591272831644
 split_half,independent controls,APOE,0.1010947922882465
 split_half,shared control,APOE,0.14293790296962797
+split_half,"DEGs, shared control",APOE,0.9825070362456048
 split_half,independent controls,ARID3A,0.9662328941698528
 split_half,shared control,ARID3A,0.9683134841790708
+split_half,"DEGs, shared control",ARID3A,0.9812282575696549
 split_half,independent controls,ASF1A,0.6629986382038595
 split_half,shared control,ASF1A,0.6711189739449964
+split_half,"DEGs, shared control",ASF1A,0.9290093562731059
 split_half,independent controls,ATF4,0.8205713052913468
 split_half,shared control,ATF4,0.8243430296794598
+split_half,"DEGs, shared control",ATF4,0.9646975751311977
 split_half,independent controls,BECN1,0.6755797706041773
 split_half,shared control,BECN1,0.6811803455658972
+split_half,"DEGs, shared control",BECN1,0.9301327741604437
 split_half,independent controls,BRPF1,0.8477596719850169
 split_half,shared control,BRPF1,0.8503606182883479
+split_half,"DEGs, shared control",BRPF1,0.9371953942877571
 split_half,independent controls,CD276,0.20677172357175808
 split_half,shared control,CD276,0.24441892755108965
+split_half,"DEGs, shared control",CD276,0.9533260102377556
 split_half,independent controls,CDC25B,0.9107039280459082
 split_half,shared control,CDC25B,0.9146494522311027
+split_half,"DEGs, shared control",CDC25B,0.9571429479009576
 split_half,independent controls,CNN3,0.06355174618691863
 split_half,shared control,CNN3,0.12284254732975872
+split_half,"DEGs, shared control",CNN3,0.9821312635643916
 split_half,independent controls,COASY,0.3688052062032526
 split_half,shared control,COASY,0.4062624149639621
+split_half,"DEGs, shared control",COASY,0.9882076842744444
 split_half,independent controls,COL6A1,0.05121716765023241
 split_half,shared control,COL6A1,0.08624529802371374
 split_half,independent controls,CREM,0.5582217071060674
 split_half,shared control,CREM,0.5975398392336323
+split_half,"DEGs, shared control",CREM,0.9858615393561169
 split_half,independent controls,CSNK1E,0.9380186271672714
 split_half,shared control,CSNK1E,0.9410878764732236
+split_half,"DEGs, shared control",CSNK1E,0.9614049988931546
 split_half,independent controls,CTBP2,0.8659844260301035
 split_half,shared control,CTBP2,0.8687792172585564
+split_half,"DEGs, shared control",CTBP2,0.9404750451736796
 split_half,independent controls,CTNNB1,0.9593408966756038
 split_half,shared control,CTNNB1,0.9629663546997026
+split_half,"DEGs, shared control",CTNNB1,0.9771051340724488
 split_half,independent controls,CYCS,0.7717791321415074
 split_half,shared control,CYCS,0.7782514572625471
+split_half,"DEGs, shared control",CYCS,0.9284591149889306
 split_half,independent controls,CYFIP1,0.6714852030853289
 split_half,shared control,CYFIP1,0.6917437780172212
+split_half,"DEGs, shared control",CYFIP1,0.9378589763225063
 split_half,independent controls,DCK,0.8949412138143542
 split_half,shared control,DCK,0.9032097677005858
+split_half,"DEGs, shared control",DCK,0.9670264350410217
 split_half,independent controls,DHX9,0.7544121462399243
 split_half,shared control,DHX9,0.7579239445247526
+split_half,"DEGs, shared control",DHX9,0.9158594230385685
 split_half,independent controls,DPF2,0.23162565426213078
 split_half,shared control,DPF2,0.2569543856096728
+split_half,"DEGs, shared control",DPF2,0.9661685261884527
 split_half,independent controls,EHMT2,0.9630719665609333
 split_half,shared control,EHMT2,0.9651949711421481
+split_half,"DEGs, shared control",EHMT2,0.9784199085217056
 split_half,independent controls,ELAC2,0.7775299733737486
 split_half,shared control,ELAC2,0.7787160622702294
+split_half,"DEGs, shared control",ELAC2,0.9290128865609362
 split_half,independent controls,EP300,0.989549540404448
 split_half,shared control,EP300,0.9906118698506906
+split_half,"DEGs, shared control",EP300,0.9924230282104447
 split_half,independent controls,EPHX1,0.5005342787370837
 split_half,shared control,EPHX1,0.5127655583476066
+split_half,"DEGs, shared control",EPHX1,0.9895289242982995
 split_half,independent controls,FGFR1,0.9094104843165807
 split_half,shared control,FGFR1,0.9133733140934452
+split_half,"DEGs, shared control",FGFR1,0.9669738680966504
 split_half,independent controls,FIBP,0.6478934445104826
 split_half,shared control,FIBP,0.6770277678108959
+split_half,"DEGs, shared control",FIBP,0.9926176749621622
 split_half,independent controls,GRB10,0.8409411048932249
 split_half,shared control,GRB10,0.8676723686160284
+split_half,"DEGs, shared control",GRB10,0.9654462905885237
 split_half,independent controls,GULP1,0.2677305886160247
 split_half,shared control,GULP1,0.293780230678274
+split_half,"DEGs, shared control",GULP1,0.9930952181688685
 split_half,independent controls,HAX1,0.42888458336368235
 split_half,shared control,HAX1,0.4465285214413777
+split_half,"DEGs, shared control",HAX1,0.9487476118295622
 split_half,independent controls,HDGF,0.8235390689595835
 split_half,shared control,HDGF,0.844984404327666
+split_half,"DEGs, shared control",HDGF,0.9930592222662245
 split_half,independent controls,HMGCS1,0.8242419853251665
 split_half,shared control,HMGCS1,0.8305944200790103
+split_half,"DEGs, shared control",HMGCS1,0.9626007094191925
 split_half,independent controls,HSP90B1,0.8331562709128921
 split_half,shared control,HSP90B1,0.8354885604345968
+split_half,"DEGs, shared control",HSP90B1,0.9355342337290171
 split_half,independent controls,INO80B,0.7982668676707746
 split_half,shared control,INO80B,0.7989678314102285
+split_half,"DEGs, shared control",INO80B,0.9174606780004669
 split_half,independent controls,JMJD1C,0.5494825301607136
 split_half,shared control,JMJD1C,0.5535394087222851
+split_half,"DEGs, shared control",JMJD1C,0.9127612409081379
 split_half,independent controls,LAP3,0.36606718560546986
 split_half,shared control,LAP3,0.3858087529665848
+split_half,"DEGs, shared control",LAP3,0.9898529055886602
 split_half,independent controls,LBR,0.31281707844668155
 split_half,shared control,LBR,0.3294454864793893
+split_half,"DEGs, shared control",LBR,0.9601406239493727
 split_half,independent controls,LTBR,0.8224581951413356
 split_half,shared control,LTBR,0.830916059919885
+split_half,"DEGs, shared control",LTBR,0.9558290134268056
 split_half,independent controls,MED15,0.9267278818718252
 split_half,shared control,MED15,0.9374731146372381
+split_half,"DEGs, shared control",MED15,0.9649304936306474
 split_half,independent controls,MED19,0.9863749178142062
 split_half,shared control,MED19,0.9871576798555087
+split_half,"DEGs, shared control",MED19,0.9896001350394633
 split_half,independent controls,MED23,0.8724151218676137
 split_half,shared control,MED23,0.8770530028291064
+split_half,"DEGs, shared control",MED23,0.9556610811931158
 split_half,independent controls,MED25,0.9467905505634844
 split_half,shared control,MED25,0.9513584470351777
+split_half,"DEGs, shared control",MED25,0.9719982459947492
 split_half,independent controls,MFSD10,0.20074551949453395
 split_half,shared control,MFSD10,0.26021741029654555
+split_half,"DEGs, shared control",MFSD10,0.9959730003488979
 split_half,independent controls,MLLT1,0.8094716828885834
 split_half,shared control,MLLT1,0.822127438439128
+split_half,"DEGs, shared control",MLLT1,0.9343183905420634
 split_half,independent controls,MORN2,0.4073551987673615
 split_half,shared control,MORN2,0.446407278926248
+split_half,"DEGs, shared control",MORN2,0.993524026320171
 split_half,independent controls,MPC2,0.1310202710067327
 split_half,shared control,MPC2,0.15681238686555987
+split_half,"DEGs, shared control",MPC2,0.9940737780969439
 split_half,independent controls,NCAPH2,0.5758527220444852
 split_half,shared control,NCAPH2,0.5767808722831332
+split_half,"DEGs, shared control",NCAPH2,0.9335637020906092
 split_half,independent controls,NCKAP1,0.9021419717717146
 split_half,shared control,NCKAP1,0.9062248501292233
+split_half,"DEGs, shared control",NCKAP1,0.9600762585631453
 split_half,independent controls,NDUFB9,0.725314848371278
 split_half,shared control,NDUFB9,0.7373963806809453
+split_half,"DEGs, shared control",NDUFB9,0.9227893836370556
 split_half,independent controls,NDUFC2,0.7694033998467147
 split_half,shared control,NDUFC2,0.7829542313159492
+split_half,"DEGs, shared control",NDUFC2,0.9204423678568134
 split_half,independent controls,NEK2,0.6633731312196768
 split_half,shared control,NEK2,0.6784961866840705
+split_half,"DEGs, shared control",NEK2,0.956344979739726
 split_half,independent controls,NELFE,0.8184814307101416
 split_half,shared control,NELFE,0.8192497201235744
+split_half,"DEGs, shared control",NELFE,0.9327457118487901
 split_half,independent controls,NFATC3,0.17197566117409865
 split_half,shared control,NFATC3,0.19426916511188594
+split_half,"DEGs, shared control",NFATC3,0.9994426727625216
 split_half,independent controls,NFX1,0.5689647273612819
 split_half,shared control,NFX1,0.594687129809356
+split_half,"DEGs, shared control",NFX1,0.9615833421835627
 split_half,independent controls,NGRN,0.8929180085541475
 split_half,shared control,NGRN,0.8997845073737467
+split_half,"DEGs, shared control",NGRN,0.9612532163120538
 split_half,independent controls,NSDHL,0.9440031426326433
 split_half,shared control,NSDHL,0.9451598849930675
+split_half,"DEGs, shared control",NSDHL,0.9714500752034922
 split_half,independent controls,NUDT9,0.5877567382948142
 split_half,shared control,NUDT9,0.6244899396146186
+split_half,"DEGs, shared control",NUDT9,0.9982801032567648
 split_half,independent controls,OAZ1,0.2784588157740909
 split_half,shared control,OAZ1,0.29824585356662914
+split_half,"DEGs, shared control",OAZ1,0.961306048263826
 split_half,independent controls,OSTC,0.5778503947088874
 split_half,shared control,OSTC,0.5819455924025899
+split_half,"DEGs, shared control",OSTC,0.9154430820966343
 split_half,independent controls,PBX3,0.3145750273035044
 split_half,shared control,PBX3,0.33979793454203155
+split_half,"DEGs, shared control",PBX3,0.9977999771601911
 split_half,independent controls,PCCB,0.019953403967893187
 split_half,shared control,PCCB,0.08065358472894357
 split_half,independent controls,PGAM1,0.9502887393522551
 split_half,shared control,PGAM1,0.9528344305474515
+split_half,"DEGs, shared control",PGAM1,0.9703477721252606
 split_half,independent controls,PHF12,0.9868649285841917
 split_half,shared control,PHF12,0.9881990989483412
+split_half,"DEGs, shared control",PHF12,0.9906800246087617
 split_half,independent controls,PIAS1,0.7657879979987985
 split_half,shared control,PIAS1,0.7775264458970554
+split_half,"DEGs, shared control",PIAS1,0.9305659008561367
 split_half,independent controls,PLAGL2,0.8436158869197763
 split_half,shared control,PLAGL2,0.8632731438895528
+split_half,"DEGs, shared control",PLAGL2,0.9628288932368557
 split_half,independent controls,PSME1,0.9642429999683095
 split_half,shared control,PSME1,0.9661038995488651
+split_half,"DEGs, shared control",PSME1,0.9805039133778636
 split_half,independent controls,PSMG1,0.7256699492626065
 split_half,shared control,PSMG1,0.7270423349784773
+split_half,"DEGs, shared control",PSMG1,0.8927898628718522
 split_half,independent controls,RBPJ,0.6591516070739206
 split_half,shared control,RBPJ,0.6687637564752524
+split_half,"DEGs, shared control",RBPJ,0.9272516284967023
 split_half,independent controls,RFX5,0.2382402987191177
 split_half,shared control,RFX5,0.26020784649405865
+split_half,"DEGs, shared control",RFX5,0.9742382707998283
 split_half,independent controls,RNF40,0.8771739530092058
 split_half,shared control,RNF40,0.8784378186756971
+split_half,"DEGs, shared control",RNF40,0.9376052397670644
 split_half,independent controls,RRM2,0.6754003331567723
 split_half,shared control,RRM2,0.6998494933131525
+split_half,"DEGs, shared control",RRM2,0.9295373320255623
 split_half,independent controls,SAFB2,0.9655584789724813
 split_half,shared control,SAFB2,0.968552440577985
+split_half,"DEGs, shared control",SAFB2,0.9818238135985005
 split_half,independent controls,SBDS,0.9220949867085011
 split_half,shared control,SBDS,0.9264685696516421
+split_half,"DEGs, shared control",SBDS,0.9592370267095768
 split_half,independent controls,SCCPDH,0.8971498111561641
 split_half,shared control,SCCPDH,0.9037108327133218
+split_half,"DEGs, shared control",SCCPDH,0.962881633625638
 split_half,independent controls,SET,0.5779226715809017
 split_half,shared control,SET,0.5977503199849384
+split_half,"DEGs, shared control",SET,0.8947250767328659
 split_half,independent controls,SETDB1,0.9766916106835221
 split_half,shared control,SETDB1,0.9780513177483318
+split_half,"DEGs, shared control",SETDB1,0.986892142924239
 split_half,independent controls,SLC5A6,0.1943507364853372
 split_half,shared control,SLC5A6,0.20824232620996946
+split_half,"DEGs, shared control",SLC5A6,0.9994524873986091
 split_half,independent controls,SOX4,0.9562020557194537
 split_half,shared control,SOX4,0.9626567078568995
+split_half,"DEGs, shared control",SOX4,0.9763630056121005
 split_half,independent controls,STUB1,0.37662331508721625
 split_half,shared control,STUB1,0.4258797410338825
+split_half,"DEGs, shared control",STUB1,0.9472803923063471
 split_half,independent controls,STXBP1,0.6468201649548451
 split_half,shared control,STXBP1,0.6979187588621751
+split_half,"DEGs, shared control",STXBP1,0.9819965633380241
 split_half,independent controls,TAF11,0.8944912561974743
 split_half,shared control,TAF11,0.8953260710396362
+split_half,"DEGs, shared control",TAF11,0.9460737697933811
 split_half,independent controls,THAP11,0.9517787317983617
 split_half,shared control,THAP11,0.9528348300280252
+split_half,"DEGs, shared control",THAP11,0.9718069878881106
 split_half,independent controls,TNFRSF12A,0.16198117665944117
 split_half,shared control,TNFRSF12A,0.20188409841056038
 split_half,independent controls,TOR1A,0.4594091379884553
 split_half,shared control,TOR1A,0.4970432368348293
+split_half,"DEGs, shared control",TOR1A,0.924272937549434
 split_half,independent controls,TRAFD1,0.1409983821956216
 split_half,shared control,TRAFD1,0.17421749063692335
+split_half,"DEGs, shared control",TRAFD1,0.9592796500564341
 split_half,independent controls,TSFM,0.9021387159829781
 split_half,shared control,TSFM,0.9086226443077239
+split_half,"DEGs, shared control",TSFM,0.9618055628932239
 split_half,independent controls,TSKU,0.14351200685789595
 split_half,shared control,TSKU,0.167756924901271
+split_half,"DEGs, shared control",TSKU,0.9579766498940138
 split_half,independent controls,UGDH,0.7705202925376468
 split_half,shared control,UGDH,0.786885020891144
+split_half,"DEGs, shared control",UGDH,0.9644034273014233
 split_half,independent controls,UGP2,0.4662976749355231
 split_half,shared control,UGP2,0.49974427033422353
+split_half,"DEGs, shared control",UGP2,0.9911110856874448
 split_half,independent controls,ZBTB39,0.8013662616816681
 split_half,shared control,ZBTB39,0.8052950310033172
+split_half,"DEGs, shared control",ZBTB39,0.9377335684339537
 split_half,independent controls,ZFP62,0.737645865060229
 split_half,shared control,ZFP62,0.741045502591552
+split_half,"DEGs, shared control",ZFP62,0.9182667286231695
 split_half,independent controls,ZNF107,0.38466211972699954
 split_half,shared control,ZNF107,0.41555318293476734
+split_half,"DEGs, shared control",ZNF107,0.9984274261454339
 split_half,independent controls,ZNF32,0.17250687364622316
 split_half,shared control,ZNF32,0.1903723064004625
+split_half,"DEGs, shared control",ZNF32,0.986266484415408
 split_half,independent controls,ZNF664,0.3750383750489312
 split_half,shared control,ZNF664,0.4181880506741715
+split_half,"DEGs, shared control",ZNF664,0.9717382923772337
 split_half,independent controls,ZNF850,0.3756071880374795
 split_half,shared control,ZNF850,0.4011421765069046
+split_half,"DEGs, shared control",ZNF850,0.9943473827084647
 split_half,independent controls,ZNF92,0.3759090130996648
 split_half,shared control,ZNF92,0.39579372395925155
+split_half,"DEGs, shared control",ZNF92,0.9945901728057556
 split_half,independent controls,ZRSR2,0.6647854751615395
 split_half,shared control,ZRSR2,0.6650978912547569
+split_half,"DEGs, shared control",ZRSR2,0.9083071348337647
 cellgemma_global,independent controls,AASS,0.059615643976149865
 cellgemma_global,shared control,AASS,0.08229956885000016
+cellgemma_global,"DEGs, shared control",AASS,0.24863328078324623
 cellgemma_global,independent controls,ACTN1,0.1243437208497787
 cellgemma_global,shared control,ACTN1,0.032580007946934456
+cellgemma_global,"DEGs, shared control",ACTN1,0.037246289498051144
 cellgemma_global,independent controls,ADNP,0.22513774262654107
 cellgemma_global,shared control,ADNP,0.1376616689556919
+cellgemma_global,"DEGs, shared control",ADNP,0.22394140283871272
 cellgemma_global,independent controls,ANKZF1,0.11616086735524961
 cellgemma_global,shared control,ANKZF1,0.06501207183891236
+cellgemma_global,"DEGs, shared control",ANKZF1,0.1324626481059192
 cellgemma_global,independent controls,APOE,0.05137599739605568
 cellgemma_global,shared control,APOE,0.07428242645944727
+cellgemma_global,"DEGs, shared control",APOE,0.10766045712774457
 cellgemma_global,independent controls,ARID3A,0.0047514628604390366
 cellgemma_global,shared control,ARID3A,0.03707024339037092
+cellgemma_global,"DEGs, shared control",ARID3A,0.04495133742193465
 cellgemma_global,independent controls,ASF1A,0.06984493113710413
 cellgemma_global,shared control,ASF1A,0.08150601132661164
+cellgemma_global,"DEGs, shared control",ASF1A,0.13049524816457683
 cellgemma_global,independent controls,ATF4,0.12685821155792046
 cellgemma_global,shared control,ATF4,0.09114714923789602
+cellgemma_global,"DEGs, shared control",ATF4,0.18986375113347753
 cellgemma_global,independent controls,BECN1,0.20911586777981903
 cellgemma_global,shared control,BECN1,0.06061519055257034
+cellgemma_global,"DEGs, shared control",BECN1,0.1750112626303197
 cellgemma_global,independent controls,BRPF1,0.08654558522547205
 cellgemma_global,shared control,BRPF1,0.04629263654020286
+cellgemma_global,"DEGs, shared control",BRPF1,0.07895145053173318
 cellgemma_global,independent controls,CD276,0.03450395449967351
 cellgemma_global,shared control,CD276,0.03866085513579319
+cellgemma_global,"DEGs, shared control",CD276,0.14458391293929912
 cellgemma_global,independent controls,CDC25B,0.1119736283138425
 cellgemma_global,shared control,CDC25B,0.09783544024866724
+cellgemma_global,"DEGs, shared control",CDC25B,0.12565658487625772
 cellgemma_global,independent controls,CNN3,-0.03145460922921469
 cellgemma_global,shared control,CNN3,0.04301242719590721
+cellgemma_global,"DEGs, shared control",CNN3,-0.3428480885173429
 cellgemma_global,independent controls,COASY,-0.0229680312596283
 cellgemma_global,shared control,COASY,-0.023041883766828107
+cellgemma_global,"DEGs, shared control",COASY,-0.07914096477625657
 cellgemma_global,independent controls,COL6A1,-0.016283159855173982
 cellgemma_global,shared control,COL6A1,0.06276190490077185
 cellgemma_global,independent controls,CREM,0.047745051589143134
 cellgemma_global,shared control,CREM,0.003925799345096568
+cellgemma_global,"DEGs, shared control",CREM,0.0683981858609358
 cellgemma_global,independent controls,CSNK1E,0.05059984945736833
 cellgemma_global,shared control,CSNK1E,0.08957758659153703
+cellgemma_global,"DEGs, shared control",CSNK1E,0.09776069480360064
 cellgemma_global,independent controls,CTBP2,0.06537685725052189
 cellgemma_global,shared control,CTBP2,0.038380238610294146
+cellgemma_global,"DEGs, shared control",CTBP2,0.06954377789706265
 cellgemma_global,independent controls,CTNNB1,0.05491918518105904
 cellgemma_global,shared control,CTNNB1,0.11770990034719098
+cellgemma_global,"DEGs, shared control",CTNNB1,0.1410354299236587
 cellgemma_global,independent controls,CYCS,0.2692031521927397
 cellgemma_global,shared control,CYCS,0.08201585421790031
+cellgemma_global,"DEGs, shared control",CYCS,0.16778036797347354
 cellgemma_global,independent controls,CYFIP1,0.10949357919310483
 cellgemma_global,shared control,CYFIP1,0.10278263072875006
+cellgemma_global,"DEGs, shared control",CYFIP1,0.17957923333482476
 cellgemma_global,independent controls,DCK,0.09709176561324157
 cellgemma_global,shared control,DCK,0.11041284472360276
+cellgemma_global,"DEGs, shared control",DCK,0.159641828434076
 cellgemma_global,independent controls,DHX9,0.047453775361711574
 cellgemma_global,shared control,DHX9,0.09218914121579215
+cellgemma_global,"DEGs, shared control",DHX9,0.12859869373322344
 cellgemma_global,independent controls,DPF2,0.04864778437681385
 cellgemma_global,shared control,DPF2,0.09109386427397027
+cellgemma_global,"DEGs, shared control",DPF2,0.29933154456578853
 cellgemma_global,independent controls,EHMT2,0.11191442671688095
 cellgemma_global,shared control,EHMT2,0.05321040947740866
+cellgemma_global,"DEGs, shared control",EHMT2,0.06747801098845627
 cellgemma_global,independent controls,ELAC2,0.28361122462976013
 cellgemma_global,shared control,ELAC2,0.15852808742054555
+cellgemma_global,"DEGs, shared control",ELAC2,0.3042134320918281
 cellgemma_global,independent controls,EP300,0.07706364407017512
 cellgemma_global,shared control,EP300,0.07378471249828872
+cellgemma_global,"DEGs, shared control",EP300,0.08414147295219304
 cellgemma_global,independent controls,EPHX1,0.029744491952638175
 cellgemma_global,shared control,EPHX1,0.05333795730235273
+cellgemma_global,"DEGs, shared control",EPHX1,0.14849384600485488
 cellgemma_global,independent controls,FGFR1,0.03387512857341164
 cellgemma_global,shared control,FGFR1,0.06868633155002205
+cellgemma_global,"DEGs, shared control",FGFR1,0.07848266691632642
 cellgemma_global,independent controls,FIBP,0.0024992329579069045
 cellgemma_global,shared control,FIBP,0.022170817074393483
+cellgemma_global,"DEGs, shared control",FIBP,0.010186524150230324
 cellgemma_global,independent controls,GRB10,0.03477821941573834
 cellgemma_global,shared control,GRB10,0.0742008272011097
+cellgemma_global,"DEGs, shared control",GRB10,0.10740475257294942
 cellgemma_global,independent controls,GULP1,0.04926112762025728
 cellgemma_global,shared control,GULP1,0.0715060242247674
+cellgemma_global,"DEGs, shared control",GULP1,0.07112010031759768
 cellgemma_global,independent controls,HAX1,0.12401205186298205
 cellgemma_global,shared control,HAX1,0.06243256783863279
+cellgemma_global,"DEGs, shared control",HAX1,0.17096398074593416
 cellgemma_global,independent controls,HDGF,-0.044066115579309895
 cellgemma_global,shared control,HDGF,0.017904077511915178
+cellgemma_global,"DEGs, shared control",HDGF,-0.002838106307103031
 cellgemma_global,independent controls,HMGCS1,-0.006852126146210695
 cellgemma_global,shared control,HMGCS1,0.05439751837124811
+cellgemma_global,"DEGs, shared control",HMGCS1,0.03654704377237633
 cellgemma_global,independent controls,HSP90B1,0.2649788967694733
 cellgemma_global,shared control,HSP90B1,0.10848469118214421
+cellgemma_global,"DEGs, shared control",HSP90B1,0.17693835153672405
 cellgemma_global,independent controls,INO80B,0.06814414129582151
 cellgemma_global,shared control,INO80B,0.06483694802640276
+cellgemma_global,"DEGs, shared control",INO80B,0.09109872993889566
 cellgemma_global,independent controls,JMJD1C,-0.005430316129246377
 cellgemma_global,shared control,JMJD1C,0.032515170210142254
+cellgemma_global,"DEGs, shared control",JMJD1C,0.0022109400445691945
 cellgemma_global,independent controls,LAP3,0.02272496654011985
 cellgemma_global,shared control,LAP3,0.06334889807666434
+cellgemma_global,"DEGs, shared control",LAP3,0.10700349232766858
 cellgemma_global,independent controls,LBR,0.06752337157341269
 cellgemma_global,shared control,LBR,0.039826790464675396
+cellgemma_global,"DEGs, shared control",LBR,-0.09803478344648948
 cellgemma_global,independent controls,LTBR,0.18177060979692983
 cellgemma_global,shared control,LTBR,0.08300053654400556
+cellgemma_global,"DEGs, shared control",LTBR,0.1444474349956033
 cellgemma_global,independent controls,MED15,0.2626383724804293
 cellgemma_global,shared control,MED15,0.0789652652453242
+cellgemma_global,"DEGs, shared control",MED15,0.11460345090431467
 cellgemma_global,independent controls,MED19,0.3405965612425266
 cellgemma_global,shared control,MED19,0.25925248860272954
+cellgemma_global,"DEGs, shared control",MED19,0.2863265048441291
 cellgemma_global,independent controls,MED23,0.3580500955405881
 cellgemma_global,shared control,MED23,0.15972892873327538
+cellgemma_global,"DEGs, shared control",MED23,0.29985977457609087
 cellgemma_global,independent controls,MED25,0.17711442447336667
 cellgemma_global,shared control,MED25,0.08795599411777001
+cellgemma_global,"DEGs, shared control",MED25,0.11145285336673426
 cellgemma_global,independent controls,MFSD10,0.04608392636151772
 cellgemma_global,shared control,MFSD10,0.02989283120357395
+cellgemma_global,"DEGs, shared control",MFSD10,-0.14019934663189187
 cellgemma_global,independent controls,MLLT1,0.051797509847067366
 cellgemma_global,shared control,MLLT1,0.04427362327229991
+cellgemma_global,"DEGs, shared control",MLLT1,0.06626019648145733
 cellgemma_global,independent controls,MORN2,-0.053220064568037934
 cellgemma_global,shared control,MORN2,0.06263635859147802
+cellgemma_global,"DEGs, shared control",MORN2,-0.02113521422830994
 cellgemma_global,independent controls,MPC2,0.03837969778998738
 cellgemma_global,shared control,MPC2,0.020744351560711638
+cellgemma_global,"DEGs, shared control",MPC2,0.06847675662650536
 cellgemma_global,independent controls,NCAPH2,0.11662522207710192
 cellgemma_global,shared control,NCAPH2,0.05173312626733803
+cellgemma_global,"DEGs, shared control",NCAPH2,0.17991355478117405
 cellgemma_global,independent controls,NCKAP1,0.19006335907348615
 cellgemma_global,shared control,NCKAP1,0.09291240680371003
+cellgemma_global,"DEGs, shared control",NCKAP1,0.13727043571867228
 cellgemma_global,independent controls,NDUFB9,0.28886238079274607
 cellgemma_global,shared control,NDUFB9,0.1124457648198273
+cellgemma_global,"DEGs, shared control",NDUFB9,0.23602950603609651
 cellgemma_global,independent controls,NDUFC2,0.3349716374013658
 cellgemma_global,shared control,NDUFC2,0.09136376423223712
+cellgemma_global,"DEGs, shared control",NDUFC2,0.18576483316815381
 cellgemma_global,independent controls,NEK2,0.05349575648973632
 cellgemma_global,shared control,NEK2,0.07988503848917985
+cellgemma_global,"DEGs, shared control",NEK2,0.12930003912084415
 cellgemma_global,independent controls,NELFE,0.09701406209481045
 cellgemma_global,shared control,NELFE,0.08645915622862821
+cellgemma_global,"DEGs, shared control",NELFE,0.13214901772804524
 cellgemma_global,independent controls,NFATC3,-0.03505150452892917
 cellgemma_global,shared control,NFATC3,-0.008232284075408497
+cellgemma_global,"DEGs, shared control",NFATC3,-0.059512569580532734
 cellgemma_global,independent controls,NFX1,0.06049612633072601
 cellgemma_global,shared control,NFX1,0.03443074676552168
+cellgemma_global,"DEGs, shared control",NFX1,0.06777690866215488
 cellgemma_global,independent controls,NGRN,0.09073188275921543
 cellgemma_global,shared control,NGRN,0.05748654050031034
+cellgemma_global,"DEGs, shared control",NGRN,0.09254884900865112
 cellgemma_global,independent controls,NSDHL,0.36642208586448755
 cellgemma_global,shared control,NSDHL,0.21241449671844528
+cellgemma_global,"DEGs, shared control",NSDHL,0.28731331762276335
 cellgemma_global,independent controls,NUDT9,0.006938964632360513
 cellgemma_global,shared control,NUDT9,0.08053195941126912
+cellgemma_global,"DEGs, shared control",NUDT9,0.11289658469882227
 cellgemma_global,independent controls,OAZ1,0.0595961292587465
 cellgemma_global,shared control,OAZ1,0.05154247221470404
+cellgemma_global,"DEGs, shared control",OAZ1,-0.03614448687091534
 cellgemma_global,independent controls,OSTC,0.21064249168169055
 cellgemma_global,shared control,OSTC,0.07652904357135004
+cellgemma_global,"DEGs, shared control",OSTC,0.250371831739591
 cellgemma_global,independent controls,PBX3,0.04830142407952655
 cellgemma_global,shared control,PBX3,0.07747737217352484
+cellgemma_global,"DEGs, shared control",PBX3,0.03857165302514664
 cellgemma_global,independent controls,PCCB,0.013774638351029626
 cellgemma_global,shared control,PCCB,0.05863943765138811
 cellgemma_global,independent controls,PGAM1,0.08398288560288558
 cellgemma_global,shared control,PGAM1,0.06097993713291963
+cellgemma_global,"DEGs, shared control",PGAM1,0.0786813750620399
 cellgemma_global,independent controls,PHF12,0.03468127714526771
 cellgemma_global,shared control,PHF12,0.03564103137764972
+cellgemma_global,"DEGs, shared control",PHF12,0.041787390305670094
 cellgemma_global,independent controls,PIAS1,0.028760571011928998
 cellgemma_global,shared control,PIAS1,0.04533479406739342
+cellgemma_global,"DEGs, shared control",PIAS1,0.0682097130111805
 cellgemma_global,independent controls,PLAGL2,-0.028315208891048948
 cellgemma_global,shared control,PLAGL2,0.05297055579691238
+cellgemma_global,"DEGs, shared control",PLAGL2,0.08330425650557523
 cellgemma_global,independent controls,PSME1,0.009505554732523586
 cellgemma_global,shared control,PSME1,0.007257609327090577
+cellgemma_global,"DEGs, shared control",PSME1,0.01373677521225993
 cellgemma_global,independent controls,PSMG1,0.11397877469205335
 cellgemma_global,shared control,PSMG1,0.08510647279397482
+cellgemma_global,"DEGs, shared control",PSMG1,0.1567652289754896
 cellgemma_global,independent controls,RBPJ,-0.02326239308004077
 cellgemma_global,shared control,RBPJ,-0.02488773596101248
+cellgemma_global,"DEGs, shared control",RBPJ,-0.09204502630289664
 cellgemma_global,independent controls,RFX5,0.03529430253081797
 cellgemma_global,shared control,RFX5,0.030881917406245078
+cellgemma_global,"DEGs, shared control",RFX5,-0.04449599903250479
 cellgemma_global,independent controls,RNF40,0.2992879040987595
 cellgemma_global,shared control,RNF40,0.18380402998118417
+cellgemma_global,"DEGs, shared control",RNF40,0.26141616865990047
 cellgemma_global,independent controls,RRM2,-0.05651567872879769
 cellgemma_global,shared control,RRM2,0.05941269277365877
+cellgemma_global,"DEGs, shared control",RRM2,0.09578482580398943
 cellgemma_global,independent controls,SAFB2,0.06730565230785907
 cellgemma_global,shared control,SAFB2,0.05379035272108128
+cellgemma_global,"DEGs, shared control",SAFB2,0.0651417567767064
 cellgemma_global,independent controls,SBDS,0.11943129619623784
 cellgemma_global,shared control,SBDS,0.07601163074741699
+cellgemma_global,"DEGs, shared control",SBDS,0.08842351282943989
 cellgemma_global,independent controls,SCCPDH,0.03563147163044117
 cellgemma_global,shared control,SCCPDH,0.024192982919530266
+cellgemma_global,"DEGs, shared control",SCCPDH,0.032626026416579544
 cellgemma_global,independent controls,SET,-0.01301424175371367
 cellgemma_global,shared control,SET,0.026353774564667087
+cellgemma_global,"DEGs, shared control",SET,-0.015734579006513018
 cellgemma_global,independent controls,SETDB1,0.05857129314931279
 cellgemma_global,shared control,SETDB1,0.0744117776523377
+cellgemma_global,"DEGs, shared control",SETDB1,0.10085421703878579
 cellgemma_global,independent controls,SLC5A6,-0.03598991685253124
 cellgemma_global,shared control,SLC5A6,0.05343879616047504
+cellgemma_global,"DEGs, shared control",SLC5A6,-0.13936182180525636
 cellgemma_global,independent controls,SOX4,-0.12213213481362445
 cellgemma_global,shared control,SOX4,0.03951001686452101
+cellgemma_global,"DEGs, shared control",SOX4,0.03512535999055134
 cellgemma_global,independent controls,STUB1,0.004162316312343559
 cellgemma_global,shared control,STUB1,0.05006608422458904
+cellgemma_global,"DEGs, shared control",STUB1,0.30448428181524057
 cellgemma_global,independent controls,STXBP1,-0.03585683380039977
 cellgemma_global,shared control,STXBP1,0.008168642607760051
+cellgemma_global,"DEGs, shared control",STXBP1,0.06466733150974611
 cellgemma_global,independent controls,TAF11,0.30876721997219647
 cellgemma_global,shared control,TAF11,0.17552459333394232
+cellgemma_global,"DEGs, shared control",TAF11,0.24485214307179365
 cellgemma_global,independent controls,THAP11,0.15218035967711951
 cellgemma_global,shared control,THAP11,0.11058132450509277
+cellgemma_global,"DEGs, shared control",THAP11,0.150095638268839
 cellgemma_global,independent controls,TNFRSF12A,0.012517683240709327
 cellgemma_global,shared control,TNFRSF12A,0.029199370127828198
 cellgemma_global,independent controls,TOR1A,0.0787652393156553
 cellgemma_global,shared control,TOR1A,0.058201967060397805
+cellgemma_global,"DEGs, shared control",TOR1A,0.05267917824950721
 cellgemma_global,independent controls,TRAFD1,0.058496284980195046
 cellgemma_global,shared control,TRAFD1,0.021908505137879456
+cellgemma_global,"DEGs, shared control",TRAFD1,0.04534562342827806
 cellgemma_global,independent controls,TSFM,0.4531846773607146
 cellgemma_global,shared control,TSFM,0.11956852822322421
+cellgemma_global,"DEGs, shared control",TSFM,0.1904343699578389
 cellgemma_global,independent controls,TSKU,-0.03308715994083171
 cellgemma_global,shared control,TSKU,0.049286072962558505
+cellgemma_global,"DEGs, shared control",TSKU,0.9839517346580887
 cellgemma_global,independent controls,UGDH,0.0381573665372606
 cellgemma_global,shared control,UGDH,0.034287396178954495
+cellgemma_global,"DEGs, shared control",UGDH,0.06405971287695662
 cellgemma_global,independent controls,UGP2,0.019434597155181105
 cellgemma_global,shared control,UGP2,0.0788118821324777
+cellgemma_global,"DEGs, shared control",UGP2,0.23590567058358158
 cellgemma_global,independent controls,ZBTB39,-0.018298502185036026
 cellgemma_global,shared control,ZBTB39,0.07030052531356219
+cellgemma_global,"DEGs, shared control",ZBTB39,0.06349240608268705
 cellgemma_global,independent controls,ZFP62,0.31137408058742017
 cellgemma_global,shared control,ZFP62,0.14957852086126505
+cellgemma_global,"DEGs, shared control",ZFP62,0.3015361108592036
 cellgemma_global,independent controls,ZNF107,0.030874858416082385
 cellgemma_global,shared control,ZNF107,0.07173100147910451
+cellgemma_global,"DEGs, shared control",ZNF107,0.05187170107818651
 cellgemma_global,independent controls,ZNF32,0.008639239335561932
 cellgemma_global,shared control,ZNF32,0.0794266821604279
+cellgemma_global,"DEGs, shared control",ZNF32,0.05618696254403341
 cellgemma_global,independent controls,ZNF664,-0.03849459902403101
 cellgemma_global,shared control,ZNF664,0.012813949768302331
+cellgemma_global,"DEGs, shared control",ZNF664,0.13821004508383805
 cellgemma_global,independent controls,ZNF850,0.007745748335320581
 cellgemma_global,shared control,ZNF850,0.01672392894195511
+cellgemma_global,"DEGs, shared control",ZNF850,0.12895803829419944
 cellgemma_global,independent controls,ZNF92,0.03290146664347153
 cellgemma_global,shared control,ZNF92,0.04173829647737772
+cellgemma_global,"DEGs, shared control",ZNF92,0.11880064683232844
 cellgemma_global,independent controls,ZRSR2,0.030929471761500554
 cellgemma_global,shared control,ZRSR2,0.005932818702839703
+cellgemma_global,"DEGs, shared control",ZRSR2,-0.014268535551312817
 prompt_prior,independent controls,AASS,0.09867597773145345
 prompt_prior,shared control,AASS,0.08231543421588099
+prompt_prior,"DEGs, shared control",AASS,0.27967949811862614
 prompt_prior,independent controls,ACTN1,0.20011174352168182
 prompt_prior,shared control,ACTN1,-0.004056004106403596
+prompt_prior,"DEGs, shared control",ACTN1,0.055865676961694075
 prompt_prior,independent controls,ADNP,0.3617590422637391
 prompt_prior,shared control,ADNP,0.14356507620301834
+prompt_prior,"DEGs, shared control",ADNP,0.2649922785298232
 prompt_prior,independent controls,ANKZF1,0.3960526177411885
 prompt_prior,shared control,ANKZF1,0.08102695917221919
+prompt_prior,"DEGs, shared control",ANKZF1,0.2010715440219529
 prompt_prior,independent controls,APOE,0.019291384349050915
 prompt_prior,shared control,APOE,0.10712593518325875
+prompt_prior,"DEGs, shared control",APOE,0.1031268778700446
 prompt_prior,independent controls,ARID3A,0.24671398132816202
 prompt_prior,shared control,ARID3A,0.11473512938407404
+prompt_prior,"DEGs, shared control",ARID3A,0.16004706219903383
 prompt_prior,independent controls,ASF1A,0.1362043711680702
 prompt_prior,shared control,ASF1A,0.02905970436661015
+prompt_prior,"DEGs, shared control",ASF1A,0.12456957828167531
 prompt_prior,independent controls,ATF4,-0.057748905518759636
 prompt_prior,shared control,ATF4,0.031992595895939765
+prompt_prior,"DEGs, shared control",ATF4,-0.04934099707692079
 prompt_prior,independent controls,BECN1,0.4919125724003683
 prompt_prior,shared control,BECN1,0.11516524583613094
+prompt_prior,"DEGs, shared control",BECN1,0.30171004483637714
 prompt_prior,independent controls,BRPF1,0.3345302568246291
 prompt_prior,shared control,BRPF1,0.12348684575434153
+prompt_prior,"DEGs, shared control",BRPF1,0.2288867878864773
 prompt_prior,independent controls,CD276,0.06788839461633
 prompt_prior,shared control,CD276,0.037159233847025346
+prompt_prior,"DEGs, shared control",CD276,-0.08144382867496547
 prompt_prior,independent controls,CDC25B,0.12044934302806573
 prompt_prior,shared control,CDC25B,0.06220530849366134
+prompt_prior,"DEGs, shared control",CDC25B,0.09253983282279482
 prompt_prior,independent controls,CNN3,-0.05587714100201132
 prompt_prior,shared control,CNN3,0.04948302480726859
+prompt_prior,"DEGs, shared control",CNN3,-0.09520070171019272
 prompt_prior,independent controls,COASY,-0.04934539425219062
 prompt_prior,shared control,COASY,-0.10886092418862266
+prompt_prior,"DEGs, shared control",COASY,-0.05441548424310236
 prompt_prior,independent controls,COL6A1,-0.02280044298879052
 prompt_prior,shared control,COL6A1,0.0701172664906716
 prompt_prior,independent controls,CREM,0.11513500087451928
 prompt_prior,shared control,CREM,-0.1925253850366673
+prompt_prior,"DEGs, shared control",CREM,-0.2177932536424106
 prompt_prior,independent controls,CSNK1E,0.06615573029897552
 prompt_prior,shared control,CSNK1E,0.014463612097583059
+prompt_prior,"DEGs, shared control",CSNK1E,0.026986027873894505
 prompt_prior,independent controls,CTBP2,0.25971421642960346
 prompt_prior,shared control,CTBP2,0.07972385370968495
+prompt_prior,"DEGs, shared control",CTBP2,0.12744831389822422
 prompt_prior,independent controls,CTNNB1,0.3618670896113445
 prompt_prior,shared control,CTNNB1,-0.0868249468111497
+prompt_prior,"DEGs, shared control",CTNNB1,-0.043947024052168514
 prompt_prior,independent controls,CYCS,0.5394640133039843
 prompt_prior,shared control,CYCS,0.14077568020037276
+prompt_prior,"DEGs, shared control",CYCS,0.265992294971912
 prompt_prior,independent controls,CYFIP1,0.016306329335440354
 prompt_prior,shared control,CYFIP1,0.0908659863746086
+prompt_prior,"DEGs, shared control",CYFIP1,0.14927186225691932
 prompt_prior,independent controls,DCK,0.15856733952514976
 prompt_prior,shared control,DCK,0.04839098874456864
+prompt_prior,"DEGs, shared control",DCK,0.08812626334779881
 prompt_prior,independent controls,DHX9,0.2409337815481165
 prompt_prior,shared control,DHX9,0.1597726363234042
+prompt_prior,"DEGs, shared control",DHX9,0.24851263060517825
 prompt_prior,independent controls,DPF2,0.10486314519847618
 prompt_prior,shared control,DPF2,-0.02761748749447272
+prompt_prior,"DEGs, shared control",DPF2,0.28105584561219465
 prompt_prior,independent controls,EHMT2,0.251766966614002
 prompt_prior,shared control,EHMT2,0.11299466920467725
+prompt_prior,"DEGs, shared control",EHMT2,0.14067246114441878
 prompt_prior,independent controls,ELAC2,0.5156422022965138
 prompt_prior,shared control,ELAC2,0.19390454268077753
+prompt_prior,"DEGs, shared control",ELAC2,0.40207962917840867
 prompt_prior,independent controls,EP300,0.2747582082634393
 prompt_prior,shared control,EP300,0.0987489355527743
+prompt_prior,"DEGs, shared control",EP300,0.11650315394973094
 prompt_prior,independent controls,EPHX1,0.012041966409391158
 prompt_prior,shared control,EPHX1,-0.015205072523441433
+prompt_prior,"DEGs, shared control",EPHX1,0.28532551443193693
 prompt_prior,independent controls,FGFR1,0.1814387453479399
 prompt_prior,shared control,FGFR1,0.08917236014102227
+prompt_prior,"DEGs, shared control",FGFR1,0.1208772620428647
 prompt_prior,independent controls,FIBP,-0.00886779326010231
 prompt_prior,shared control,FIBP,-0.019201598559571514
+prompt_prior,"DEGs, shared control",FIBP,0.13097510133339998
 prompt_prior,independent controls,GRB10,0.2893260736796845
 prompt_prior,shared control,GRB10,0.11971367740932357
+prompt_prior,"DEGs, shared control",GRB10,0.16598911498973165
 prompt_prior,independent controls,GULP1,0.13991873634257543
 prompt_prior,shared control,GULP1,-0.016314898526405316
+prompt_prior,"DEGs, shared control",GULP1,-0.1157817051562958
 prompt_prior,independent controls,HAX1,0.36831204302110276
 prompt_prior,shared control,HAX1,0.11883296528188726
+prompt_prior,"DEGs, shared control",HAX1,0.32000445434737873
 prompt_prior,independent controls,HDGF,-0.06400015344900818
 prompt_prior,shared control,HDGF,0.013082288092961233
+prompt_prior,"DEGs, shared control",HDGF,-0.000822939376553125
 prompt_prior,independent controls,HMGCS1,0.20771547650455818
 prompt_prior,shared control,HMGCS1,0.10318008892611011
+prompt_prior,"DEGs, shared control",HMGCS1,0.17707853468377824
 prompt_prior,independent controls,HSP90B1,0.43219429915444885
 prompt_prior,shared control,HSP90B1,0.14211380421123906
+prompt_prior,"DEGs, shared control",HSP90B1,0.2145371965687554
 prompt_prior,independent controls,INO80B,0.3009046794429833
 prompt_prior,shared control,INO80B,0.1613184801310132
+prompt_prior,"DEGs, shared control",INO80B,0.24802524455388095
 prompt_prior,independent controls,JMJD1C,0.12485452099900828
 prompt_prior,shared control,JMJD1C,0.04311233102534616
+prompt_prior,"DEGs, shared control",JMJD1C,0.11564863172237809
 prompt_prior,independent controls,LAP3,0.13199558598258734
 prompt_prior,shared control,LAP3,0.10079352777882468
+prompt_prior,"DEGs, shared control",LAP3,0.30648684072769233
 prompt_prior,independent controls,LBR,0.05191022506143588
 prompt_prior,shared control,LBR,0.032684367071657006
+prompt_prior,"DEGs, shared control",LBR,0.004703647410893486
 prompt_prior,independent controls,LTBR,0.2609589151472636
 prompt_prior,shared control,LTBR,0.07133051290820758
+prompt_prior,"DEGs, shared control",LTBR,0.1053569891442368
 prompt_prior,independent controls,MED15,0.4926667643977461
 prompt_prior,shared control,MED15,0.020502582066629606
+prompt_prior,"DEGs, shared control",MED15,0.05549793827371249
 prompt_prior,independent controls,MED19,0.5223773989194974
 prompt_prior,shared control,MED19,0.31112990803259216
+prompt_prior,"DEGs, shared control",MED19,0.35247084565409875
 prompt_prior,independent controls,MED23,0.3337008467999495
 prompt_prior,shared control,MED23,0.04149438219818833
+prompt_prior,"DEGs, shared control",MED23,0.13950172435509073
 prompt_prior,independent controls,MED25,0.310619877862073
 prompt_prior,shared control,MED25,0.08175535856126757
+prompt_prior,"DEGs, shared control",MED25,0.11593403365754266
 prompt_prior,independent controls,MFSD10,0.11052880476271455
 prompt_prior,shared control,MFSD10,-0.049746892741427844
+prompt_prior,"DEGs, shared control",MFSD10,-0.5320726230624012
 prompt_prior,independent controls,MLLT1,0.2138438919751032
 prompt_prior,shared control,MLLT1,0.010034135103586094
+prompt_prior,"DEGs, shared control",MLLT1,0.04158929269109709
 prompt_prior,independent controls,MORN2,-0.046799205412525295
 prompt_prior,shared control,MORN2,0.07769669756819453
+prompt_prior,"DEGs, shared control",MORN2,-0.024299646205396045
 prompt_prior,independent controls,MPC2,0.07044841932679856
 prompt_prior,shared control,MPC2,0.00925433013334679
+prompt_prior,"DEGs, shared control",MPC2,0.09288416136155057
 prompt_prior,independent controls,NCAPH2,0.3227047563958703
 prompt_prior,shared control,NCAPH2,0.09965039913697855
+prompt_prior,"DEGs, shared control",NCAPH2,0.45718730253543904
 prompt_prior,independent controls,NCKAP1,0.19974347276467094
 prompt_prior,shared control,NCKAP1,0.07928864006810331
+prompt_prior,"DEGs, shared control",NCKAP1,0.1175337160584228
 prompt_prior,independent controls,NDUFB9,0.308941986056099
 prompt_prior,shared control,NDUFB9,0.1313757268653989
+prompt_prior,"DEGs, shared control",NDUFB9,0.20463316700605816
 prompt_prior,independent controls,NDUFC2,0.3187915933677238
 prompt_prior,shared control,NDUFC2,0.045954548843450016
+prompt_prior,"DEGs, shared control",NDUFC2,0.10326287730926342
 prompt_prior,independent controls,NEK2,0.07551328087762055
 prompt_prior,shared control,NEK2,0.07580825870651914
+prompt_prior,"DEGs, shared control",NEK2,0.06388066756698742
 prompt_prior,independent controls,NELFE,0.23091698128571342
 prompt_prior,shared control,NELFE,0.1401758291910239
+prompt_prior,"DEGs, shared control",NELFE,0.2367615797959975
 prompt_prior,independent controls,NFATC3,-0.03297078763420391
 prompt_prior,shared control,NFATC3,-0.0575218507221877
+prompt_prior,"DEGs, shared control",NFATC3,0.04052558272198975
 prompt_prior,independent controls,NFX1,0.06549886034104052
 prompt_prior,shared control,NFX1,0.015304345686329315
+prompt_prior,"DEGs, shared control",NFX1,-0.08955136980630764
 prompt_prior,independent controls,NGRN,0.41284515805727057
 prompt_prior,shared control,NGRN,0.034399504689176824
+prompt_prior,"DEGs, shared control",NGRN,0.08511530518234428
 prompt_prior,independent controls,NSDHL,0.3266392366985607
 prompt_prior,shared control,NSDHL,0.1486889748711598
+prompt_prior,"DEGs, shared control",NSDHL,0.22617540406468253
 prompt_prior,independent controls,NUDT9,-0.01032084489972699
 prompt_prior,shared control,NUDT9,-0.04572071250486454
+prompt_prior,"DEGs, shared control",NUDT9,-0.0036314177825592393
 prompt_prior,independent controls,OAZ1,0.1366553891266817
 prompt_prior,shared control,OAZ1,0.01584711945548581
+prompt_prior,"DEGs, shared control",OAZ1,0.2055032827742087
 prompt_prior,independent controls,OSTC,0.4050677151024936
 prompt_prior,shared control,OSTC,0.09058041158045023
+prompt_prior,"DEGs, shared control",OSTC,0.32393012631597096
 prompt_prior,independent controls,PBX3,-0.03928411855774162
 prompt_prior,shared control,PBX3,-0.012926938586655556
+prompt_prior,"DEGs, shared control",PBX3,0.1199778055486126
 prompt_prior,independent controls,PCCB,0.032988042365918804
 prompt_prior,shared control,PCCB,0.00976392083663993
 prompt_prior,independent controls,PGAM1,0.3119702022278225
 prompt_prior,shared control,PGAM1,0.11475352771738148
+prompt_prior,"DEGs, shared control",PGAM1,0.15781244584605547
 prompt_prior,independent controls,PHF12,0.2008238597435677
 prompt_prior,shared control,PHF12,0.09442282825324069
+prompt_prior,"DEGs, shared control",PHF12,0.10498697886087362
 prompt_prior,independent controls,PIAS1,0.04716032666692939
 prompt_prior,shared control,PIAS1,-0.0008254475029427972
+prompt_prior,"DEGs, shared control",PIAS1,0.0177092136296884
 prompt_prior,independent controls,PLAGL2,0.00653407637597573
 prompt_prior,shared control,PLAGL2,0.039480988115984696
+prompt_prior,"DEGs, shared control",PLAGL2,0.08750685964046263
 prompt_prior,independent controls,PSME1,0.032633305429159425
 prompt_prior,shared control,PSME1,-0.034075242082274894
+prompt_prior,"DEGs, shared control",PSME1,-0.028138751758638007
 prompt_prior,independent controls,PSMG1,0.28127237540549704
 prompt_prior,shared control,PSMG1,0.15012677750135578
+prompt_prior,"DEGs, shared control",PSMG1,0.2787352048986868
 prompt_prior,independent controls,RBPJ,0.09255405838203747
 prompt_prior,shared control,RBPJ,-0.05852420261389832
+prompt_prior,"DEGs, shared control",RBPJ,-0.03713697955796295
 prompt_prior,independent controls,RFX5,0.05529483207025098
 prompt_prior,shared control,RFX5,0.03965731566530637
+prompt_prior,"DEGs, shared control",RFX5,0.11916761499429912
 prompt_prior,independent controls,RNF40,0.2987097604086884
 prompt_prior,shared control,RNF40,0.153058566541005
+prompt_prior,"DEGs, shared control",RNF40,0.24678180729689908
 prompt_prior,independent controls,RRM2,-0.006097694076399804
 prompt_prior,shared control,RRM2,0.06571260562715514
+prompt_prior,"DEGs, shared control",RRM2,0.09312564602118971
 prompt_prior,independent controls,SAFB2,0.2308886772207079
 prompt_prior,shared control,SAFB2,0.07735615878758259
+prompt_prior,"DEGs, shared control",SAFB2,0.10211767485617357
 prompt_prior,independent controls,SBDS,0.24572908507263908
 prompt_prior,shared control,SBDS,0.08781908519049723
+prompt_prior,"DEGs, shared control",SBDS,0.11175475509694806
 prompt_prior,independent controls,SCCPDH,0.26528836158296604
 prompt_prior,shared control,SCCPDH,0.03469072444675356
+prompt_prior,"DEGs, shared control",SCCPDH,0.07492453743899594
 prompt_prior,independent controls,SET,-0.11011305835860287
 prompt_prior,shared control,SET,0.022349875676312046
+prompt_prior,"DEGs, shared control",SET,-0.01213631279481919
 prompt_prior,independent controls,SETDB1,0.11712323780092432
 prompt_prior,shared control,SETDB1,0.06761628597504656
+prompt_prior,"DEGs, shared control",SETDB1,0.08916331498317032
 prompt_prior,independent controls,SLC5A6,-0.06084761609303661
 prompt_prior,shared control,SLC5A6,0.0385573018763356
+prompt_prior,"DEGs, shared control",SLC5A6,0.22985888353785852
 prompt_prior,independent controls,SOX4,-0.08231226090856275
 prompt_prior,shared control,SOX4,-0.03573968548900871
+prompt_prior,"DEGs, shared control",SOX4,-0.03980671206606096
 prompt_prior,independent controls,STUB1,0.06353884146589085
 prompt_prior,shared control,STUB1,-0.06540162666774561
+prompt_prior,"DEGs, shared control",STUB1,0.10372628532496436
 prompt_prior,independent controls,STXBP1,-0.009016724753991059
 prompt_prior,shared control,STXBP1,0.04535795366748372
+prompt_prior,"DEGs, shared control",STXBP1,0.11974679799393478
 prompt_prior,independent controls,TAF11,0.32740207589946835
 prompt_prior,shared control,TAF11,0.049075430350119444
+prompt_prior,"DEGs, shared control",TAF11,0.12955751073203853
 prompt_prior,independent controls,THAP11,0.33334791894747773
 prompt_prior,shared control,THAP11,0.18180298427604868
+prompt_prior,"DEGs, shared control",THAP11,0.24761468827899646
 prompt_prior,independent controls,TNFRSF12A,-0.020965227625691467
 prompt_prior,shared control,TNFRSF12A,0.010969495980414632
 prompt_prior,independent controls,TOR1A,0.20984934930948212
 prompt_prior,shared control,TOR1A,0.07411158152155377
+prompt_prior,"DEGs, shared control",TOR1A,0.08886645067010696
 prompt_prior,independent controls,TRAFD1,-0.1111781987721146
 prompt_prior,shared control,TRAFD1,-0.005957549535127806
+prompt_prior,"DEGs, shared control",TRAFD1,0.22152438264652527
 prompt_prior,independent controls,TSFM,0.45689894688722177
 prompt_prior,shared control,TSFM,0.09361675700075311
+prompt_prior,"DEGs, shared control",TSFM,0.1711695602886182
 prompt_prior,independent controls,TSKU,0.13781453738423785
 prompt_prior,shared control,TSKU,0.014621407055279234
+prompt_prior,"DEGs, shared control",TSKU,-0.05810695179242925
 prompt_prior,independent controls,UGDH,0.14778048099502697
 prompt_prior,shared control,UGDH,0.02191344791874937
+prompt_prior,"DEGs, shared control",UGDH,0.07751637117493186
 prompt_prior,independent controls,UGP2,0.03691365593086858
 prompt_prior,shared control,UGP2,0.07440854408742958
+prompt_prior,"DEGs, shared control",UGP2,0.2834461652850641
 prompt_prior,independent controls,ZBTB39,0.1053260445122282
 prompt_prior,shared control,ZBTB39,0.10715576492660896
+prompt_prior,"DEGs, shared control",ZBTB39,0.16339298650887724
 prompt_prior,independent controls,ZFP62,0.6024016382231435
 prompt_prior,shared control,ZFP62,0.23692610968153102
+prompt_prior,"DEGs, shared control",ZFP62,0.42706108349834765
 prompt_prior,independent controls,ZNF107,0.02765517452120507
 prompt_prior,shared control,ZNF107,0.07515560022015953
+prompt_prior,"DEGs, shared control",ZNF107,0.659061411587742
 prompt_prior,independent controls,ZNF32,0.10252910445825997
 prompt_prior,shared control,ZNF32,-0.03797497200281968
+prompt_prior,"DEGs, shared control",ZNF32,0.11433884257200969
 prompt_prior,independent controls,ZNF664,0.009002732081768548
 prompt_prior,shared control,ZNF664,-0.028223384371176396
+prompt_prior,"DEGs, shared control",ZNF664,0.16440909964481976
 prompt_prior,independent controls,ZNF850,0.03174601215002807
 prompt_prior,shared control,ZNF850,-0.041875584814890385
+prompt_prior,"DEGs, shared control",ZNF850,0.1305518225309474
 prompt_prior,independent controls,ZNF92,0.10869728288668369
 prompt_prior,shared control,ZNF92,-0.027871557122759932
+prompt_prior,"DEGs, shared control",ZNF92,0.3584035570819156
 prompt_prior,independent controls,ZRSR2,0.32292925568767017
 prompt_prior,shared control,ZRSR2,0.1466456337805979
+prompt_prior,"DEGs, shared control",ZRSR2,0.34122678141841356
 control_cell,shared control,AASS,-0.01749312246919272
 control_cell,shared control,ACTN1,0.03366408315728681
 control_cell,shared control,ADNP,-0.03781888609395318
@@ -701,801 +992,1189 @@ control_cell,shared control,ZNF92,0.0081692034068623
 control_cell,shared control,ZRSR2,0.021228762064305302
 no_change,independent controls,AASS,
 no_change,shared control,AASS,
+no_change,"DEGs, shared control",AASS,
 no_change,independent controls,ACTN1,
 no_change,shared control,ACTN1,
+no_change,"DEGs, shared control",ACTN1,
 no_change,independent controls,ADNP,
 no_change,shared control,ADNP,
+no_change,"DEGs, shared control",ADNP,
 no_change,independent controls,ANKZF1,
 no_change,shared control,ANKZF1,
+no_change,"DEGs, shared control",ANKZF1,
 no_change,independent controls,APOE,
 no_change,shared control,APOE,
+no_change,"DEGs, shared control",APOE,
 no_change,independent controls,ARID3A,
 no_change,shared control,ARID3A,
+no_change,"DEGs, shared control",ARID3A,
 no_change,independent controls,ASF1A,
 no_change,shared control,ASF1A,
+no_change,"DEGs, shared control",ASF1A,
 no_change,independent controls,ATF4,
 no_change,shared control,ATF4,
+no_change,"DEGs, shared control",ATF4,
 no_change,independent controls,BECN1,
 no_change,shared control,BECN1,
+no_change,"DEGs, shared control",BECN1,
 no_change,independent controls,BRPF1,
 no_change,shared control,BRPF1,
+no_change,"DEGs, shared control",BRPF1,
 no_change,independent controls,CD276,
 no_change,shared control,CD276,
+no_change,"DEGs, shared control",CD276,
 no_change,independent controls,CDC25B,
 no_change,shared control,CDC25B,
+no_change,"DEGs, shared control",CDC25B,
 no_change,independent controls,CNN3,
 no_change,shared control,CNN3,
+no_change,"DEGs, shared control",CNN3,
 no_change,independent controls,COASY,
 no_change,shared control,COASY,
+no_change,"DEGs, shared control",COASY,
 no_change,independent controls,COL6A1,
 no_change,shared control,COL6A1,
 no_change,independent controls,CREM,
 no_change,shared control,CREM,
+no_change,"DEGs, shared control",CREM,
 no_change,independent controls,CSNK1E,
 no_change,shared control,CSNK1E,
+no_change,"DEGs, shared control",CSNK1E,
 no_change,independent controls,CTBP2,
 no_change,shared control,CTBP2,
+no_change,"DEGs, shared control",CTBP2,
 no_change,independent controls,CTNNB1,
 no_change,shared control,CTNNB1,
+no_change,"DEGs, shared control",CTNNB1,
 no_change,independent controls,CYCS,
 no_change,shared control,CYCS,
+no_change,"DEGs, shared control",CYCS,
 no_change,independent controls,CYFIP1,
 no_change,shared control,CYFIP1,
+no_change,"DEGs, shared control",CYFIP1,
 no_change,independent controls,DCK,
 no_change,shared control,DCK,
+no_change,"DEGs, shared control",DCK,
 no_change,independent controls,DHX9,
 no_change,shared control,DHX9,
+no_change,"DEGs, shared control",DHX9,
 no_change,independent controls,DPF2,
 no_change,shared control,DPF2,
+no_change,"DEGs, shared control",DPF2,
 no_change,independent controls,EHMT2,
 no_change,shared control,EHMT2,
+no_change,"DEGs, shared control",EHMT2,
 no_change,independent controls,ELAC2,
 no_change,shared control,ELAC2,
+no_change,"DEGs, shared control",ELAC2,
 no_change,independent controls,EP300,
 no_change,shared control,EP300,
+no_change,"DEGs, shared control",EP300,
 no_change,independent controls,EPHX1,
 no_change,shared control,EPHX1,
+no_change,"DEGs, shared control",EPHX1,
 no_change,independent controls,FGFR1,
 no_change,shared control,FGFR1,
+no_change,"DEGs, shared control",FGFR1,
 no_change,independent controls,FIBP,
 no_change,shared control,FIBP,
+no_change,"DEGs, shared control",FIBP,
 no_change,independent controls,GRB10,
 no_change,shared control,GRB10,
+no_change,"DEGs, shared control",GRB10,
 no_change,independent controls,GULP1,
 no_change,shared control,GULP1,
+no_change,"DEGs, shared control",GULP1,
 no_change,independent controls,HAX1,
 no_change,shared control,HAX1,
+no_change,"DEGs, shared control",HAX1,
 no_change,independent controls,HDGF,
 no_change,shared control,HDGF,
+no_change,"DEGs, shared control",HDGF,
 no_change,independent controls,HMGCS1,
 no_change,shared control,HMGCS1,
+no_change,"DEGs, shared control",HMGCS1,
 no_change,independent controls,HSP90B1,
 no_change,shared control,HSP90B1,
+no_change,"DEGs, shared control",HSP90B1,
 no_change,independent controls,INO80B,
 no_change,shared control,INO80B,
+no_change,"DEGs, shared control",INO80B,
 no_change,independent controls,JMJD1C,
 no_change,shared control,JMJD1C,
+no_change,"DEGs, shared control",JMJD1C,
 no_change,independent controls,LAP3,
 no_change,shared control,LAP3,
+no_change,"DEGs, shared control",LAP3,
 no_change,independent controls,LBR,
 no_change,shared control,LBR,
+no_change,"DEGs, shared control",LBR,
 no_change,independent controls,LTBR,
 no_change,shared control,LTBR,
+no_change,"DEGs, shared control",LTBR,
 no_change,independent controls,MED15,
 no_change,shared control,MED15,
+no_change,"DEGs, shared control",MED15,
 no_change,independent controls,MED19,
 no_change,shared control,MED19,
+no_change,"DEGs, shared control",MED19,
 no_change,independent controls,MED23,
 no_change,shared control,MED23,
+no_change,"DEGs, shared control",MED23,
 no_change,independent controls,MED25,
 no_change,shared control,MED25,
+no_change,"DEGs, shared control",MED25,
 no_change,independent controls,MFSD10,
 no_change,shared control,MFSD10,
+no_change,"DEGs, shared control",MFSD10,
 no_change,independent controls,MLLT1,
 no_change,shared control,MLLT1,
+no_change,"DEGs, shared control",MLLT1,
 no_change,independent controls,MORN2,
 no_change,shared control,MORN2,
+no_change,"DEGs, shared control",MORN2,
 no_change,independent controls,MPC2,
 no_change,shared control,MPC2,
+no_change,"DEGs, shared control",MPC2,
 no_change,independent controls,NCAPH2,
 no_change,shared control,NCAPH2,
+no_change,"DEGs, shared control",NCAPH2,
 no_change,independent controls,NCKAP1,
 no_change,shared control,NCKAP1,
+no_change,"DEGs, shared control",NCKAP1,
 no_change,independent controls,NDUFB9,
 no_change,shared control,NDUFB9,
+no_change,"DEGs, shared control",NDUFB9,
 no_change,independent controls,NDUFC2,
 no_change,shared control,NDUFC2,
+no_change,"DEGs, shared control",NDUFC2,
 no_change,independent controls,NEK2,
 no_change,shared control,NEK2,
+no_change,"DEGs, shared control",NEK2,
 no_change,independent controls,NELFE,
 no_change,shared control,NELFE,
+no_change,"DEGs, shared control",NELFE,
 no_change,independent controls,NFATC3,
 no_change,shared control,NFATC3,
+no_change,"DEGs, shared control",NFATC3,
 no_change,independent controls,NFX1,
 no_change,shared control,NFX1,
+no_change,"DEGs, shared control",NFX1,
 no_change,independent controls,NGRN,
 no_change,shared control,NGRN,
+no_change,"DEGs, shared control",NGRN,
 no_change,independent controls,NSDHL,
 no_change,shared control,NSDHL,
+no_change,"DEGs, shared control",NSDHL,
 no_change,independent controls,NUDT9,
 no_change,shared control,NUDT9,
+no_change,"DEGs, shared control",NUDT9,
 no_change,independent controls,OAZ1,
 no_change,shared control,OAZ1,
+no_change,"DEGs, shared control",OAZ1,
 no_change,independent controls,OSTC,
 no_change,shared control,OSTC,
+no_change,"DEGs, shared control",OSTC,
 no_change,independent controls,PBX3,
 no_change,shared control,PBX3,
+no_change,"DEGs, shared control",PBX3,
 no_change,independent controls,PCCB,
 no_change,shared control,PCCB,
 no_change,independent controls,PGAM1,
 no_change,shared control,PGAM1,
+no_change,"DEGs, shared control",PGAM1,
 no_change,independent controls,PHF12,
 no_change,shared control,PHF12,
+no_change,"DEGs, shared control",PHF12,
 no_change,independent controls,PIAS1,
 no_change,shared control,PIAS1,
+no_change,"DEGs, shared control",PIAS1,
 no_change,independent controls,PLAGL2,
 no_change,shared control,PLAGL2,
+no_change,"DEGs, shared control",PLAGL2,
 no_change,independent controls,PSME1,
 no_change,shared control,PSME1,
+no_change,"DEGs, shared control",PSME1,
 no_change,independent controls,PSMG1,
 no_change,shared control,PSMG1,
+no_change,"DEGs, shared control",PSMG1,
 no_change,independent controls,RBPJ,
 no_change,shared control,RBPJ,
+no_change,"DEGs, shared control",RBPJ,
 no_change,independent controls,RFX5,
 no_change,shared control,RFX5,
+no_change,"DEGs, shared control",RFX5,
 no_change,independent controls,RNF40,
 no_change,shared control,RNF40,
+no_change,"DEGs, shared control",RNF40,
 no_change,independent controls,RRM2,
 no_change,shared control,RRM2,
+no_change,"DEGs, shared control",RRM2,
 no_change,independent controls,SAFB2,
 no_change,shared control,SAFB2,
+no_change,"DEGs, shared control",SAFB2,
 no_change,independent controls,SBDS,
 no_change,shared control,SBDS,
+no_change,"DEGs, shared control",SBDS,
 no_change,independent controls,SCCPDH,
 no_change,shared control,SCCPDH,
+no_change,"DEGs, shared control",SCCPDH,
 no_change,independent controls,SET,
 no_change,shared control,SET,
+no_change,"DEGs, shared control",SET,
 no_change,independent controls,SETDB1,
 no_change,shared control,SETDB1,
+no_change,"DEGs, shared control",SETDB1,
 no_change,independent controls,SLC5A6,
 no_change,shared control,SLC5A6,
+no_change,"DEGs, shared control",SLC5A6,
 no_change,independent controls,SOX4,
 no_change,shared control,SOX4,
+no_change,"DEGs, shared control",SOX4,
 no_change,independent controls,STUB1,
 no_change,shared control,STUB1,
+no_change,"DEGs, shared control",STUB1,
 no_change,independent controls,STXBP1,
 no_change,shared control,STXBP1,
+no_change,"DEGs, shared control",STXBP1,
 no_change,independent controls,TAF11,
 no_change,shared control,TAF11,
+no_change,"DEGs, shared control",TAF11,
 no_change,independent controls,THAP11,
 no_change,shared control,THAP11,
+no_change,"DEGs, shared control",THAP11,
 no_change,independent controls,TNFRSF12A,
 no_change,shared control,TNFRSF12A,
 no_change,independent controls,TOR1A,
 no_change,shared control,TOR1A,
+no_change,"DEGs, shared control",TOR1A,
 no_change,independent controls,TRAFD1,
 no_change,shared control,TRAFD1,
+no_change,"DEGs, shared control",TRAFD1,
 no_change,independent controls,TSFM,
 no_change,shared control,TSFM,
+no_change,"DEGs, shared control",TSFM,
 no_change,independent controls,TSKU,
 no_change,shared control,TSKU,
+no_change,"DEGs, shared control",TSKU,
 no_change,independent controls,UGDH,
 no_change,shared control,UGDH,
+no_change,"DEGs, shared control",UGDH,
 no_change,independent controls,UGP2,
 no_change,shared control,UGP2,
+no_change,"DEGs, shared control",UGP2,
 no_change,independent controls,ZBTB39,
 no_change,shared control,ZBTB39,
+no_change,"DEGs, shared control",ZBTB39,
 no_change,independent controls,ZFP62,
 no_change,shared control,ZFP62,
+no_change,"DEGs, shared control",ZFP62,
 no_change,independent controls,ZNF107,
 no_change,shared control,ZNF107,
+no_change,"DEGs, shared control",ZNF107,
 no_change,independent controls,ZNF32,
 no_change,shared control,ZNF32,
+no_change,"DEGs, shared control",ZNF32,
 no_change,independent controls,ZNF664,
 no_change,shared control,ZNF664,
+no_change,"DEGs, shared control",ZNF664,
 no_change,independent controls,ZNF850,
 no_change,shared control,ZNF850,
+no_change,"DEGs, shared control",ZNF850,
 no_change,independent controls,ZNF92,
 no_change,shared control,ZNF92,
+no_change,"DEGs, shared control",ZNF92,
 no_change,independent controls,ZRSR2,
 no_change,shared control,ZRSR2,
+no_change,"DEGs, shared control",ZRSR2,
 training_mean,independent controls,AASS,0.08517917186476086
 training_mean,shared control,AASS,0.0818812674096118
+training_mean,"DEGs, shared control",AASS,0.2831571365533576
 training_mean,independent controls,ACTN1,0.19122465241581765
 training_mean,shared control,ACTN1,-0.005379903358646125
+training_mean,"DEGs, shared control",ACTN1,0.0656926883163312
 training_mean,independent controls,ADNP,0.3629941817087935
 training_mean,shared control,ADNP,0.1427059222130331
+training_mean,"DEGs, shared control",ADNP,0.2647147372819368
 training_mean,independent controls,ANKZF1,0.3877149178321392
 training_mean,shared control,ANKZF1,0.08712117234180296
+training_mean,"DEGs, shared control",ANKZF1,0.2095162077115499
 training_mean,independent controls,APOE,-0.005023047713570568
 training_mean,shared control,APOE,0.11038213044171144
+training_mean,"DEGs, shared control",APOE,-0.03264450019535989
 training_mean,independent controls,ARID3A,0.24260122901251652
 training_mean,shared control,ARID3A,0.11639494485285544
+training_mean,"DEGs, shared control",ARID3A,0.16016283462373987
 training_mean,independent controls,ASF1A,0.13405071588794976
 training_mean,shared control,ASF1A,0.030139822266578735
+training_mean,"DEGs, shared control",ASF1A,0.1331090915037269
 training_mean,independent controls,ATF4,-0.06837720432417474
 training_mean,shared control,ATF4,0.030043037027184454
+training_mean,"DEGs, shared control",ATF4,-0.06171339738278208
 training_mean,independent controls,BECN1,0.49472994826269195
 training_mean,shared control,BECN1,0.11438189603701807
+training_mean,"DEGs, shared control",BECN1,0.3038946226289042
 training_mean,independent controls,BRPF1,0.33645667934249024
 training_mean,shared control,BRPF1,0.12150295150914438
+training_mean,"DEGs, shared control",BRPF1,0.22926509563062417
 training_mean,independent controls,CD276,0.041280903459940496
 training_mean,shared control,CD276,0.03910447178429733
+training_mean,"DEGs, shared control",CD276,-0.06534808216245354
 training_mean,independent controls,CDC25B,0.1148647318345937
 training_mean,shared control,CDC25B,0.061135132889834874
+training_mean,"DEGs, shared control",CDC25B,0.09026659882749939
 training_mean,independent controls,CNN3,-0.0756221585365294
 training_mean,shared control,CNN3,0.046665744280674985
+training_mean,"DEGs, shared control",CNN3,-0.08166665471904236
 training_mean,independent controls,COASY,-0.06846405428893482
 training_mean,shared control,COASY,-0.11313053812660903
+training_mean,"DEGs, shared control",COASY,-0.08088064541434975
 training_mean,independent controls,COL6A1,-0.05025778096472068
 training_mean,shared control,COL6A1,0.06845488785745829
 training_mean,independent controls,CREM,0.1008439000140634
 training_mean,shared control,CREM,-0.1964973084263017
+training_mean,"DEGs, shared control",CREM,-0.2411297687342897
 training_mean,independent controls,CSNK1E,0.06559311844240936
 training_mean,shared control,CSNK1E,0.018199689867742196
+training_mean,"DEGs, shared control",CSNK1E,0.03249044803140414
 training_mean,independent controls,CTBP2,0.2547455733538822
 training_mean,shared control,CTBP2,0.08102546988767753
+training_mean,"DEGs, shared control",CTBP2,0.1310336968852273
 training_mean,independent controls,CTNNB1,0.35576305945133396
 training_mean,shared control,CTNNB1,-0.09158532659526145
+training_mean,"DEGs, shared control",CTNNB1,-0.04794403498569623
 training_mean,independent controls,CYCS,0.5335975976156915
 training_mean,shared control,CYCS,0.1400103352551187
+training_mean,"DEGs, shared control",CYCS,0.26873361112214916
 training_mean,independent controls,CYFIP1,-0.001864362378492389
 training_mean,shared control,CYFIP1,0.097992439558504
+training_mean,"DEGs, shared control",CYFIP1,0.15790248204302545
 training_mean,independent controls,DCK,0.14874888689740517
 training_mean,shared control,DCK,0.051383701967323246
+training_mean,"DEGs, shared control",DCK,0.08895103570713252
 training_mean,independent controls,DHX9,0.246302998560714
 training_mean,shared control,DHX9,0.15960589348846593
+training_mean,"DEGs, shared control",DHX9,0.25036267775996895
 training_mean,independent controls,DPF2,0.08735432157505633
 training_mean,shared control,DPF2,-0.031075689554179463
+training_mean,"DEGs, shared control",DPF2,0.28512463683419964
 training_mean,independent controls,EHMT2,0.25329271962627486
 training_mean,shared control,EHMT2,0.11338279807165642
+training_mean,"DEGs, shared control",EHMT2,0.14202923198208528
 training_mean,independent controls,ELAC2,0.5165799361606637
 training_mean,shared control,ELAC2,0.19333809802340207
+training_mean,"DEGs, shared control",ELAC2,0.4031004747719482
 training_mean,independent controls,EP300,0.27453258456624946
 training_mean,shared control,EP300,0.09979379299151299
+training_mean,"DEGs, shared control",EP300,0.11823444200341438
 training_mean,independent controls,EPHX1,-0.0010861434222810818
 training_mean,shared control,EPHX1,-0.014660248357293683
+training_mean,"DEGs, shared control",EPHX1,0.2717490332200177
 training_mean,independent controls,FGFR1,0.17865288841641447
 training_mean,shared control,FGFR1,0.09091374852347008
+training_mean,"DEGs, shared control",FGFR1,0.12056126849538852
 training_mean,independent controls,FIBP,-0.025482099756958587
 training_mean,shared control,FIBP,-0.026023912998322993
+training_mean,"DEGs, shared control",FIBP,0.1074763799478452
 training_mean,independent controls,GRB10,0.2867141399080539
 training_mean,shared control,GRB10,0.11903797544122245
+training_mean,"DEGs, shared control",GRB10,0.1680931476344591
 training_mean,independent controls,GULP1,0.1263709662041058
 training_mean,shared control,GULP1,-0.016816804836051167
+training_mean,"DEGs, shared control",GULP1,-0.07767485048378386
 training_mean,independent controls,HAX1,0.3620350849564586
 training_mean,shared control,HAX1,0.12050695330512902
+training_mean,"DEGs, shared control",HAX1,0.3417965018547604
 training_mean,independent controls,HDGF,-0.07154962618388243
 training_mean,shared control,HDGF,0.009214836882485254
+training_mean,"DEGs, shared control",HDGF,0.0030253014108770973
 training_mean,independent controls,HMGCS1,0.19899033339844635
 training_mean,shared control,HMGCS1,0.09978412782893673
+training_mean,"DEGs, shared control",HMGCS1,0.16569914324697052
 training_mean,independent controls,HSP90B1,0.4319813341593466
 training_mean,shared control,HSP90B1,0.1360999008665655
+training_mean,"DEGs, shared control",HSP90B1,0.2109225100369343
 training_mean,independent controls,INO80B,0.3000947382001159
 training_mean,shared control,INO80B,0.16438075473434657
+training_mean,"DEGs, shared control",INO80B,0.25097089647227394
 training_mean,independent controls,JMJD1C,0.11304404946719178
 training_mean,shared control,JMJD1C,0.042139895541106594
+training_mean,"DEGs, shared control",JMJD1C,0.11279923967705421
 training_mean,independent controls,LAP3,0.12498390620770264
 training_mean,shared control,LAP3,0.10001592148425319
+training_mean,"DEGs, shared control",LAP3,0.3186913217376936
 training_mean,independent controls,LBR,0.03512353614683762
 training_mean,shared control,LBR,0.04070083203875287
+training_mean,"DEGs, shared control",LBR,0.008834657018417996
 training_mean,independent controls,LTBR,0.2562396525050488
 training_mean,shared control,LTBR,0.05805489834489285
+training_mean,"DEGs, shared control",LTBR,0.0916220213630498
 training_mean,independent controls,MED15,0.48807898128860294
 training_mean,shared control,MED15,0.018498879025572866
+training_mean,"DEGs, shared control",MED15,0.0519256158249889
 training_mean,independent controls,MED19,0.5228194113176201
 training_mean,shared control,MED19,0.318680167727951
+training_mean,"DEGs, shared control",MED19,0.3588947609766755
 training_mean,independent controls,MED23,0.3266518330664241
 training_mean,shared control,MED23,0.03348807946306908
+training_mean,"DEGs, shared control",MED23,0.13120137730521786
 training_mean,independent controls,MED25,0.30901296708341097
 training_mean,shared control,MED25,0.07957769471983252
+training_mean,"DEGs, shared control",MED25,0.1149797879641492
 training_mean,independent controls,MFSD10,0.08815017345086555
 training_mean,shared control,MFSD10,-0.0524130072267945
+training_mean,"DEGs, shared control",MFSD10,-0.5345571949538428
 training_mean,independent controls,MLLT1,0.20907694656517029
 training_mean,shared control,MLLT1,0.010405302660900432
+training_mean,"DEGs, shared control",MLLT1,0.03788040177973464
 training_mean,independent controls,MORN2,-0.0648659916727203
 training_mean,shared control,MORN2,0.06986025701339683
+training_mean,"DEGs, shared control",MORN2,-0.020821623624815953
 training_mean,independent controls,MPC2,0.04900250433914106
 training_mean,shared control,MPC2,0.009405530641771548
+training_mean,"DEGs, shared control",MPC2,0.08023628862213764
 training_mean,independent controls,NCAPH2,0.3230422103227798
 training_mean,shared control,NCAPH2,0.10180189355571191
+training_mean,"DEGs, shared control",NCAPH2,0.4544553251485657
 training_mean,independent controls,NCKAP1,0.18745166944971503
 training_mean,shared control,NCKAP1,0.07604890876675077
+training_mean,"DEGs, shared control",NCKAP1,0.10973912367275984
 training_mean,independent controls,NDUFB9,0.30360554052443967
 training_mean,shared control,NDUFB9,0.13476706053282728
+training_mean,"DEGs, shared control",NDUFB9,0.2108635083741382
 training_mean,independent controls,NDUFC2,0.3151773995524776
 training_mean,shared control,NDUFC2,0.037662719528524284
+training_mean,"DEGs, shared control",NDUFC2,0.09796360500587857
 training_mean,independent controls,NEK2,0.05772947430213971
 training_mean,shared control,NEK2,0.07324844507474358
+training_mean,"DEGs, shared control",NEK2,0.055637532209385644
 training_mean,independent controls,NELFE,0.23563098731990256
 training_mean,shared control,NELFE,0.14245535377304172
+training_mean,"DEGs, shared control",NELFE,0.24245038072846845
 training_mean,independent controls,NFATC3,-0.051125432487152594
 training_mean,shared control,NFATC3,-0.06194585217811931
+training_mean,"DEGs, shared control",NFATC3,-0.0697111245367068
 training_mean,independent controls,NFX1,0.05157588871062057
 training_mean,shared control,NFX1,0.011449238249969493
+training_mean,"DEGs, shared control",NFX1,-0.09457810353551133
 training_mean,independent controls,NGRN,0.4148264235833576
 training_mean,shared control,NGRN,0.03586433520761421
+training_mean,"DEGs, shared control",NGRN,0.09057808994220616
 training_mean,independent controls,NSDHL,0.32148210920218906
 training_mean,shared control,NSDHL,0.14463965047197425
+training_mean,"DEGs, shared control",NSDHL,0.22397165091641283
 training_mean,independent controls,NUDT9,-0.031117617019889465
 training_mean,shared control,NUDT9,-0.04774383743431133
+training_mean,"DEGs, shared control",NUDT9,-0.015339999239153468
 training_mean,independent controls,OAZ1,0.1276154260873712
 training_mean,shared control,OAZ1,0.018817808876055355
+training_mean,"DEGs, shared control",OAZ1,0.2544852079783444
 training_mean,independent controls,OSTC,0.39901211468316805
 training_mean,shared control,OSTC,0.09166972955721045
+training_mean,"DEGs, shared control",OSTC,0.3224616060579039
 training_mean,independent controls,PBX3,-0.05687704496872981
 training_mean,shared control,PBX3,-0.012061082377662298
+training_mean,"DEGs, shared control",PBX3,0.02492610936884637
 training_mean,independent controls,PCCB,-0.003031883622290314
 training_mean,shared control,PCCB,0.007867157155200321
 training_mean,independent controls,PGAM1,0.30743165597202576
 training_mean,shared control,PGAM1,0.11469298769345666
+training_mean,"DEGs, shared control",PGAM1,0.1575173789124716
 training_mean,independent controls,PHF12,0.2021441638278104
 training_mean,shared control,PHF12,0.093304190957944
+training_mean,"DEGs, shared control",PHF12,0.10560548326684863
 training_mean,independent controls,PIAS1,0.04669151334755078
 training_mean,shared control,PIAS1,0.002286299810012411
+training_mean,"DEGs, shared control",PIAS1,0.024085028909209376
 training_mean,independent controls,PLAGL2,-0.005497192680575691
 training_mean,shared control,PLAGL2,0.042603975660494536
+training_mean,"DEGs, shared control",PLAGL2,0.09085072388865024
 training_mean,independent controls,PSME1,0.03133869505487991
 training_mean,shared control,PSME1,-0.037572773134614115
+training_mean,"DEGs, shared control",PSME1,-0.028075811877352384
 training_mean,independent controls,PSMG1,0.28058184519957097
 training_mean,shared control,PSMG1,0.14872405025245028
+training_mean,"DEGs, shared control",PSMG1,0.2791294094889917
 training_mean,independent controls,RBPJ,0.08419874985545614
 training_mean,shared control,RBPJ,-0.05873318352522016
+training_mean,"DEGs, shared control",RBPJ,-0.037417020772682885
 training_mean,independent controls,RFX5,0.03442290359699094
 training_mean,shared control,RFX5,0.03303400407785554
+training_mean,"DEGs, shared control",RFX5,0.11149489756433525
 training_mean,independent controls,RNF40,0.30097593472879014
 training_mean,shared control,RNF40,0.15389800784504035
+training_mean,"DEGs, shared control",RNF40,0.24720541021373896
 training_mean,independent controls,RRM2,-0.01594020963541255
 training_mean,shared control,RRM2,0.06665355631108942
+training_mean,"DEGs, shared control",RRM2,0.08993869363532173
 training_mean,independent controls,SAFB2,0.22415369190449555
 training_mean,shared control,SAFB2,0.07316860946229434
+training_mean,"DEGs, shared control",SAFB2,0.09787199902404707
 training_mean,independent controls,SBDS,0.2381340336768648
 training_mean,shared control,SBDS,0.08479984463286501
+training_mean,"DEGs, shared control",SBDS,0.10477315621343503
 training_mean,independent controls,SCCPDH,0.2584092482669245
 training_mean,shared control,SCCPDH,0.03502697518193813
+training_mean,"DEGs, shared control",SCCPDH,0.0715633960906123
 training_mean,independent controls,SET,-0.12374294758748473
 training_mean,shared control,SET,0.017830527983639523
+training_mean,"DEGs, shared control",SET,-0.016385067867030045
 training_mean,independent controls,SETDB1,0.1130144738195267
 training_mean,shared control,SETDB1,0.06239024268631941
+training_mean,"DEGs, shared control",SETDB1,0.08403993139251553
 training_mean,independent controls,SLC5A6,-0.0747866807206547
 training_mean,shared control,SLC5A6,0.04465726691030628
+training_mean,"DEGs, shared control",SLC5A6,0.13428495645898617
 training_mean,independent controls,SOX4,-0.0881395528133735
 training_mean,shared control,SOX4,-0.043669646821390795
+training_mean,"DEGs, shared control",SOX4,-0.048387029963941654
 training_mean,independent controls,STUB1,0.035658369959405196
 training_mean,shared control,STUB1,-0.06458712904258555
+training_mean,"DEGs, shared control",STUB1,0.11120809087045222
 training_mean,independent controls,STXBP1,-0.024889056934495512
 training_mean,shared control,STXBP1,0.046437668346384804
+training_mean,"DEGs, shared control",STXBP1,0.11929714060260599
 training_mean,independent controls,TAF11,0.32319086448406675
 training_mean,shared control,TAF11,0.04526935804365376
+training_mean,"DEGs, shared control",TAF11,0.12267653017210513
 training_mean,independent controls,THAP11,0.33354596059605657
 training_mean,shared control,THAP11,0.17872100775273284
+training_mean,"DEGs, shared control",THAP11,0.24526593480970416
 training_mean,independent controls,TNFRSF12A,-0.04453456940157257
 training_mean,shared control,TNFRSF12A,0.012466855435759887
 training_mean,independent controls,TOR1A,0.1910124644049555
 training_mean,shared control,TOR1A,0.07010661390248966
+training_mean,"DEGs, shared control",TOR1A,0.08083612401893124
 training_mean,independent controls,TRAFD1,-0.1297152938069176
 training_mean,shared control,TRAFD1,-0.00023985012398015015
+training_mean,"DEGs, shared control",TRAFD1,0.2257785538789971
 training_mean,independent controls,TSFM,0.4579576230305322
 training_mean,shared control,TSFM,0.09777602998012061
+training_mean,"DEGs, shared control",TSFM,0.17370519197741258
 training_mean,independent controls,TSKU,0.11375769710167435
 training_mean,shared control,TSKU,0.0139318996177523
+training_mean,"DEGs, shared control",TSKU,-0.13115749164297613
 training_mean,independent controls,UGDH,0.1460105023595133
 training_mean,shared control,UGDH,0.01766553884533192
+training_mean,"DEGs, shared control",UGDH,0.07208826987041995
 training_mean,independent controls,UGP2,0.028145698283642315
 training_mean,shared control,UGP2,0.07051284427862524
+training_mean,"DEGs, shared control",UGP2,0.2854245167056488
 training_mean,independent controls,ZBTB39,0.10204465995866047
 training_mean,shared control,ZBTB39,0.11415628934876251
+training_mean,"DEGs, shared control",ZBTB39,0.16923782944043242
 training_mean,independent controls,ZFP62,0.5944938278114319
 training_mean,shared control,ZFP62,0.23372821994085807
+training_mean,"DEGs, shared control",ZFP62,0.42149414228868937
 training_mean,independent controls,ZNF107,0.00808584580226302
 training_mean,shared control,ZNF107,0.07631186048878123
+training_mean,"DEGs, shared control",ZNF107,0.672169625874501
 training_mean,independent controls,ZNF32,0.0855100578369455
 training_mean,shared control,ZNF32,-0.04097836161301511
+training_mean,"DEGs, shared control",ZNF32,0.09236510726059569
 training_mean,independent controls,ZNF664,-0.009982830225060252
 training_mean,shared control,ZNF664,-0.03185724000266602
+training_mean,"DEGs, shared control",ZNF664,0.16202205275448636
 training_mean,independent controls,ZNF850,0.019576529626130743
 training_mean,shared control,ZNF850,-0.03883249559193347
+training_mean,"DEGs, shared control",ZNF850,0.12619081192378867
 training_mean,independent controls,ZNF92,0.09399921781245514
 training_mean,shared control,ZNF92,-0.0239089973792244
+training_mean,"DEGs, shared control",ZNF92,0.36076279974095793
 training_mean,independent controls,ZRSR2,0.3291319187909656
 training_mean,shared control,ZRSR2,0.14922552295450323
+training_mean,"DEGs, shared control",ZRSR2,0.3444066184298333
 linear,independent controls,AASS,0.0744720770837763
 linear,shared control,AASS,0.08771619770561878
+linear,"DEGs, shared control",AASS,0.26793473874203627
 linear,independent controls,ACTN1,0.18264327734227329
 linear,shared control,ACTN1,-0.007100911002704799
+linear,"DEGs, shared control",ACTN1,0.05628332727910801
 linear,independent controls,ADNP,0.28218107645521256
 linear,shared control,ADNP,0.12275529293042134
+linear,"DEGs, shared control",ADNP,0.228772723203855
 linear,independent controls,ANKZF1,0.32070598570319686
 linear,shared control,ANKZF1,0.08175911589241182
+linear,"DEGs, shared control",ANKZF1,0.18466133054263617
 linear,independent controls,APOE,-0.004418570804194621
 linear,shared control,APOE,0.09628847413184695
+linear,"DEGs, shared control",APOE,-0.2190250573472919
 linear,independent controls,ARID3A,0.1298031326793549
 linear,shared control,ARID3A,0.06974091102965106
+linear,"DEGs, shared control",ARID3A,0.09742950869274265
 linear,independent controls,ASF1A,0.1664459200977358
 linear,shared control,ASF1A,0.057768877292538635
+linear,"DEGs, shared control",ASF1A,0.17884700465672457
 linear,independent controls,ATF4,-0.15705892859559653
 linear,shared control,ATF4,-0.03449688397214523
+linear,"DEGs, shared control",ATF4,-0.22124775622964898
 linear,independent controls,BECN1,0.5323310085483084
 linear,shared control,BECN1,0.12138542852948843
+linear,"DEGs, shared control",BECN1,0.3136606097198666
 linear,independent controls,BRPF1,0.1849397780183771
 linear,shared control,BRPF1,0.10833955226465403
+linear,"DEGs, shared control",BRPF1,0.18878610837674065
 linear,independent controls,CD276,0.052510394999793035
 linear,shared control,CD276,0.044886565564643655
+linear,"DEGs, shared control",CD276,0.031727397416617856
 linear,independent controls,CDC25B,0.10479445128571092
 linear,shared control,CDC25B,0.04974939896269516
+linear,"DEGs, shared control",CDC25B,0.07490587852772501
 linear,independent controls,CNN3,-0.08250638014573634
 linear,shared control,CNN3,0.05216138009387143
+linear,"DEGs, shared control",CNN3,-0.0949215575124878
 linear,independent controls,COASY,-0.015215776335333973
 linear,shared control,COASY,-0.11401626906228589
+linear,"DEGs, shared control",COASY,-0.05912827874301025
 linear,independent controls,COL6A1,-0.032527948066299904
 linear,shared control,COL6A1,0.07278048530654647
 linear,independent controls,CREM,0.008508050599290717
 linear,shared control,CREM,-0.1634510139392189
+linear,"DEGs, shared control",CREM,-0.23781886975330868
 linear,independent controls,CSNK1E,-0.012540860946373746
 linear,shared control,CSNK1E,-0.004974986683674077
+linear,"DEGs, shared control",CSNK1E,-0.00554243285660056
 linear,independent controls,CTBP2,0.18156137147422693
 linear,shared control,CTBP2,0.06317180724486501
+linear,"DEGs, shared control",CTBP2,0.11211614226394892
 linear,independent controls,CTNNB1,0.1719540199596324
 linear,shared control,CTNNB1,-0.04286295389886508
+linear,"DEGs, shared control",CTNNB1,-0.02294646664572899
 linear,independent controls,CYCS,0.6644371455415533
 linear,shared control,CYCS,0.17937684347297186
+linear,"DEGs, shared control",CYCS,0.32231910345906895
 linear,independent controls,CYFIP1,-0.05474284030469768
 linear,shared control,CYFIP1,0.08925587626459863
+linear,"DEGs, shared control",CYFIP1,0.13791191064730016
 linear,independent controls,DCK,0.1163388066841607
 linear,shared control,DCK,0.04014092880060029
+linear,"DEGs, shared control",DCK,0.06888818553661091
 linear,independent controls,DHX9,0.13353988768750596
 linear,shared control,DHX9,0.12145116175853889
+linear,"DEGs, shared control",DHX9,0.18625918143262638
 linear,independent controls,DPF2,0.01738064856321965
 linear,shared control,DPF2,-0.017669817786564932
+linear,"DEGs, shared control",DPF2,0.08020303232853612
 linear,independent controls,EHMT2,0.1176721111858523
 linear,shared control,EHMT2,0.05927979505963551
+linear,"DEGs, shared control",EHMT2,0.07296932454847378
 linear,independent controls,ELAC2,0.5783366137012028
 linear,shared control,ELAC2,0.2145089449773227
+linear,"DEGs, shared control",ELAC2,0.43635887207478624
 linear,independent controls,EP300,0.2931123664064215
 linear,shared control,EP300,0.14884377032386298
+linear,"DEGs, shared control",EP300,0.17244618972279666
 linear,independent controls,EPHX1,0.004182482079656264
 linear,shared control,EPHX1,-0.012578592433302062
+linear,"DEGs, shared control",EPHX1,0.28520298720715154
 linear,independent controls,FGFR1,0.1732274428805575
 linear,shared control,FGFR1,0.07964633700763467
+linear,"DEGs, shared control",FGFR1,0.10079197423853772
 linear,independent controls,FIBP,-0.020418665211634893
 linear,shared control,FIBP,-0.02080654750919955
+linear,"DEGs, shared control",FIBP,0.10782860945563248
 linear,independent controls,GRB10,0.32103355326141114
 linear,shared control,GRB10,0.12481697910509018
+linear,"DEGs, shared control",GRB10,0.17885531555204048
 linear,independent controls,GULP1,0.12810831043356483
 linear,shared control,GULP1,-0.009917053552617528
+linear,"DEGs, shared control",GULP1,-0.029459272415295147
 linear,independent controls,HAX1,0.3789278798515455
 linear,shared control,HAX1,0.12387318208007336
+linear,"DEGs, shared control",HAX1,0.34208440044185173
 linear,independent controls,HDGF,-0.059844105861347786
 linear,shared control,HDGF,0.017881057674946226
+linear,"DEGs, shared control",HDGF,0.04200543095954814
 linear,independent controls,HMGCS1,0.7210359965033761
 linear,shared control,HMGCS1,0.16863061289131137
+linear,"DEGs, shared control",HMGCS1,0.3632023096202491
 linear,independent controls,HSP90B1,0.5863496797928663
 linear,shared control,HSP90B1,0.15558269204287564
+linear,"DEGs, shared control",HSP90B1,0.24005339163300238
 linear,independent controls,INO80B,0.26459357956578733
 linear,shared control,INO80B,0.14492288244667756
+linear,"DEGs, shared control",INO80B,0.22356555356298993
 linear,independent controls,JMJD1C,-0.012315798193487302
 linear,shared control,JMJD1C,0.04732182174847839
+linear,"DEGs, shared control",JMJD1C,0.0677836652270955
 linear,independent controls,LAP3,0.12380395868911782
 linear,shared control,LAP3,0.099492613497183
+linear,"DEGs, shared control",LAP3,0.32511964415386985
 linear,independent controls,LBR,0.2047897795661545
 linear,shared control,LBR,0.04879498236365558
+linear,"DEGs, shared control",LBR,0.32032030779964593
 linear,independent controls,LTBR,0.39670923959152593
 linear,shared control,LTBR,0.07858756949898048
+linear,"DEGs, shared control",LTBR,0.13024816966524286
 linear,independent controls,MED15,0.885395731322656
 linear,shared control,MED15,0.16752163406674292
+linear,"DEGs, shared control",MED15,0.2144722763346519
 linear,independent controls,MED19,0.8613011700617829
 linear,shared control,MED19,0.5420959512535607
+linear,"DEGs, shared control",MED19,0.5804991310103165
 linear,independent controls,MED23,0.8043681180806538
 linear,shared control,MED23,0.178661978900463
+linear,"DEGs, shared control",MED23,0.33048073460432564
 linear,independent controls,MED25,0.8037921174228816
 linear,shared control,MED25,0.24695023555143683
+linear,"DEGs, shared control",MED25,0.3153932537543239
 linear,independent controls,MFSD10,0.0907232626363409
 linear,shared control,MFSD10,-0.054900122698395414
+linear,"DEGs, shared control",MFSD10,-0.5502777747922774
 linear,independent controls,MLLT1,0.1954087945054897
 linear,shared control,MLLT1,0.02420729971637454
+linear,"DEGs, shared control",MLLT1,0.04874327724653097
 linear,independent controls,MORN2,-0.06987626252026939
 linear,shared control,MORN2,0.06692387037053216
+linear,"DEGs, shared control",MORN2,-0.035032006446576
 linear,independent controls,MPC2,0.07148593673078683
 linear,shared control,MPC2,0.02272838069852037
+linear,"DEGs, shared control",MPC2,0.20729910014575614
 linear,independent controls,NCAPH2,0.31287015633841647
 linear,shared control,NCAPH2,0.10051291494271648
+linear,"DEGs, shared control",NCAPH2,0.445814100188892
 linear,independent controls,NCKAP1,0.16136893287918103
 linear,shared control,NCKAP1,0.06570408787241189
+linear,"DEGs, shared control",NCKAP1,0.09132955386413359
 linear,independent controls,NDUFB9,0.7635723259705454
 linear,shared control,NDUFB9,0.17507156180345906
+linear,"DEGs, shared control",NDUFB9,0.327079678364785
 linear,independent controls,NDUFC2,0.8047668768189526
 linear,shared control,NDUFC2,0.11574068535546948
+linear,"DEGs, shared control",NDUFC2,0.1891675025703761
 linear,independent controls,NEK2,0.057723481657108486
 linear,shared control,NEK2,0.06998021354051485
+linear,"DEGs, shared control",NEK2,0.037992075930767887
 linear,independent controls,NELFE,0.37003540673012164
 linear,shared control,NELFE,0.2482570584887411
+linear,"DEGs, shared control",NELFE,0.38209953896593407
 linear,independent controls,NFATC3,-0.048482984187034076
 linear,shared control,NFATC3,-0.05264719203585649
+linear,"DEGs, shared control",NFATC3,-0.0327961379319627
 linear,independent controls,NFX1,0.009714244960350393
 linear,shared control,NFX1,0.023227858836239856
+linear,"DEGs, shared control",NFX1,-0.02849543725977313
 linear,independent controls,NGRN,0.5593341523581796
 linear,shared control,NGRN,0.05074963925361312
+linear,"DEGs, shared control",NGRN,0.10925154662974297
 linear,independent controls,NSDHL,0.8887612917628716
 linear,shared control,NSDHL,0.4431771911686412
+linear,"DEGs, shared control",NSDHL,0.5826355252507505
 linear,independent controls,NUDT9,-0.02769401437362303
 linear,shared control,NUDT9,-0.03570346125900644
+linear,"DEGs, shared control",NUDT9,0.006971130442004649
 linear,independent controls,OAZ1,0.13898647933560135
 linear,shared control,OAZ1,0.024561619503675677
+linear,"DEGs, shared control",OAZ1,0.28819308232132007
 linear,independent controls,OSTC,0.5596684042162453
 linear,shared control,OSTC,0.1418042455094598
+linear,"DEGs, shared control",OSTC,0.3702944819078802
 linear,independent controls,PBX3,-0.03977557395537671
 linear,shared control,PBX3,0.006979881187899431
+linear,"DEGs, shared control",PBX3,0.08731207178549011
 linear,independent controls,PCCB,-0.013759921068655043
 linear,shared control,PCCB,-0.010566137078358042
 linear,independent controls,PGAM1,0.34641479062130015
 linear,shared control,PGAM1,0.1286854102483032
+linear,"DEGs, shared control",PGAM1,0.1755138238011026
 linear,independent controls,PHF12,0.7611286922470427
 linear,shared control,PHF12,0.36821388426446733
+linear,"DEGs, shared control",PHF12,0.4068073176712421
 linear,independent controls,PIAS1,0.13337517463738469
 linear,shared control,PIAS1,0.022732640474715755
+linear,"DEGs, shared control",PIAS1,0.07024267246508165
 linear,independent controls,PLAGL2,-0.006281184752599726
 linear,shared control,PLAGL2,0.04415499752242586
+linear,"DEGs, shared control",PLAGL2,0.09155778323004612
 linear,independent controls,PSME1,0.04419268841200067
 linear,shared control,PSME1,-0.024996124767847277
+linear,"DEGs, shared control",PSME1,-0.012359242929519784
 linear,independent controls,PSMG1,0.21812896218789898
 linear,shared control,PSMG1,0.12339189706544874
+linear,"DEGs, shared control",PSMG1,0.22225905019332443
 linear,independent controls,RBPJ,0.14786055398908218
 linear,shared control,RBPJ,-0.02996452689306663
+linear,"DEGs, shared control",RBPJ,0.02238697642140928
 linear,independent controls,RFX5,0.03370979269220807
 linear,shared control,RFX5,0.036627917199776316
+linear,"DEGs, shared control",RFX5,0.10036568803808812
 linear,independent controls,RNF40,0.8478413119881307
 linear,shared control,RNF40,0.46172629637490925
+linear,"DEGs, shared control",RNF40,0.6148956580187384
 linear,independent controls,RRM2,0.042852394559950116
 linear,shared control,RRM2,0.04280254428683614
+linear,"DEGs, shared control",RRM2,0.07739557205502683
 linear,independent controls,SAFB2,0.2729731202560226
 linear,shared control,SAFB2,0.08869377524926927
+linear,"DEGs, shared control",SAFB2,0.11866124125195915
 linear,independent controls,SBDS,0.3164593855740258
 linear,shared control,SBDS,0.10299484571925803
+linear,"DEGs, shared control",SBDS,0.12599946103380777
 linear,independent controls,SCCPDH,0.34814499974547397
 linear,shared control,SCCPDH,0.05069023763584459
+linear,"DEGs, shared control",SCCPDH,0.10049695554830052
 linear,independent controls,SET,-0.10743686712816836
 linear,shared control,SET,-0.00185095850863518
+linear,"DEGs, shared control",SET,-0.03726900699052359
 linear,independent controls,SETDB1,0.24982955935703663
 linear,shared control,SETDB1,0.12870462096999283
+linear,"DEGs, shared control",SETDB1,0.17995720531886444
 linear,independent controls,SLC5A6,-0.07633945397889044
 linear,shared control,SLC5A6,0.04717405540461383
+linear,"DEGs, shared control",SLC5A6,0.16883361816953232
 linear,independent controls,SOX4,-0.049064241620648756
 linear,shared control,SOX4,-0.04324749396251884
+linear,"DEGs, shared control",SOX4,-0.04895999780551883
 linear,independent controls,STUB1,0.022195276342835402
 linear,shared control,STUB1,-0.03500795762613009
+linear,"DEGs, shared control",STUB1,0.16052567312830632
 linear,independent controls,STXBP1,-0.050125714913985625
 linear,shared control,STXBP1,0.0517220580760213
+linear,"DEGs, shared control",STXBP1,0.13639439594616862
 linear,independent controls,TAF11,0.9137433673686108
 linear,shared control,TAF11,0.4114698808397887
+linear,"DEGs, shared control",TAF11,0.5540369772890701
 linear,independent controls,THAP11,0.3079662215795864
 linear,shared control,THAP11,0.16510503861385697
+linear,"DEGs, shared control",THAP11,0.22769461079672546
 linear,independent controls,TNFRSF12A,-0.012883410632467441
 linear,shared control,TNFRSF12A,0.023050253502993404
 linear,independent controls,TOR1A,0.18846629406500934
 linear,shared control,TOR1A,0.06592318556129355
+linear,"DEGs, shared control",TOR1A,0.08376925245699288
 linear,independent controls,TRAFD1,-0.07714942296817182
 linear,shared control,TRAFD1,0.02998487290702035
+linear,"DEGs, shared control",TRAFD1,0.3778841005828799
 linear,independent controls,TSFM,0.7904263816184164
 linear,shared control,TSFM,0.19390518920733082
+linear,"DEGs, shared control",TSFM,0.3039737261603489
 linear,independent controls,TSKU,0.10656558110282775
 linear,shared control,TSKU,0.011708379883127635
+linear,"DEGs, shared control",TSKU,-0.751210021718566
 linear,independent controls,UGDH,0.14056850657218956
 linear,shared control,UGDH,0.018848880553231834
+linear,"DEGs, shared control",UGDH,0.07208238810620524
 linear,independent controls,UGP2,0.02077942643459024
 linear,shared control,UGP2,0.07899072041960283
+linear,"DEGs, shared control",UGP2,0.2231760226694083
 linear,independent controls,ZBTB39,0.09907534270610484
 linear,shared control,ZBTB39,0.10714768949994559
+linear,"DEGs, shared control",ZBTB39,0.16770268430507
 linear,independent controls,ZFP62,0.6679315514565222
 linear,shared control,ZFP62,0.25110525030561953
+linear,"DEGs, shared control",ZFP62,0.4397703354025365
 linear,independent controls,ZNF107,0.0070196219625757485
 linear,shared control,ZNF107,0.07613433712145103
+linear,"DEGs, shared control",ZNF107,0.6962133275277957
 linear,independent controls,ZNF32,0.08121947338873714
 linear,shared control,ZNF32,-0.041278543641513836
+linear,"DEGs, shared control",ZNF32,0.09411928241183853
 linear,independent controls,ZNF664,-0.0031296984566836815
 linear,shared control,ZNF664,-0.027711216831163087
+linear,"DEGs, shared control",ZNF664,0.15323537465215642
 linear,independent controls,ZNF850,0.0275781942820282
 linear,shared control,ZNF850,-0.030022341522339582
+linear,"DEGs, shared control",ZNF850,0.09754198606427879
 linear,independent controls,ZNF92,0.07298130340687531
 linear,shared control,ZNF92,-0.033894230815839164
+linear,"DEGs, shared control",ZNF92,0.3391273236806798
 linear,independent controls,ZRSR2,0.3488455455826247
 linear,shared control,ZRSR2,0.15939267986182123
+linear,"DEGs, shared control",ZRSR2,0.36684633656345356
 cellgemma_cell,independent controls,AASS,0.06572044022877842
 cellgemma_cell,shared control,AASS,0.06843598877848085
+cellgemma_cell,"DEGs, shared control",AASS,0.2229519492683943
 cellgemma_cell,independent controls,ACTN1,0.15616139423386938
 cellgemma_cell,shared control,ACTN1,0.02464914869427763
+cellgemma_cell,"DEGs, shared control",ACTN1,0.03884179864088816
 cellgemma_cell,independent controls,ADNP,0.21190469897693137
 cellgemma_cell,shared control,ADNP,0.12962353264609391
+cellgemma_cell,"DEGs, shared control",ADNP,0.2086557569815685
 cellgemma_cell,independent controls,ANKZF1,0.1255652774831989
 cellgemma_cell,shared control,ANKZF1,0.046313753725571595
+cellgemma_cell,"DEGs, shared control",ANKZF1,0.09942921543969371
 cellgemma_cell,independent controls,APOE,0.06040544270406057
 cellgemma_cell,shared control,APOE,0.08456631869978762
+cellgemma_cell,"DEGs, shared control",APOE,0.12997012288269766
 cellgemma_cell,independent controls,ARID3A,0.1247252304902348
 cellgemma_cell,shared control,ARID3A,0.07499448306639822
+cellgemma_cell,"DEGs, shared control",ARID3A,0.09809412865601291
 cellgemma_cell,independent controls,ASF1A,0.03420149123027958
 cellgemma_cell,shared control,ASF1A,0.06702533559694768
+cellgemma_cell,"DEGs, shared control",ASF1A,0.07871998115414784
 cellgemma_cell,independent controls,ATF4,0.132247479142966
 cellgemma_cell,shared control,ATF4,0.06650857513632905
+cellgemma_cell,"DEGs, shared control",ATF4,0.1640375885462854
 cellgemma_cell,independent controls,BECN1,0.23746342708087256
 cellgemma_cell,shared control,BECN1,0.0645980530428537
+cellgemma_cell,"DEGs, shared control",BECN1,0.21566885654001486
 cellgemma_cell,independent controls,BRPF1,0.12173131745999126
 cellgemma_cell,shared control,BRPF1,0.07271858034637922
+cellgemma_cell,"DEGs, shared control",BRPF1,0.11630835004544494
 cellgemma_cell,independent controls,CD276,0.014073864599581418
 cellgemma_cell,shared control,CD276,0.05299871194554124
+cellgemma_cell,"DEGs, shared control",CD276,0.18262759693491196
 cellgemma_cell,independent controls,CDC25B,0.07592542859573193
 cellgemma_cell,shared control,CDC25B,0.07411737148603406
+cellgemma_cell,"DEGs, shared control",CDC25B,0.11204307463643881
 cellgemma_cell,independent controls,CNN3,-0.05463773887547223
 cellgemma_cell,shared control,CNN3,0.04029336379681409
+cellgemma_cell,"DEGs, shared control",CNN3,-0.685283981840054
 cellgemma_cell,independent controls,COASY,-0.02606088449878833
 cellgemma_cell,shared control,COASY,0.0112703731677052
+cellgemma_cell,"DEGs, shared control",COASY,-0.048948069048625975
 cellgemma_cell,independent controls,COL6A1,-0.04122633027191233
 cellgemma_cell,shared control,COL6A1,0.05953697095054423
 cellgemma_cell,independent controls,CREM,0.05334347816433955
 cellgemma_cell,shared control,CREM,-0.0035857876486915675
+cellgemma_cell,"DEGs, shared control",CREM,-0.06467708073244366
 cellgemma_cell,independent controls,CSNK1E,0.04318126991937901
 cellgemma_cell,shared control,CSNK1E,0.08334554516426469
+cellgemma_cell,"DEGs, shared control",CSNK1E,0.08732134117373791
 cellgemma_cell,independent controls,CTBP2,0.06358413416534513
 cellgemma_cell,shared control,CTBP2,0.03147495529398045
+cellgemma_cell,"DEGs, shared control",CTBP2,0.05554230366690359
 cellgemma_cell,independent controls,CTNNB1,0.05566700031869197
 cellgemma_cell,shared control,CTNNB1,0.08809162680431012
+cellgemma_cell,"DEGs, shared control",CTNNB1,0.10496816718671219
 cellgemma_cell,independent controls,CYCS,0.2891367379005097
 cellgemma_cell,shared control,CYCS,0.09161085911581768
+cellgemma_cell,"DEGs, shared control",CYCS,0.18927698368131213
 cellgemma_cell,independent controls,CYFIP1,0.14103654983007638
 cellgemma_cell,shared control,CYFIP1,0.09821075661539272
+cellgemma_cell,"DEGs, shared control",CYFIP1,0.2198049134454259
 cellgemma_cell,independent controls,DCK,0.0638778315408174
 cellgemma_cell,shared control,DCK,0.09460371530464337
+cellgemma_cell,"DEGs, shared control",DCK,0.12204905909486756
 cellgemma_cell,independent controls,DHX9,0.062140145442665454
 cellgemma_cell,shared control,DHX9,0.08992178921840296
+cellgemma_cell,"DEGs, shared control",DHX9,0.1201058163680784
 cellgemma_cell,independent controls,DPF2,0.0339169821793359
 cellgemma_cell,shared control,DPF2,0.0842627079491454
+cellgemma_cell,"DEGs, shared control",DPF2,0.40607636181517737
 cellgemma_cell,independent controls,EHMT2,0.09435426066394181
 cellgemma_cell,shared control,EHMT2,0.06028317295698276
+cellgemma_cell,"DEGs, shared control",EHMT2,0.06613992238642183
 cellgemma_cell,independent controls,ELAC2,0.2578841880922626
 cellgemma_cell,shared control,ELAC2,0.16319693759109624
+cellgemma_cell,"DEGs, shared control",ELAC2,0.31012567958146864
 cellgemma_cell,independent controls,EP300,-0.13011769414803812
 cellgemma_cell,shared control,EP300,0.006210652963507922
+cellgemma_cell,"DEGs, shared control",EP300,0.00268638008812973
 cellgemma_cell,independent controls,EPHX1,0.014244843622680225
 cellgemma_cell,shared control,EPHX1,0.05943643368392315
+cellgemma_cell,"DEGs, shared control",EPHX1,0.12881588943519767
 cellgemma_cell,independent controls,FGFR1,0.06851857911071052
 cellgemma_cell,shared control,FGFR1,0.06365738812659319
+cellgemma_cell,"DEGs, shared control",FGFR1,0.07594533051207178
 cellgemma_cell,independent controls,FIBP,-0.017493509850189836
 cellgemma_cell,shared control,FIBP,0.045831052185694963
+cellgemma_cell,"DEGs, shared control",FIBP,0.18303138038425215
 cellgemma_cell,independent controls,GRB10,-0.05143933942114006
 cellgemma_cell,shared control,GRB10,0.06721630669981178
+cellgemma_cell,"DEGs, shared control",GRB10,0.09734745102754
 cellgemma_cell,independent controls,GULP1,0.047449150121068005
 cellgemma_cell,shared control,GULP1,0.07897996854593137
+cellgemma_cell,"DEGs, shared control",GULP1,0.061382235915172
 cellgemma_cell,independent controls,HAX1,0.12685114147388846
 cellgemma_cell,shared control,HAX1,0.09260406160325725
+cellgemma_cell,"DEGs, shared control",HAX1,0.22691582084418002
 cellgemma_cell,independent controls,HDGF,-0.02928855491376697
 cellgemma_cell,shared control,HDGF,0.03201376522785065
+cellgemma_cell,"DEGs, shared control",HDGF,0.00035624876082937144
 cellgemma_cell,independent controls,HMGCS1,-0.15217358248633792
 cellgemma_cell,shared control,HMGCS1,0.004604722552741672
+cellgemma_cell,"DEGs, shared control",HMGCS1,-0.10237430232808795
 cellgemma_cell,independent controls,HSP90B1,0.3389800641323425
 cellgemma_cell,shared control,HSP90B1,0.10808274364955497
+cellgemma_cell,"DEGs, shared control",HSP90B1,0.18408087149648852
 cellgemma_cell,independent controls,INO80B,0.09699659992986845
 cellgemma_cell,shared control,INO80B,0.07716472478422418
+cellgemma_cell,"DEGs, shared control",INO80B,0.10732971522254389
 cellgemma_cell,independent controls,JMJD1C,0.011991634012258978
 cellgemma_cell,shared control,JMJD1C,0.035970245608206615
+cellgemma_cell,"DEGs, shared control",JMJD1C,0.06352412142779897
 cellgemma_cell,independent controls,LAP3,0.004187658871385533
 cellgemma_cell,shared control,LAP3,0.08705519728547689
+cellgemma_cell,"DEGs, shared control",LAP3,0.18747264681954617
 cellgemma_cell,independent controls,LBR,0.029149471198898626
 cellgemma_cell,shared control,LBR,0.03607271645135676
+cellgemma_cell,"DEGs, shared control",LBR,0.018521077522861223
 cellgemma_cell,independent controls,LTBR,0.1650071954616711
 cellgemma_cell,shared control,LTBR,0.08453975604080262
+cellgemma_cell,"DEGs, shared control",LTBR,0.15081882932905483
 cellgemma_cell,independent controls,MED15,0.2768419407035603
 cellgemma_cell,shared control,MED15,0.07320036576138388
+cellgemma_cell,"DEGs, shared control",MED15,0.10510330290203161
 cellgemma_cell,independent controls,MED19,0.385785991755184
 cellgemma_cell,shared control,MED19,0.28620409924190354
+cellgemma_cell,"DEGs, shared control",MED19,0.3122484090415603
 cellgemma_cell,independent controls,MED23,0.3202956910542045
 cellgemma_cell,shared control,MED23,0.14953139345014219
+cellgemma_cell,"DEGs, shared control",MED23,0.28244383145883023
 cellgemma_cell,independent controls,MED25,0.21277220629138385
 cellgemma_cell,shared control,MED25,0.10083088111881049
+cellgemma_cell,"DEGs, shared control",MED25,0.13959098747281357
 cellgemma_cell,independent controls,MFSD10,0.03664545704738404
 cellgemma_cell,shared control,MFSD10,0.03365590181376425
+cellgemma_cell,"DEGs, shared control",MFSD10,-0.5306019332527672
 cellgemma_cell,independent controls,MLLT1,0.032408697396799205
 cellgemma_cell,shared control,MLLT1,0.04872559456277066
+cellgemma_cell,"DEGs, shared control",MLLT1,0.07334697590420243
 cellgemma_cell,independent controls,MORN2,-0.05058659805192283
 cellgemma_cell,shared control,MORN2,0.06411182095918756
+cellgemma_cell,"DEGs, shared control",MORN2,-0.021278518115836857
 cellgemma_cell,independent controls,MPC2,0.0437925954506927
 cellgemma_cell,shared control,MPC2,0.040730160295101014
+cellgemma_cell,"DEGs, shared control",MPC2,-0.15983945676663308
 cellgemma_cell,independent controls,NCAPH2,0.09010722782339936
 cellgemma_cell,shared control,NCAPH2,0.04477692650670765
+cellgemma_cell,"DEGs, shared control",NCAPH2,0.15998012835003728
 cellgemma_cell,independent controls,NCKAP1,0.18698498834262808
 cellgemma_cell,shared control,NCKAP1,0.07080272536693014
+cellgemma_cell,"DEGs, shared control",NCKAP1,0.12469523860824736
 cellgemma_cell,independent controls,NDUFB9,0.19009567695043328
 cellgemma_cell,shared control,NDUFB9,0.10427863984005536
+cellgemma_cell,"DEGs, shared control",NDUFB9,0.17203203288163624
 cellgemma_cell,independent controls,NDUFC2,0.2512423855428162
 cellgemma_cell,shared control,NDUFC2,0.08477058181599352
+cellgemma_cell,"DEGs, shared control",NDUFC2,0.1480153151628764
 cellgemma_cell,independent controls,NEK2,0.06113443586143711
 cellgemma_cell,shared control,NEK2,0.0691963972815718
+cellgemma_cell,"DEGs, shared control",NEK2,0.1455036884997885
 cellgemma_cell,independent controls,NELFE,0.09176848059869618
 cellgemma_cell,shared control,NELFE,0.09519773888945104
+cellgemma_cell,"DEGs, shared control",NELFE,0.13836961226448813
 cellgemma_cell,independent controls,NFATC3,-0.021763814183104267
 cellgemma_cell,shared control,NFATC3,0.00992821280398959
+cellgemma_cell,"DEGs, shared control",NFATC3,-0.29056440968299324
 cellgemma_cell,independent controls,NFX1,0.019624718646337833
 cellgemma_cell,shared control,NFX1,0.06076231211914588
+cellgemma_cell,"DEGs, shared control",NFX1,0.06600946686732195
 cellgemma_cell,independent controls,NGRN,0.12001424431013881
 cellgemma_cell,shared control,NGRN,0.06988939246374774
+cellgemma_cell,"DEGs, shared control",NGRN,0.12155472785552023
 cellgemma_cell,independent controls,NSDHL,0.33606793894846576
 cellgemma_cell,shared control,NSDHL,0.19804426977571088
+cellgemma_cell,"DEGs, shared control",NSDHL,0.2665379496944525
 cellgemma_cell,independent controls,NUDT9,0.017882029294397007
 cellgemma_cell,shared control,NUDT9,0.02593653984075433
+cellgemma_cell,"DEGs, shared control",NUDT9,0.009506778370773688
 cellgemma_cell,independent controls,OAZ1,0.06725119601928632
 cellgemma_cell,shared control,OAZ1,0.04832731399651414
+cellgemma_cell,"DEGs, shared control",OAZ1,-0.12469443794086311
 cellgemma_cell,independent controls,OSTC,0.1691864566414297
 cellgemma_cell,shared control,OSTC,0.0741861518432392
+cellgemma_cell,"DEGs, shared control",OSTC,0.20584753125173097
 cellgemma_cell,independent controls,PBX3,0.05255619896215853
 cellgemma_cell,shared control,PBX3,0.07441513104397066
+cellgemma_cell,"DEGs, shared control",PBX3,0.12751532108432698
 cellgemma_cell,independent controls,PCCB,0.027369021419881984
 cellgemma_cell,shared control,PCCB,0.06526742483184096
 cellgemma_cell,independent controls,PGAM1,0.08877356925691401
 cellgemma_cell,shared control,PGAM1,0.07985065735819087
+cellgemma_cell,"DEGs, shared control",PGAM1,0.09669757175323081
 cellgemma_cell,independent controls,PHF12,0.05397178776458862
 cellgemma_cell,shared control,PHF12,0.060378264684511906
+cellgemma_cell,"DEGs, shared control",PHF12,0.06587095927249756
 cellgemma_cell,independent controls,PIAS1,0.08853215937669094
 cellgemma_cell,shared control,PIAS1,0.07505263995935796
+cellgemma_cell,"DEGs, shared control",PIAS1,0.1248689944653932
 cellgemma_cell,independent controls,PLAGL2,-0.02307189778858617
 cellgemma_cell,shared control,PLAGL2,0.06574824184614159
+cellgemma_cell,"DEGs, shared control",PLAGL2,0.08866605741095192
 cellgemma_cell,independent controls,PSME1,0.2982170368421213
 cellgemma_cell,shared control,PSME1,0.2056306317038583
+cellgemma_cell,"DEGs, shared control",PSME1,0.268608823055743
 cellgemma_cell,independent controls,PSMG1,0.0922837463982225
 cellgemma_cell,shared control,PSMG1,0.07923944566229728
+cellgemma_cell,"DEGs, shared control",PSMG1,0.14280920305746284
 cellgemma_cell,independent controls,RBPJ,0.004089485297200092
 cellgemma_cell,shared control,RBPJ,0.06580382532961658
+cellgemma_cell,"DEGs, shared control",RBPJ,0.09976054248581026
 cellgemma_cell,independent controls,RFX5,0.03182661348796421
 cellgemma_cell,shared control,RFX5,0.02680059429140357
+cellgemma_cell,"DEGs, shared control",RFX5,0.07211402905598858
 cellgemma_cell,independent controls,RNF40,0.24985805480657586
 cellgemma_cell,shared control,RNF40,0.16285405496648495
+cellgemma_cell,"DEGs, shared control",RNF40,0.2320166457433202
 cellgemma_cell,independent controls,RRM2,-0.023800523787850268
 cellgemma_cell,shared control,RRM2,0.07076367951744139
+cellgemma_cell,"DEGs, shared control",RRM2,0.10550751188098553
 cellgemma_cell,independent controls,SAFB2,0.06693962738608532
 cellgemma_cell,shared control,SAFB2,0.04855478398445926
+cellgemma_cell,"DEGs, shared control",SAFB2,0.06098050718750437
 cellgemma_cell,independent controls,SBDS,0.13657802688950518
 cellgemma_cell,shared control,SBDS,0.08788044432876994
+cellgemma_cell,"DEGs, shared control",SBDS,0.10790532243953509
 cellgemma_cell,independent controls,SCCPDH,0.017059650918688687
 cellgemma_cell,shared control,SCCPDH,0.04009010693580807
+cellgemma_cell,"DEGs, shared control",SCCPDH,0.05798071828005998
 cellgemma_cell,independent controls,SET,-0.019943783531370815
 cellgemma_cell,shared control,SET,0.01250544916763013
+cellgemma_cell,"DEGs, shared control",SET,0.006242717285414352
 cellgemma_cell,independent controls,SETDB1,0.08932719389536149
 cellgemma_cell,shared control,SETDB1,0.09583150397968176
+cellgemma_cell,"DEGs, shared control",SETDB1,0.1108621756317675
 cellgemma_cell,independent controls,SLC5A6,-0.03704078134241416
 cellgemma_cell,shared control,SLC5A6,0.0522693504075231
+cellgemma_cell,"DEGs, shared control",SLC5A6,0.43702601348330133
 cellgemma_cell,independent controls,SOX4,-0.14847870349331693
 cellgemma_cell,shared control,SOX4,0.030118415473878894
+cellgemma_cell,"DEGs, shared control",SOX4,0.024564028449063222
 cellgemma_cell,independent controls,STUB1,0.03121573532861839
 cellgemma_cell,shared control,STUB1,0.05052264800039543
+cellgemma_cell,"DEGs, shared control",STUB1,0.026944887075921495
 cellgemma_cell,independent controls,STXBP1,-0.035313219708533544
 cellgemma_cell,shared control,STXBP1,0.007844782951816261
+cellgemma_cell,"DEGs, shared control",STXBP1,0.04181920224083469
 cellgemma_cell,independent controls,TAF11,0.23735546196031754
 cellgemma_cell,shared control,TAF11,0.15560887930563788
+cellgemma_cell,"DEGs, shared control",TAF11,0.21606598841006053
 cellgemma_cell,independent controls,THAP11,0.16472841458143214
 cellgemma_cell,shared control,THAP11,0.11082002764621268
+cellgemma_cell,"DEGs, shared control",THAP11,0.14818518924369883
 cellgemma_cell,independent controls,TNFRSF12A,-0.01022000375476691
 cellgemma_cell,shared control,TNFRSF12A,0.04317828781591381
 cellgemma_cell,independent controls,TOR1A,0.059363505282855174
 cellgemma_cell,shared control,TOR1A,0.0625415119178826
+cellgemma_cell,"DEGs, shared control",TOR1A,0.10229115350018574
 cellgemma_cell,independent controls,TRAFD1,0.028887403189601674
 cellgemma_cell,shared control,TRAFD1,0.07751630356361665
+cellgemma_cell,"DEGs, shared control",TRAFD1,0.3336470424027656
 cellgemma_cell,independent controls,TSFM,0.3223349623397236
 cellgemma_cell,shared control,TSFM,0.11232001795599049
+cellgemma_cell,"DEGs, shared control",TSFM,0.1880409789126239
 cellgemma_cell,independent controls,TSKU,-0.0008077194257992792
 cellgemma_cell,shared control,TSKU,0.042795982652856945
+cellgemma_cell,"DEGs, shared control",TSKU,0.9964216145122636
 cellgemma_cell,independent controls,UGDH,0.034806981279250436
 cellgemma_cell,shared control,UGDH,0.025233688071968047
+cellgemma_cell,"DEGs, shared control",UGDH,0.027843944233909942
 cellgemma_cell,independent controls,UGP2,0.022135880207894934
 cellgemma_cell,shared control,UGP2,0.09325415309615766
+cellgemma_cell,"DEGs, shared control",UGP2,0.3631108842403289
 cellgemma_cell,independent controls,ZBTB39,-0.010486160129697712
 cellgemma_cell,shared control,ZBTB39,0.044964833400843306
+cellgemma_cell,"DEGs, shared control",ZBTB39,0.030705215564575804
 cellgemma_cell,independent controls,ZFP62,0.30998261234698893
 cellgemma_cell,shared control,ZFP62,0.1455476238342175
+cellgemma_cell,"DEGs, shared control",ZFP62,0.2792811016792889
 cellgemma_cell,independent controls,ZNF107,0.042535246779237985
 cellgemma_cell,shared control,ZNF107,0.07841911668507573
+cellgemma_cell,"DEGs, shared control",ZNF107,0.5819801987472172
 cellgemma_cell,independent controls,ZNF32,0.08797035659795355
 cellgemma_cell,shared control,ZNF32,0.07115273247070332
+cellgemma_cell,"DEGs, shared control",ZNF32,0.05252805278343739
 cellgemma_cell,independent controls,ZNF664,-0.054444143865871465
 cellgemma_cell,shared control,ZNF664,0.059115229421739815
+cellgemma_cell,"DEGs, shared control",ZNF664,0.1549463491094715
 cellgemma_cell,independent controls,ZNF850,0.006406537617356133
 cellgemma_cell,shared control,ZNF850,0.01941367933011413
+cellgemma_cell,"DEGs, shared control",ZNF850,0.21504047146270572
 cellgemma_cell,independent controls,ZNF92,0.03356175895373111
 cellgemma_cell,shared control,ZNF92,0.05534842001691298
+cellgemma_cell,"DEGs, shared control",ZNF92,0.12300513951414063
 cellgemma_cell,independent controls,ZRSR2,0.04912830821041915
 cellgemma_cell,shared control,ZRSR2,0.03355902164115218
+cellgemma_cell,"DEGs, shared control",ZRSR2,0.06780041369403327

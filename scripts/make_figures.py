@@ -65,10 +65,12 @@ def save(fig, stem, tight=True):
 # ---------------------------------------------------------------- figure 1
 # Both scoring conventions, side by side. The difference is only which control cells the
 # measured change is counted from; see results/NOTES.md and the README caption.
-CONVENTIONS = [("independent controls", "Measured change counted from\nseparate control cells (ours)"),
-               ("shared control", "Same control subtracted from\nprediction and truth (report's)")]
-SHORT_TITLE = {"independent controls": "Scored with separate controls",
-               "shared control": "Scored with a shared control"}
+CONVENTIONS = [("independent controls", "All genes, separate\ncontrol cells (ours)"),
+               ("shared control", "All genes, shared control\n(report, Section M.3.3.2)"),
+               ("DEGs, shared control", "Changed genes, shared control\n(report, Section 2.2)")]
+SHORT_TITLE = {"independent controls": "All genes, separate controls",
+               "shared control": "All genes, shared control",
+               "DEGs, shared control": "Changed genes, shared control"}
 ROWS = [  # (key in the reconciliation file, label, kind)
     ("no_change", "No change", "base"),
     ("training_mean", "Training mean", "base"),
@@ -121,16 +123,16 @@ def figure1():
     D = fig1_values()
     FIG.mkdir(exist_ok=True)
     D.to_csv(FIG / "fig1_pearson_delta_data.csv", index=False)
-    fig, axes = plt.subplots(1, 2, figsize=(7.4, 2.9), sharey=True, gridspec_kw=dict(wspace=0.08))
-    fig.subplots_adjust(left=0.29, right=0.98, top=0.84, bottom=0.17)
+    fig, axes = plt.subplots(1, 3, figsize=(9.6, 2.9), sharey=True, gridspec_kw=dict(wspace=0.07))
+    fig.subplots_adjust(left=0.225, right=0.985, top=0.84, bottom=0.17)
     preliminary(fig)
     y = np.arange(len(ROWS))[::-1]
     for ax, (convention, title) in zip(axes, CONVENTIONS):
         _dots(ax, D[D.panel == convention], y)
-        ax.set_xlim(-0.05, 0.85)
-        ax.set_xticks([0, 0.2, 0.4, 0.6, 0.8])
+        ax.set_xlim(-0.05, 1.22)
+        ax.set_xticks([0, 0.25, 0.5, 0.75, 1.0])
         ax.set_title(title, loc="left", fontweight="bold", fontsize=7.5)
-    fig.supxlabel(XLABEL + ", all 100 VCC test knockdowns", x=0.635, y=0.02, fontsize=8)
+    fig.supxlabel(XLABEL + ", VCC test knockdowns", x=0.6, y=0.02, fontsize=8)
     axes[0].set_yticks(y, [lab for _, lab, _ in ROWS])
     for t, (_, _, kind) in zip(axes[0].get_yticklabels(), ROWS):
         t.set_color(CG if kind == "cg" else INK)
@@ -139,9 +141,9 @@ def figure1():
     print(D[["panel", "label", "mean", "ci_low", "ci_high", "n_genes", "note"]].round(3).to_string(index=False))
 
 
-LINKEDIN_LABELS = {"prompt_prior": "Average change\n(given to CellGemma)", "training_mean": "Training mean",
-                   "linear": "Linear model", "cellgemma_global": "CellGemma\nglobal prompt",
-                   "cellgemma_cell": "CellGemma\ncell prompt",
+LINKEDIN_LABELS = {"prompt_prior": "Average change given\nto CellGemma", "training_mean": "Training mean",
+                   "linear": "Linear model", "cellgemma_global": "CellGemma (global prompt)",
+                   "cellgemma_cell": "CellGemma (cell prompt)",
                    "split_half": "Split-half agreement\n(noise ceiling)"}
 
 
@@ -150,26 +152,26 @@ def figure1_linkedin(out=None):
     D = fig1_values()
     D = D[D["mean"].notna() & D.method.isin(LINKEDIN_LABELS)]
     order = [k for k, _, _ in ROWS if k in set(D.method)]
-    fig, axes = plt.subplots(2, 1, figsize=(5.4, 6.75), dpi=200, sharex=True,
-                             gridspec_kw=dict(hspace=0.22))
-    fig.subplots_adjust(left=0.42, right=0.95, top=0.80, bottom=0.11)
-    fig.text(0.04, 0.975, "Does CellGemma beat\nsimple baselines?", fontsize=17, fontweight="bold", va="top")
-    fig.text(0.04, 0.875, "100 knockdowns (Virtual Cell Challenge). Under both\nscorings it does not beat a linear model.",
-             fontsize=10.5, color=INK2, va="top")
+    fig, axes = plt.subplots(3, 1, figsize=(5.4, 6.75), dpi=200, sharex=True,
+                             gridspec_kw=dict(hspace=0.30))
+    fig.subplots_adjust(left=0.40, right=0.93, top=0.82, bottom=0.095)
+    fig.text(0.035, 0.985, "Does CellGemma beat\nsimple baselines?", fontsize=16, fontweight="bold", va="top")
+    fig.text(0.035, 0.895, "Virtual Cell Challenge test knockdowns. Under all three\nways of scoring it, no.",
+             fontsize=9.5, color=INK2, va="top")
     preliminary(fig, size=11)
     y = np.arange(len(order))[::-1]
     for ax, (convention, title) in zip(axes, CONVENTIONS):
         d = D[D.panel == convention].set_index("method").loc[order].reset_index()
-        _dots(ax, d, y, size=9, lw=2.4, fs=10, gap=0.03)
-        ax.set_yticks(y, [LINKEDIN_LABELS[k] for k in order], fontsize=10)
+        _dots(ax, d, y, size=7, lw=2.0, fs=8.5, gap=0.035)
+        ax.set_yticks(y, [LINKEDIN_LABELS[k] for k in order], fontsize=8.5)
         for t, kind in zip(ax.get_yticklabels(), d.kind):
             t.set_color(CG if kind == "cg" else INK)
         ax.set_ylim(-0.6, len(order) - 0.4)
-        ax.set_xlim(-0.05, 0.85)
-        ax.set_xticks([0, 0.2, 0.4, 0.6, 0.8])
-        ax.set_title(SHORT_TITLE[convention], loc="left", fontsize=11, fontweight="bold")
-    axes[1].tick_params(axis="x", labelsize=11)
-    axes[1].set_xlabel(XLABEL.replace(" (", "\n("), fontsize=11)
+        ax.set_xlim(-0.05, 1.18)
+        ax.set_xticks([0, 0.25, 0.5, 0.75, 1.0])
+        ax.set_title(SHORT_TITLE[convention], loc="left", fontsize=9.5, fontweight="bold")
+    axes[-1].tick_params(axis="x", labelsize=9.5)
+    axes[-1].set_xlabel(XLABEL.replace(" (", "\n("), fontsize=10)
     out = pathlib.Path(out) if out else FIG
     out.mkdir(exist_ok=True)
     fig.savefig(out / "fig1_pearson_delta_linkedin.png", dpi=200, facecolor="white")

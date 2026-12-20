@@ -10,6 +10,10 @@ over all G measured genes, per perturbation, averaged over perturbations. The sa
 on both sides. Our main scoring instead measures the truth from the mean of all test control
 groups, because the single prompt control's noise would otherwise be shared by prediction and truth.
 
+The report defines Pearson delta twice: Section 2.2 calls it "Pearson correlation on differentially expressed
+genes (DEGs)", while Section M.3.3.2 defines it over all G measured genes. Both readings are scored here. Only the
+DEG reading comes close to the report's own VCC numbers.
+
 Reference values from the report, Table A.5 (VCC, "Unseen gene KD"):
     CellGemma 0.156 +/- 0.016, mean shift 0.108 +/- 0.008, split-half upper bound 0.923 +/- 0.004,
     control cell -0.004 +/- 0.003.
@@ -86,6 +90,8 @@ def main():
     from baselinefirst.stats import bootstrap_mean
 
     b = np.load(ROOT / "data/processed/vcc_predictions.npz")
+    vcc = np.load(ROOT / "data/processed/vcc.npz", allow_pickle=True)
+    fdr, vt = vcc["fdr"], [str(g) for g in vcc["test"]]      # for the DEG reading of Pearson delta
     runs = {"global": ROOT / "data/processed/cellgemma_vcc_bf16_global_prompt_1sample_predictions.npz",
             "cell": ROOT / "data/processed/cellgemma_vcc_bf16_cell_prompt_1sample_predictions.npz"}
 
@@ -94,12 +100,21 @@ def main():
     def add(method, convention, gene, value):
         per_gene.append(dict(method=method, convention=convention, gene=gene, value=value))
 
+    def deg_mask(name):
+        """Genes called changed for this knockdown (FDR < 0.05), as the report's Section 2.2 reading uses."""
+        m = np.ones(len(genes), bool)
+        m[gi[name]] = False
+        return m & (fdr[vt.index(name)] < 0.05)
+
     # the ceiling needs no predictions: two halves of the same knockdown's cells
     for i, name in enumerate(test):
         m = np.ones(len(genes), bool)
         m[gi[name]] = False
         add("split_half", "independent controls", name, pearson((A[i] - Ca)[m], (B[i] - Cb)[m]))
         add("split_half", "shared control", name, pearson((A[i] - C)[m], (B[i] - C)[m]))
+        d = deg_mask(name)
+        if d.sum() >= 10:
+            add("split_half", "DEGs, shared control", name, pearson((A[i] - C)[d], (B[i] - C)[d]))
 
     done_baselines = False
     for wording, path in runs.items():
@@ -124,6 +139,10 @@ def main():
                 add(method, "independent controls", name, pearson(D[k][m], (Y[i] - C)[m]))
                 # the report: the same control profile is subtracted from prediction and truth
                 add(method, "shared control", name, pearson(D[k][m], (Y[i] - ctrl[k])[m]))
+                # the report's Section 2.2 reading: the same, over changed genes only
+                d = deg_mask(name)
+                if d.sum() >= 10:
+                    add(method, "DEGs, shared control", name, pearson(D[k][d], (Y[i] - ctrl[k])[d]))
             # the report's "control cell" row: predict another control profile, not zero change
             if method == "prompt_prior":
                 for k, (name, i) in enumerate(zip(names, idx)):
@@ -142,7 +161,8 @@ def main():
     R["paper"] = R.apply(lambda r: PAPER.get({"cellgemma_cell": "cellgemma", "cellgemma_global": "cellgemma",
                                               "prompt_prior": "mean_shift", "split_half": "ceiling",
                                               "control_cell": "control_cell"}.get(r.method, ""), np.nan)
-                         if r.convention == "shared control" else np.nan, axis=1)
+                         if "shared control" in r.convention else np.nan, axis=1)   # which reading produced
+                         # the report's numbers is the open question, so they are shown against both readings
     out = pathlib.Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     R.to_csv(out, index=False)
