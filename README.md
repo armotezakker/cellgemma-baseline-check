@@ -43,6 +43,11 @@ test genes, 1 output per gene, plus a 4-output averaging test on 10 genes. All o
 
 `baselinefirst` (in `src/`) is the small reusable part: baselines, metrics and pseudobulk tools.
 
+**Nothing here depends on a private dataset.** The Kaggle notebook reads one input file,
+`cellgemma_vcc_inputs.npz` (2 MB: the control profile, prompt prior and gene list for each knockdown). Rebuild it from
+the public VCC data with `python scripts/make_cellgemma_inputs.py`, then upload it as a Kaggle dataset of your own and
+attach it to the notebook. The raw VCC files (about 29 GB) and every downloaded Kaggle output stay out of this repo.
+
 | Role | Dataset |
 |---|---|
 | Main test | Virtual Cell Challenge 2025, 100 test genes (CC0) |
