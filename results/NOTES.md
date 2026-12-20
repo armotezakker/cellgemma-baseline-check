@@ -4,10 +4,14 @@
 free Kaggle T4 GPUs: once with the "global" prompt wording and once with the "cell line" wording. A 10-gene averaging
 test (cell prompt, 4 outputs per gene) is also below.
 
-**What survives every reading of the metric:** CellGemma does not beat the linear model, under any of the three ways
-the report's Pearson Δ can be read. Paired over the same knockdowns: −0.144 [−0.188, −0.102] over all genes with
-separate control cells, −0.010 [−0.028, +0.008] over all genes with a shared control, and −0.038 [−0.083, +0.014] over
-changed genes with a shared control.
+**What survives every reading of the metric, with one output per knockdown:** CellGemma does not beat the linear
+model under any of the three ways the report's Pearson Δ can be read. Paired over the same knockdowns:
+−0.144 [−0.188, −0.102] over all genes with separate control cells, −0.010 [−0.028, +0.008] over all genes with a
+shared control, and −0.038 [−0.083, +0.014] over changed genes with a shared control.
+
+**Unsettled: the averaged model under the changed-gene reading.** On the 10 knockdowns with 4 outputs each, averaging
+gives 0.174 against the linear model's 0.144 on the same knockdowns, +0.030 [−0.004, +0.064], higher on 7 of 10. Ten
+knockdowns cannot decide this, so no claim is made about averaged CellGemma under that reading.
 
 **Everything else about the ranking depends on the reading**, and so does the comparison with the report's own number.
 The report defines Pearson Δ twice: over changed genes (Section 2.2) and over all measured genes (Section M.3.3.2).

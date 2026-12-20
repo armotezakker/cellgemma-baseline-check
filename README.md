@@ -5,14 +5,19 @@ perturbation.
 
 **Main findings so far (preliminary).**
 
-**1. CellGemma does not beat the linear model under any reading of the metric.** The report's Pearson Δ can be read
-three ways, and that is the one result common to all of them. Paired over the same knockdowns:
+**1. With one output per knockdown, CellGemma does not beat the linear model under any reading of the metric.** The
+report's Pearson Δ can be read three ways, and that holds in all of them. Paired over the same knockdowns:
 
-| Reading | CellGemma − linear |
+| Reading | CellGemma (1 output) − linear |
 |---|---|
 | All genes, separate control cells (ours) | −0.144 [−0.188, −0.102] |
 | All genes, shared control (report, Section M.3.3.2) | −0.010 [−0.028, +0.008] |
 | Changed genes, shared control (report, Section 2.2) | −0.038 [−0.083, +0.014] |
+
+**This does not settle the averaged model.** On the 10 knockdowns where we have 4 outputs per gene, under the
+changed-gene reading, averaging puts CellGemma at 0.174 against the linear model's 0.144 on those same knockdowns:
+**+0.030 [−0.004, +0.064]**, higher on 7 of 10. The interval touches zero, and 10 knockdowns cannot decide it. Until a
+larger averaging run is done, we do not claim either way for averaged CellGemma under that reading.
 
 **2. Everything else about the ranking depends on the reading.** Same 100 VCC test knockdowns, same CellGemma outputs:
 
@@ -99,8 +104,10 @@ Section M.3.3.2). *Right:* the same shared control, restricted to genes called c
 which is the report's Section 2.2 wording and the only reading that reproduces its published VCC scale (our ceiling
 0.96 against its 0.923, mean shift 0.13 against its 0.108).
 
-**What survives all three:** CellGemma does not beat the linear model in any panel (−0.144 [−0.188, −0.102],
-−0.010 [−0.028, +0.008], −0.038 [−0.083, +0.014]).
+**What survives all three, for one output per knockdown:** CellGemma does not beat the linear model in any panel
+(−0.144 [−0.188, −0.102], −0.010 [−0.028, +0.008], −0.038 [−0.083, +0.014]). Every CellGemma row in this figure is a
+single output. With 4 outputs averaged, measured on 10 knockdowns only, the right-hand panel's comparison reverses to
++0.030 [−0.004, +0.064] and is unsettled.
 
 **What changes, and why.** Moving from the left panel to the middle costs the baselines 0.11 to 0.14 and CellGemma
 about 0.01. A baseline's predicted change *is* the shift it was handed, so the control cancels out of its prediction

@@ -48,7 +48,9 @@ A running list. Add to it whenever something could change how a result should be
     the changed-gene reading approaches the report's published VCC scale (its ceiling 0.923, mean shift 0.108), so we
     report all three and keep the independent-control version as the main one, since sharing a control inflates such
     correlations (Pearson 1897; Nicol, Shivakumar & Irizarry 2026, doi:10.64898/2026.05.07.723486, who report above
-    0.75 between two groups of untreated cells). CellGemma does not beat the linear model under any of the three.
+    0.75 between two groups of untreated cells). With one output per knockdown CellGemma does not beat the linear model
+    under any of the three; with 4 outputs averaged this is unsettled under the changed-gene reading
+    (+0.030 [−0.004, +0.064] against linear on the 10 knockdowns measured).
     What remains unexplained is CellGemma's own 0.118 against the report's 0.156; outputs per perturbation is the
     leading candidate (averaging 4 gives +0.061 [+0.011, +0.132] on 10 knockdowns). Rebuilding the truth the report's
     way (k-means pseudobulks, OT-paired controls) does not explain anything: it moves the all-genes ceiling to 0.559

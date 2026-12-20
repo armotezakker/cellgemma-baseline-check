@@ -156,7 +156,7 @@ def figure1_linkedin(out=None):
                              gridspec_kw=dict(hspace=0.30))
     fig.subplots_adjust(left=0.40, right=0.93, top=0.82, bottom=0.095)
     fig.text(0.035, 0.985, "Does CellGemma beat\nsimple baselines?", fontsize=16, fontweight="bold", va="top")
-    fig.text(0.035, 0.895, "Virtual Cell Challenge test knockdowns. Under all three\nways of scoring it, no.",
+    fig.text(0.035, 0.895, "Virtual Cell Challenge test knockdowns, one output each.\nUnder all three ways of scoring it, no.",
              fontsize=9.5, color=INK2, va="top")
     preliminary(fig, size=11)
     y = np.arange(len(order))[::-1]
