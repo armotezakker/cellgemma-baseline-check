@@ -1,9 +1,9 @@
 # Results notes: CellGemma on VCC
 
-**Status: preliminary.** The main CellGemma numbers come from one setup: the "global" prompt wording, **1 sampled
-output per gene**, bf16 on free Kaggle T4 GPUs. That setup differs from the report's in ways that may lower CellGemma's
-scores (see "Open questions"). A 20-gene rerun with the "cell" prompt and a 10-gene averaging test (cell prompt,
-4 outputs per gene) are below. These numbers are not a verdict on CellGemma.
+**Status: preliminary.** CellGemma was run twice over all 100 VCC test genes, **1 sampled output per gene**, bf16 on
+free Kaggle T4 GPUs: once with the "global" prompt wording and once with the "cell line" wording. A 10-gene averaging
+test (cell prompt, 4 outputs per gene) is also below. The setup still differs from the report's in ways that may lower
+CellGemma's scores (see "Open questions"). These numbers are not a verdict on CellGemma.
 
 Files: `cellgemma_vcc_bf16_global_prompt_1sample_preliminary_{summary,per_gene,by_cutoff,output_checks}.csv`.
 
@@ -26,10 +26,10 @@ Split by status (descriptive only; the groups are different genes), Pearson Δ a
 | Mean shift in prompt | 0.171 | 0.173 |
 | Linear | 0.233 | 0.203 |
 
-## List quality along the list (1 sample, preliminary): clear with the global prompt, not shown with the cell prompt
-This section describes the lists CellGemma wrote in **our** runs (1 sampled list per knockdown). The clear decline in
-sign accuracy is a finding about the **global prompt**. It is not shown for the cell prompt, so it should not be read as
-how CellGemma behaves in general.
+## List quality along the list (1 sample, preliminary): declines with both prompts
+This section describes the lists CellGemma wrote in **our** runs (1 sampled list per knockdown). With 100 lists per
+prompt, sign accuracy declines along the list with **both** wordings, the global prompt more steeply. An earlier
+20-gene cell-prompt run could not show this; the full run can.
 
 **Global prompt, 1 sample (100 test genes).** From the full text of each output (`..._output_checks.csv`, made by
 `scripts/rebuild_cellgemma_predictions.py`):
@@ -47,56 +47,56 @@ how CellGemma behaves in general.
 **Both prompts, first to last tenth of each list** (`figures/fig2_list_quality`, numbers in
 `figures/fig2_list_quality_change.csv`; 95% intervals resample whole lists):
 
-| Change, first to last tenth | Global, 100 lists | Global, same 20 genes | Cell, 20 lists |
-|---|---|---|---|
-| Sign right (truly changed genes) | **−14 points [−19, −8]** | −8 [−28, +9] | −2 [−19, +17] |
-| Already listed earlier | +24 [+23, +26] | +23 [+21, +26] | +18 [+11, +28] |
-| Not expressed in the control cells | +23 [+21, +25] | +24 [+20, +28] | +15 [+9, +20] |
+| Change, first to last tenth | Global, 100 lists | Cell, 100 lists |
+|---|---|---|
+| Sign right (truly changed genes) | **−14 points [−19, −8]** | **−10 points [−16, −4]** |
+| Already listed earlier | +24 [+23, +26] | +18 [+15, +21] |
+| Not expressed in the control cells | +23 [+21, +25] | +12 [+10, +14] |
 
-- **Sign accuracy:** a clear decline with the global prompt over 100 lists. With the cell prompt it changes little
-  (65% to 63%). But with only 20 lists the intervals are wide: on the same 20 genes the global decline is not clear
-  either, so we cannot yet say the prompts differ here.
-- **Repeats and unexpressed genes:** these rise clearly with **both** prompts, a little less with the cell prompt.
-  Cell-prompt lists are also shorter (median 2,525 genes against 3,913).
-- In CYFIP1 with the cell prompt, the list stops by itself at 2,372 genes, and the last 100 truly changed genes are about
-  65% right at the end (`figures/fig3_list_animation_cell`; side by side with the global list in
-  `figures/fig3_list_animation_side_by_side`). One gene and one sample: an illustration, not evidence.
+- **Sign accuracy falls with both prompts:** 72% to 59% (global) and 72% to 62% (cell). Both intervals exclude zero.
+  The two declines overlap, so the global prompt's steeper fall is a trend, not a clear difference.
+- **Repeats and unexpressed genes:** these rise clearly with **both** prompts, less steeply with the cell prompt.
+  Cell-prompt lists are also shorter (median 2,603 genes against 3,913) and are cut off far less often (16 against 74).
+- The most typical cell-prompt list is now RBPJ (2,526 genes, stopped by itself, 53% sign right over its truly changed
+  genes; `figures/fig3_list_animation_cell`). CYFIP1 is still the side-by-side gene, where the cell list stops by itself
+  at 2,372 genes against 3,908 cut off under global (`figures/fig3_list_animation_side_by_side`). One gene and one
+  sample: an illustration, not evidence.
 
 **Decoder sign flips (both prompts).** About 42% of listed genes get a decoded change of the opposite sign to their + or −,
 in cut-off and complete outputs alike. A community rerun reports 41.7% on VCC, so this comes from the released decoder.
 
 **Method note: measure position as a share of each list.** Binning by absolute position (gene 1–250, 251–500, ...) is
-misleading: short lists drop out, so later bins hold only the knockdowns with long lists. On the 20-gene cell-prompt run
-this made sign accuracy seem to *rise* along the list (from 58% to 72%), only because the long lists came from easy
-knockdowns (MED15, TSFM). Figure 2 uses tenths of each list, so every list counts in every bin.
+misleading: short lists drop out, so later bins hold only the knockdowns with long lists. On an earlier 20-gene
+cell-prompt run this made sign accuracy seem to *rise* along the list (from 58% to 72%), only because the long lists came
+from easy knockdowns (MED15, TSFM). Figure 2 uses tenths of each list, so every list counts in every bin.
 
-## Cell prompt vs global prompt, 1 sample, preliminary (same 20 test genes)
-Rerun of 20 test genes (fixed list, crc32 seed "cell_prompt_rerun_v1") with the "cell line" wording plus
-`Cell name: H1`. The mean-shift numbers in the prompt are the same in both runs: the model ships only
-`mean_delta_global.json`, and VCC is all one cell line. So this changes the prompt text only, not the prior.
-Files: `cellgemma_vcc_bf16_cell_prompt_1sample_preliminary_*.csv`, and the paired comparison
-`cellgemma_vcc_bf16_cell_prompt_1sample_preliminary_vs_bf16_global_prompt_1sample_preliminary_{summary,per_gene}.csv`
-(made by `scripts/compare_cellgemma_prompts.py`).
+## Cell prompt vs global prompt, 1 sample, preliminary (all 100 test genes)
+The full test set was run a second time with the "cell line" wording plus `Cell name: H1`. The mean-shift numbers in the
+prompt are the same in both runs: the model ships only `mean_delta_global.json`, and VCC is all one cell line. So this
+changes the prompt text only, not the prior. Files: `cellgemma_vcc_bf16_cell_prompt_1sample_preliminary_*.csv`, and the
+paired comparison `cellgemma_vcc_bf16_cell_prompt_1sample_preliminary_vs_bf16_global_prompt_1sample_preliminary_{summary,per_gene}.csv`
+(made by `scripts/compare_cellgemma_prompts.py`). The run took four Kaggle sessions (versions 10-12 plus the first 20
+genes), resuming each time; every finished gene is carried forward unchanged.
 
-**Cut-offs drop a lot:** 4 of 20 cut off with the cell prompt, 16 of 20 with the global prompt. Of the 16 cut off under
-global, 13 finished by themselves under cell; 1 gene went the other way (TOR1A).
+**Cut-offs drop a lot:** 16 of 100 cut off with the cell prompt, 74 of 100 with the global prompt. Of the 74 cut off
+under global, 62 finished by themselves under cell; 4 genes went the other way.
 
-Mean over the 20 genes; differences are paired, 95% bootstrap interval.
+Mean over the 100 genes; differences are paired, 95% bootstrap interval.
 
 | Measure | Cell prompt | Global prompt | Cell minus global | Mean shift in prompt | Linear |
 |---|---|---|---|---|---|
-| Pearson Δ, all genes | 0.046 | 0.061 | −0.016 [−0.044, +0.008] | 0.118 | 0.162 |
-| Pearson Δ, changed genes (19) | 0.034 | 0.091 | −0.057 [−0.127, −0.003] | 0.153 | 0.237 |
-| Top-50 overlap (19) | 0.084 | 0.061 | +0.023 [+0.003, +0.047] | 0.103 | 0.146 |
-| MAE, all genes (lower is better) | 0.039 | 0.046 | −0.007 [−0.011, −0.003] | 0.020 | 0.020 |
+| Pearson Δ, all genes | 0.081 [0.061, 0.103] | 0.084 [0.063, 0.107] | −0.003 [−0.013, +0.007] | 0.172 | 0.225 |
+| Pearson Δ, changed genes (97) | 0.124 [0.086, 0.162] | 0.135 [0.102, 0.170] | −0.011 [−0.035, +0.013] | 0.263 | 0.311 |
+| Top-50 overlap (97) | 0.073 [0.059, 0.089] | 0.057 [0.045, 0.071] | +0.016 [+0.007, +0.026] | 0.113 | 0.184 |
+| MAE, all genes (lower is better) | 0.042 [0.040, 0.046] | 0.049 [0.046, 0.051] | −0.006 [−0.008, −0.004] | 0.025 | 0.024 |
 
-- Fewer cut-offs did **not** bring higher correlation on these 20 genes. Cell is higher than global on 9 of 20 genes.
-- Both prompts stay below the mean shift they were given (cell −0.072 [−0.127, −0.024]; global −0.057 [−0.096, −0.020],
-  Pearson Δ all genes).
-- Error (MAE) is smaller with the cell prompt but still about twice the baselines'.
-- List checks: complete cell-prompt outputs repeat 3% of genes in the first quarter and 10% in the last, much like
-  complete global-prompt outputs.
-- 20 genes is a small sample: the intervals are wide, and the two prompts mostly differ by less than the noise.
+- **Fewer cut-offs did not raise the correlation.** The two prompts are the same within noise on Pearson Δ, and the cell
+  prompt is higher on exactly 50 of 100 genes.
+- The cell prompt is slightly better on top-50 overlap and on error, both small but with intervals clear of zero.
+- Both prompts stay below the mean shift they are given in their own prompt (cell −0.091 [−0.114, −0.068];
+  global −0.088 [−0.110, −0.066], Pearson Δ all genes).
+- Error (MAE) is smaller with the cell prompt but still about 1.7 times the baselines'.
+- This replaces an earlier 20-gene comparison, whose point estimates were noisier but pointed the same way.
 
 ## Averaging test: cell prompt, 4 samples vs 1 sample, preliminary (same 10 test genes)
 Ten genes from the cell-prompt rerun (ADNP, CD276, FIBP, LBR, MED15, RRM2, SCCPDH, SETDB1, TOR1A, ZNF32). Output 1 is
@@ -138,13 +138,15 @@ Paired differences, same genes (average of 4 minus each):
 
 ## Open questions before any conclusion
 1. **Prompt wording.** The report does not say which wording it used for VCC. Its Table M.2 links the "cell line" wording to
-   unseen perturbations, and a community rerun used it with a "Cell name: H1" line. The 20-gene rerun with that prompt
-   (above) cut cut-offs from 16 to 4 but did not clearly change the scores.
+   unseen perturbations, and a community rerun used it with a "Cell name: H1" line. Running all 100 test genes with that
+   prompt (above) cut cut-offs from 74 to 16 but left the scores the same within noise, so the wording is no longer an
+   open question for the scores. Which wording the report used is still unknown.
 2. **One output vs an average.** The report scores averaged predictions; the community averages 16 outputs per gene. A single
    sampled output is noisier. The 10-gene test with 4 outputs per gene (above) gave +0.03 Pearson Δ [−0.002, +0.069]:
-   small and not clearly above zero, still below all baselines. The final run uses 1 output per gene (cell prompt) on
-   all 100 test genes, so its scores may be slightly lower than an averaged run would give.
-3. **Cut-offs.** 74% with the global prompt against 19.5% in the community rerun. With the cell prompt, 4 of 20 (20%),
-   in line with the community. The prompt wording seems to be the main cause.
+   small and not clearly above zero, still below all baselines. Both 100-gene runs use 1 output per gene, so their
+   scores may be slightly lower than an averaged run would give. 16 outputs per gene was not tested.
+3. **Cut-offs.** 74% with the global prompt against 19.5% in the community rerun. With the cell prompt, 16 of 100 (16%),
+   in line with the community. The prompt wording is the main cause. Cut-off and complete outputs score about the same
+   (0.079 against 0.082 Pearson Δ with the cell prompt), so cut-offs do not explain CellGemma's scores.
 
 See `LIMITATIONS.md` for the full list.

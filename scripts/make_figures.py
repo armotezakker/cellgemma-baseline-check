@@ -205,7 +205,9 @@ def figure1_linkedin(out=None, force=False):
 def output_dir(folder):
     hits = sorted(ROOT.glob(f"data/kaggle_output*/cellgemma_outputs/{folder}"))
     assert hits, f"no outputs folder {folder} under data/kaggle_output*/"
-    return hits[-1]
+    # The most complete download wins. Folder names sort badly ("v9" after "v12"), and each run
+    # carries every earlier gene forward, so the largest folder is the newest one.
+    return max(hits, key=lambda d: (len(list(d.glob("*.json"))), d.name))
 
 
 class Truth:
@@ -300,7 +302,9 @@ def change_first_to_last(run, rng, n_boot=4000):
 def figure2():
     truth, rng = Truth(), np.random.default_rng(0)
     g, c = load_run(truth, "vcc_bf16"), load_run(truth, "vcc_bf16_cellprompt")
-    runs = {"Global prompt": g, "Cell prompt": c, "Global prompt, same 20 genes": {k: g[k] for k in c}}
+    runs = {"Global prompt": g, "Cell prompt": c}
+    if set(c) < set(g):   # while the cell run covers fewer genes, add global on that subset (data only)
+        runs[f"Global prompt, same {len(c)} genes"] = {k: g[k] for k in c}
     S = pd.concat([bin_stats(r, rng).assign(run=k, median_length=int(np.median([len(e) for e, _ in r.values()])),
                                             n_cut_off=int(sum(not st for _, st in r.values())))
                    for k, r in runs.items()], ignore_index=True)

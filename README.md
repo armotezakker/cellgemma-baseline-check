@@ -1,8 +1,8 @@
 # CellGemma baseline check
 
 An independent test of whether CellGemma beats simple baselines at predicting how gene expression changes after a
-perturbation. **Status: baselines done on CPU. CellGemma runs on Kaggle (2×T4) are preliminary: global prompt on all 100 VCC test
-genes, cell prompt on 20, and a 4-output averaging test on 10. The final run (cell prompt, 1 output, all 100) is under way.**
+perturbation. **Status: baselines done on CPU. CellGemma runs on Kaggle (2×T4) are preliminary and complete: both prompt wordings on
+all 100 VCC test genes, 1 output per gene, plus a 4-output averaging test on 10 genes.**
 
 `baselinefirst` (in `src/`) is the small reusable part: baselines, metrics and pseudobulk tools.
 
@@ -60,7 +60,7 @@ averaging 4 outputs raised CellGemma's mean from 0.074 to 0.106 (paired differen
 not clearly above zero, and still below every baseline.
 
 `figures/fig1_pearson_delta_linkedin.png`: one-panel 4:5 version for social media, all 100 knockdowns, rows measured on
-all 100 only (so the cell-prompt rows are not in it yet).
+all 100 only (so the average-of-4 row is not in it).
 
 ![Figure 2](figures/fig2_list_quality.png)
 
@@ -69,12 +69,11 @@ CellGemma writes a ranked list of +GENE and −GENE words. Each list is cut into
 counts in every bin. *Top:* the share of listed genes that truly changed (FDR < 0.05 for that knockdown) whose + or −
 matches the measured direction. *Middle:* the share of listed genes already listed earlier in the same list. *Bottom:*
 the share of listed genes with zero expression in the control cells shown in the prompt. Bands are 95% intervals,
-resampling whole lists. Global prompt: 100 lists (74 cut off at the 8,192-token cap). Cell prompt: 20 lists (4 cut off).
-The two lines are different knockdowns. From the first to the last tenth, sign accuracy changes by −14 points
-[−19, −8] with the global prompt, −2 points [−19, +17] with the cell prompt, and −8 points [−28, +9] with the global
-prompt on the same 20 knockdowns. The clear decline is therefore a **global-prompt** finding; with 20 lists the
-prompts cannot be told apart. Repeats and unexpressed genes rise with both prompts, by about 15–24 points
-(`figures/fig2_list_quality_change.csv`).
+resampling whole lists. Both prompts cover the same 100 knockdowns, one list each: 74 of the global-prompt lists were
+cut off at the 8,192-token cap, against 16 of the cell-prompt lists. From the first to the last tenth, sign accuracy
+falls by 14 points [−19, −8] with the global prompt and 10 points [−16, −4] with the cell prompt: a decline with
+**both** wordings, steeper with the global prompt, though the two intervals overlap. Repeats and unexpressed genes rise
+with both prompts, by 12 to 24 points (`figures/fig2_list_quality_change.csv`).
 
 ![Figure 3](figures/fig3_list_animation_side_by_side.gif)
 
@@ -84,10 +83,12 @@ and the sign is right, orange if it truly changed and the sign is wrong, grey if
 (FDR ≥ 0.05). Both lists fill in at the same speed, so the shorter one ends first. *Below:* sign accuracy over the last
 100 truly changed genes (blue) and over all so far (grey); the dashed line is chance. CYFIP1 was picked by a fixed rule:
 the list closest to the run's median in length, number of truly changed genes and overall sign accuracy. The rule
-picks CYFIP1 for both prompts independently. Global prompt: 3,908 genes, cut off at the token cap, 64% of signs right.
+picks CYFIP1 for the global run, and CYFIP1 is the knockdown both runs share for the side-by-side version. Global
+prompt: 3,908 genes, cut off at the token cap, 64% of signs right.
 Cell prompt: 2,372 genes, stopped by itself, 74% of signs right. This is one knockdown and one sampled list per prompt:
 an illustration, not a comparison of the prompts (see Figures 1 and 2). Single-prompt versions:
-`figures/fig3_list_animation_global` and `figures/fig3_list_animation_cell` (MP4 and GIF, 15 s each).
+`figures/fig3_list_animation_global` (CYFIP1) and `figures/fig3_list_animation_cell` (RBPJ, the most typical
+cell-prompt list) (MP4 and GIF, 15 s each).
 
 ## Is the comparison fair?
 On VCC, every method is scored on the same genes, against the same truth, from the same control cells:
