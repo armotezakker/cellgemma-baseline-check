@@ -81,57 +81,75 @@ def main():
     genes, test = list(u["genes"]), list(u["test"])
     gi = {g: i for i, g in enumerate(genes)}
 
-    p = np.load(a.predictions, allow_pickle=True)
-    keep = p["stage"] == "test"
-    names = [str(n) for n in p["names"][keep]]
-    pred, ctrl, prior = (p[k][keep].astype(float) for k in ("pred_expr", "ctrl", "prior"))
-    idx = [test.index(n) for n in names]
-
-    def over_genes(fn, sel=None):
-        vals = []
-        for k, i in enumerate(idx):
-            m = np.ones(len(genes), bool) if sel is None else sel.copy()
-            m[gi[names[k]]] = False      # the knocked-down gene itself is never scored
-            x, y = fn(k, i)
-            vals.append(pearson(x[m], y[m]))
-        return np.array(vals)
-
-    rows = []
-
-    def add(convention, method, v):
-        rows.append(dict(convention=convention, method=method, mean=v.mean(),
-                         sem=v.std(ddof=1) / np.sqrt(len(v)), n=len(v)))
-
-    # 1. our main convention: truth measured from the mean of all test controls
-    add("ours: truth vs mean control", "cellgemma", over_genes(lambda k, i: (pred[k] - ctrl[k], Y[i] - C)))
-    add("ours: truth vs mean control", "mean shift", over_genes(lambda k, i: (prior[k] - ctrl[k], Y[i] - C)))
-    add("ours: truth vs mean control", "ceiling (split half)",
-        np.array([pearson(np.delete(A[i] - Ca, gi[test[i]]), np.delete(B[i] - Cb, gi[test[i]])) for i in range(len(test))]))
-
-    # 2. the report's convention: the same control on both sides (here, the control in the prompt)
-    add("report: same control both sides", "cellgemma", over_genes(lambda k, i: (pred[k] - ctrl[k], Y[i] - ctrl[k])))
-    add("report: same control both sides", "mean shift", over_genes(lambda k, i: (prior[k] - ctrl[k], Y[i] - ctrl[k])))
-    add("report: same control both sides", "ceiling (split half)",
-        np.array([pearson(np.delete(A[i] - C, gi[test[i]]), np.delete(B[i] - C, gi[test[i]])) for i in range(len(test))]))
-    add("report: same control both sides", "control cell (no change)",
-        over_genes(lambda k, i: (ctrl[k] - C, Y[i] - C)))
-
-    # 3. sensitivity to the gene set, under the report's convention
-    for label, sel in (("top 5,000 expressed", np.isin(np.arange(len(genes)), np.argsort(-C)[:5000])),
-                       ("expressed in control", C > 0)):
-        add(f"report, {label}", "cellgemma", over_genes(lambda k, i: (pred[k] - ctrl[k], Y[i] - ctrl[k]), sel))
-        add(f"report, {label}", "mean shift", over_genes(lambda k, i: (prior[k] - ctrl[k], Y[i] - ctrl[k]), sel))
-
     import pandas as pd
+    from baselinefirst import baselines as bl
+    from baselinefirst.stats import bootstrap_mean
+
+    b = np.load(ROOT / "data/processed/vcc_predictions.npz")
+    runs = {"global": ROOT / "data/processed/cellgemma_vcc_bf16_global_prompt_1sample_predictions.npz",
+            "cell": ROOT / "data/processed/cellgemma_vcc_bf16_cell_prompt_1sample_predictions.npz"}
+
+    per_gene = []
+
+    def add(method, convention, gene, value):
+        per_gene.append(dict(method=method, convention=convention, gene=gene, value=value))
+
+    # the ceiling needs no predictions: two halves of the same knockdown's cells
+    for i, name in enumerate(test):
+        m = np.ones(len(genes), bool)
+        m[gi[name]] = False
+        add("split_half", "independent controls", name, pearson((A[i] - Ca)[m], (B[i] - Cb)[m]))
+        add("split_half", "shared control", name, pearson((A[i] - C)[m], (B[i] - C)[m]))
+
+    done_baselines = False
+    for wording, path in runs.items():
+        if not pathlib.Path(path).exists():
+            print(f"skipping {wording}: no {path}")
+            continue
+        p = np.load(path, allow_pickle=True)
+        keep = p["stage"] == "test"
+        names = [str(n) for n in p["names"][keep]]
+        pred, ctrl, prior = (p[k][keep].astype(float) for k in ("pred_expr", "ctrl", "prior"))
+        idx = [test.index(n) for n in names]
+        shifts = {f"cellgemma_{wording}": pred - ctrl}
+        if not done_baselines:       # the same for both runs: shift applied to the same control profile
+            shifts["prompt_prior"] = prior - ctrl
+            for m in ("no_change", "training_mean", "linear"):
+                shifts[m] = bl.through_control(b[m][idx].astype(float), ctrl)
+        for method, D in shifts.items():
+            for k, (name, i) in enumerate(zip(names, idx)):
+                m = np.ones(len(genes), bool)
+                m[gi[name]] = False
+                # ours: the truth is measured from control cells the prompt never saw
+                add(method, "independent controls", name, pearson(D[k][m], (Y[i] - C)[m]))
+                # the report: the same control profile is subtracted from prediction and truth
+                add(method, "shared control", name, pearson(D[k][m], (Y[i] - ctrl[k])[m]))
+            # the report's "control cell" row: predict another control profile, not zero change
+            if method == "prompt_prior":
+                for k, (name, i) in enumerate(zip(names, idx)):
+                    m = np.ones(len(genes), bool)
+                    m[gi[name]] = False
+                    add("control_cell", "shared control", name, pearson((ctrl[k] - C)[m], (Y[i] - C)[m]))
+        done_baselines = True
+
+    G = pd.DataFrame(per_gene)
+    rows = []
+    for (method, convention), d in G.groupby(["method", "convention"], sort=False):
+        mean, lo, hi, n = bootstrap_mean(d.value.values)
+        rows.append(dict(method=method, convention=convention, mean=mean, ci_low=lo, ci_high=hi, n=n,
+                         sem=d.value.std(ddof=1) / np.sqrt(len(d))))
     R = pd.DataFrame(rows)
-    R["paper"] = R.method.map({"cellgemma": PAPER["cellgemma"], "mean shift": PAPER["mean_shift"],
-                               "ceiling (split half)": PAPER["ceiling"], "control cell (no change)": PAPER["control_cell"]})
+    R["paper"] = R.apply(lambda r: PAPER.get({"cellgemma_cell": "cellgemma", "cellgemma_global": "cellgemma",
+                                              "prompt_prior": "mean_shift", "split_half": "ceiling",
+                                              "control_cell": "control_cell"}.get(r.method, ""), np.nan)
+                         if r.convention == "shared control" else np.nan, axis=1)
     out = pathlib.Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     R.to_csv(out, index=False)
-    with pd.option_context("display.width", 150):
+    G.to_csv(out.with_name(out.stem + "_per_gene.csv"), index=False)
+    with pd.option_context("display.width", 160):
         print(R.round(3).to_string(index=False))
-    print(f"\nwrote {out}")
+    print(f"\nwrote {out} and {out.with_name(out.stem + '_per_gene.csv')}")
 
 
 if __name__ == "__main__":

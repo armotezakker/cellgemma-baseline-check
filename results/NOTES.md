@@ -2,13 +2,22 @@
 
 **Status: preliminary.** CellGemma was run twice over all 100 VCC test genes, **1 sampled output per gene**, bf16 on
 free Kaggle T4 GPUs: once with the "global" prompt wording and once with the "cell line" wording. A 10-gene averaging
-test (cell prompt, 4 outputs per gene) is also below. The setup still differs from the report's in ways that may lower
-CellGemma's scores (see "Open questions"). These numbers are not a verdict on CellGemma.
+test (cell prompt, 4 outputs per gene) is also below.
+
+**What survives both scoring conventions:** CellGemma does not beat the linear model either way — −0.144
+[−0.188, −0.102] paired when the measured change is counted from separate control cells, and −0.010 [−0.028, +0.008]
+when the same control is subtracted from prediction and truth.
+
+**Everything else about the ranking depends on the convention.** Our way, CellGemma scores 0.08 and every baseline is
+higher (0.16 to 0.23). The report's way, CellGemma scores 0.07, above the two mean baselines (0.055, 0.056) and level
+with the linear model (0.08). Neither convention reaches the report's 0.156, and our noise ceiling (0.655) is far below
+its 0.923, which we have not been able to account for. See "Reconciliation" below; it is the section to read first.
 
 Files: `cellgemma_vcc_bf16_global_prompt_1sample_preliminary_{summary,per_gene,by_cutoff,output_checks}.csv`.
 
 ## Global prompt, 1 sample, preliminary (100 VCC test genes)
-Mean over genes, 95% bootstrap interval. "Mean shift in prompt" is the prior CellGemma is given in its own prompt.
+Scored our way, with the measured change counted from separate control cells; for the report's convention see
+"Reconciliation". Mean over genes, 95% bootstrap interval. "Mean shift in prompt" is the prior CellGemma is given in its own prompt.
 
 | Measure | CellGemma (global prompt, 1 sample, preliminary) | Mean shift in prompt | Training mean | Linear |
 |---|---|---|---|---|
@@ -78,6 +87,9 @@ paired comparison `cellgemma_vcc_bf16_cell_prompt_1sample_preliminary_vs_bf16_gl
 (made by `scripts/compare_cellgemma_prompts.py`). The run took four Kaggle sessions (versions 10-12 plus the first 20
 genes), resuming each time; every finished gene is carried forward unchanged.
 
+Scored our way (separate control cells). The conclusion does not depend on the convention: the paired cell-minus-global
+difference is −0.003 [−0.013, +0.007] our way and +0.004 [−0.001, +0.010] under the report's, both within noise of zero.
+
 **Cut-offs drop a lot:** 16 of 100 cut off with the cell prompt, 74 of 100 with the global prompt. Of the 74 cut off
 under global, 62 finished by themselves under cell; 4 genes went the other way.
 
@@ -136,52 +148,94 @@ Paired differences, same genes (average of 4 minus each):
 - Averaging lowers the error a little, but the error stays clearly above every baseline's.
 - 10 genes is a small sample. We did not test 16 outputs (the community rerun's number); the gain from 4 to 16 is unknown.
 
-## Reconciliation with the report's own VCC number (separate from our main scoring)
+## Reconciliation: the two scoring conventions (read this first)
 The report gives CellGemma 0.156 ± 0.016 Pearson Δ on VCC ("Unseen gene KD", Table A.5), with mean shift 0.108 ± 0.008,
-split-half upper bound 0.923 ± 0.004 and control cell −0.004 ± 0.003. We get 0.081. `scripts/reconcile_report_scoring.py`
-re-scores our existing outputs under the report's definition and writes `results/reconcile_report_scoring.csv`. Our main
-scoring is unchanged.
+split-half upper bound 0.923 ± 0.004 and control cell −0.004 ± 0.003. Our main scoring gives CellGemma 0.081.
+`scripts/reconcile_report_scoring.py` re-scores the same outputs both ways and writes
+`results/reconcile_report_scoring{,_per_gene}.csv`. The main scoring is unchanged.
 
-**How the report defines it** (Section M.3.3.2): Pearson Δ is the correlation between the predicted effect
-`d_hat = y_pred − x_ctrl` and the measured effect `d = y_real − x_ctrl` over all G measured genes, per perturbation,
-then averaged over perturbations. The **same `x_ctrl` is on both sides**. Our main scoring instead measures the truth
-from the mean of all test control groups, so the prompt control's noise is not shared by prediction and truth.
-Preprocessing (Table M.4) is what we already use for VCC: groups of 3 cells, depth 52,343, log1p.
+**What differs.** The report (Section M.3.3.2) defines Pearson Δ as the correlation between the predicted change
+`y_pred − x_ctrl` and the measured change `y_real − x_ctrl` over all measured genes, per knockdown, averaged over
+knockdowns. The **same `x_ctrl` sits on both sides**. We instead count the measured change from control cells that the
+prompt never saw: the prompt control profiles come from one set of control cells, the truth from a disjoint set.
+Preprocessing is the same in both (Table M.4: groups of 3 cells, depth 52,343, log1p).
 
-| | Ours (truth vs mean control) | Report's convention (same control both sides) | Report |
+**Why sharing a control changes the ranking.** The control profile is an average of a few noisy cells. Put it on both
+sides and its noise lands in the prediction and in the truth at once, so the two move together even where the
+prediction carries no information about the perturbation. Karl Pearson described this in 1897 for quantities sharing a
+term. For this exact metric in perturbation prediction, Nicol, Shivakumar and Irizarry (2026) show that two groups of
+*untreated* cells, with no perturbation at all, can correlate above 0.75, and that the inflation is largest for methods
+whose predictions sit close to the control cells. Their recommended fix is two independent groups of control cells,
+which is what our main scoring does.
+
+**The asymmetry is structural.** The shared-control metric is not neutral between the methods compared here, for a
+reason that follows from how each one uses the control:
+- A baseline predicts `control + shift`, so its predicted change is exactly the shift and the control cancels out of
+  its prediction. Only its truth carries the control's noise, and its score falls by 0.11 to 0.14.
+- CellGemma predicts an absolute profile conditioned on that same control profile, so the control's noise is present on
+  both sides and partly cancels. Its score falls by about 0.01.
+
+So the metric rewards conditioning on the control profile, which CellGemma does and the baselines do not. This is a
+property of the metric and the methods, not a claim about either one's intent.
+
+**Scores under both conventions, all 100 test genes** (`figures/fig1_pearson_delta.png`):
+
+| Method | Separate control cells (ours) | Shared control (the report's) | Report |
 |---|---|---|---|
-| CellGemma, cell prompt, 1 sample | 0.081 | 0.071 | **0.156** |
-| Mean shift | 0.172 | 0.056 | **0.108** |
-| Split-half ceiling | 0.639 | 0.655 | **0.923** |
-| Control cell (no change) | not defined | −0.002 | **−0.004** |
+| No change | not defined | not defined | — |
+| Control cell (another control profile) | — | −0.002 | **−0.004** |
+| Training mean | 0.163 [0.129, 0.198] | 0.055 [0.040, 0.070] | — |
+| Mean shift in the prompt | 0.172 [0.139, 0.206] | 0.056 [0.041, 0.071] | **0.108** |
+| Linear model | 0.225 [0.171, 0.282] | 0.081 [0.060, 0.105] | — |
+| CellGemma, global prompt, 1 sample | 0.084 [0.063, 0.107] | 0.067 [0.059, 0.077] | **0.156** |
+| CellGemma, cell prompt, 1 sample | 0.081 [0.061, 0.103] | 0.071 [0.063, 0.080] | **0.156** |
+| Split-half ceiling | 0.639 [0.583, 0.693] | 0.655 [0.601, 0.706] | **0.923** |
 
 **What this settles.**
-- The **convention explains the ordering**, not the level. Under the report's convention CellGemma (0.071) is above the
-  mean shift (0.056), as in the report, because the mean shift is scored against a truth that carries the prompt
-  control's noise. Under ours the mean shift is well ahead. Neither convention gets CellGemma near 0.156.
-- The **no-change baseline matches** (−0.002 against −0.004). That number depends only on the data and the metric, not on
-  the model, so our preprocessing and metric code are not the problem.
-- The **ceiling does not match**: 0.655 against 0.923. The same cells, grouped the same way, give us a much noisier
-  ground truth than the report's. This is the largest single unexplained difference, and it caps everything we score.
-- Gene set is not the cause: restricting to expressed genes changes nothing (0.071), and to the top 5,000 expressed
-  moves CellGemma to 0.083 and the mean shift to 0.048.
-- Our spread over genes is much smaller than theirs (SEM 0.004 against 0.016), i.e. nearly every gene scores near 0.07
-  for us, while their per-gene scores vary widely.
+- **The convention decides the ranking.** Sharing the control costs the baselines 0.11 to 0.14 and CellGemma only 0.01.
+  The reason is mechanical: a baseline's predicted change is the shift it was given, so the control cancels exactly out
+  of its prediction and only its truth gains noise. CellGemma predicts an absolute profile from that same control
+  profile, so part of the control sits on both sides and cancels. Under the report's convention CellGemma therefore
+  passes the two mean baselines and draws level with the linear model.
+- **The convention does not explain the level.** Neither way gets near 0.156.
+- **Our data and metric code check out** on the one number that depends on neither the model nor the shift: the control
+  cell baseline, −0.002 against the report's −0.004.
+- **The ceiling does not match**: 0.655 against 0.923, so the report's measured changes are far less noisy than ours.
+  This caps everything we score and is the largest unexplained difference.
+- **Gene set is not the cause:** expressed genes only changes nothing (0.071); the top 5,000 expressed gives 0.083.
+- **Spread differs:** our per-gene SEM is 0.004 against the report's 0.016, so nearly every gene scores near 0.07 for us
+  while their per-gene scores vary widely.
 
 **Possible reasons for the rest of the gap, most likely first.**
-1. **Outputs per perturbation.** The report reconstructs profiles per control cell and evaluates condition means; we use
+1. **Outputs per knockdown.** The report reconstructs a profile per control cell and evaluates condition means; we use
    1 output and 1 control profile per gene. Averaging 4 outputs raised 10 genes from 0.068 to 0.097 under the report's
-   convention. Test: generate 16 outputs per gene, each with its own control profile, on a subset.
-2. **Ground-truth construction.** Their ceiling of 0.923 implies much less noise in the measured effect. The report adds
-   OT control pairing and clustering-based pseudobulks, where ours are random groups. Test: rebuild the truth with
-   k-means pseudobulks and OT-paired controls and recompute the ceiling.
-3. **Which perturbations.** The report does not list the VCC held-out genes. If its split is not the official 100 test
-   genes (for example genes held out of the training file, which have more cells), both the ceiling and the scores would
-   differ. Test: ask, or recompute our ceiling on held-out training genes.
-4. **Decoder input and prompt.** The report pairs each prompt with the decoder slot for that wording; a mismatch would
-   lower our scores. Test: score both decoder slots for the same outputs.
-5. **Our run itself** (bf16 on T4, cut-offs). Cut-off and complete genes score about the same here, so this is unlikely
-   to be the main cause.
+   convention. Test: 16 outputs per gene, each with its own control profile, on a subset.
+2. **Ground-truth construction: tested, and it does not explain the gap.** The report builds pseudobulks by k-means
+   in PCA space and pairs controls by optimal transport; ours are random groups with an unpaired control mean.
+   Rebuilding the truth the report's way (`scripts/truth_construction_test.py`,
+   `results/truth_construction_test.csv`) leaves the ceiling where it was and OT pairing moves it further from 0.923:
+
+   | Grouping | Control for each condition | Split-half ceiling |
+   |---|---|---|
+   | random groups of 3 (ours) | global control mean | 0.659 |
+   | k-means in PCA space (report's) | global control mean | 0.666 |
+   | random groups of 3 | OT-paired controls | 0.555 |
+   | k-means in PCA space (report's) | OT-paired controls (report's) | 0.559 |
+
+   Paired over the 100 knockdowns, k-means grouping adds +0.008 [+0.003, +0.012] and OT pairing subtracts
+   0.107 [0.098, 0.116]. Doing both, as the report describes, gives 0.559 against its 0.923. So the difference lies
+   somewhere the report does not describe, and the 0.923 ceiling remains unaccounted for. This is the first question in
+   the issue draft.
+3. **Which knockdowns.** The report does not list the VCC held-out genes. If its split is not the official 100 test
+   genes, both the ceiling and the scores would differ. Test: ask.
+4. **Decoder input and prompt.** A mismatch between prompt wording and decoder slot would lower our scores. Test: score
+   both decoder slots on the same outputs.
+5. **Our run itself** (bf16 on T4, cut-offs). Cut-off and complete genes score about the same, so this is unlikely.
+
+**Reference.** Nicol PB, Shivakumar S, Irizarry RA. *Spurious correlation inflates performance in single-cell
+perturbation prediction.* bioRxiv 2026, doi:10.64898/2026.05.07.723486 (preprint, not peer reviewed). Pearson K. *On a
+form of spurious correlation which may arise when indices are used in the measurement of organs.* Proc. R. Soc. Lond.
+1897.
 
 ## Open questions before any conclusion
 1. **Prompt wording.** The report does not say which wording it used for VCC. Its Table M.2 links the "cell line" wording to

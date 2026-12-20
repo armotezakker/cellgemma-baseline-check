@@ -30,10 +30,8 @@ from baselinefirst.stats import bootstrap_mean
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 RES, FIG = ROOT / "results", ROOT / "figures"
-STATUS = "preliminary"
 
 # Same fixed lists as the notebook (crc32-seeded, chosen before any output existed).
-AVERAGING_GENES = ["ADNP", "CD276", "FIBP", "LBR", "MED15", "RRM2", "SCCPDH", "SETDB1", "TOR1A", "ZNF32"]
 
 # Colours: one accent for CellGemma, greys for everything else (validated blue/orange pair, CVD-safe).
 INK, INK2, GRID = "#191919", "#666666", "#e6e6e6"
@@ -46,16 +44,6 @@ plt.rcParams.update({
     "axes.spines.top": False, "axes.spines.right": False, "axes.linewidth": 0.6,
     "xtick.major.width": 0.6, "ytick.major.width": 0, "svg.fonttype": "none", "pdf.fonttype": 42,
 })
-
-
-def per_gene(prompt, n):
-    """Per-gene scores of one CellGemma run, or None if that run has not been scored yet."""
-    s = "sample" if n == 1 else "samples"
-    p = RES / f"cellgemma_vcc_bf16_{prompt}_prompt_{n}{s}_{STATUS}_per_gene.csv"
-    if not p.exists():
-        return None
-    d = pd.read_csv(p)
-    return d, f"cellgemma_bf16_{prompt}_prompt_{n}{s}_{STATUS}"
 
 
 XLABEL = "Correlation with measured change (Pearson Δ)"
@@ -75,81 +63,74 @@ def save(fig, stem, tight=True):
 
 
 # ---------------------------------------------------------------- figure 1
-ROWS = [  # (key, label, kind)
+# Both scoring conventions, side by side. The difference is only which control cells the
+# measured change is counted from; see results/NOTES.md and the README caption.
+CONVENTIONS = [("independent controls", "Measured change counted from\nseparate control cells (ours)"),
+               ("shared control", "Same control subtracted from\nprediction and truth (report's)")]
+SHORT_TITLE = {"independent controls": "Scored with separate controls",
+               "shared control": "Scored with a shared control"}
+ROWS = [  # (key in the reconciliation file, label, kind)
     ("no_change", "No change", "base"),
     ("training_mean", "Training mean", "base"),
     ("prompt_prior", "Mean shift in CellGemma's prompt", "base"),
     ("linear", "Linear model", "base"),
-    ("cg_global_1", "CellGemma, global prompt, 1 sample", "cg"),
-    ("cg_cell_1", "CellGemma, cell prompt, 1 sample", "cg"),
-    ("cg_cell_4", "CellGemma, cell prompt, average of 4", "cg"),
+    ("cellgemma_global", "CellGemma, global prompt, 1 sample", "cg"),
+    ("cellgemma_cell", "CellGemma, cell prompt, 1 sample", "cg"),
     ("split_half", "Split-half agreement (noise ceiling)", "ceiling"),
 ]
+RECON = RES / "reconcile_report_scoring_per_gene.csv"
 
 
 def fig1_values():
-    g = per_gene("global", 1)
-    assert g is not None, "global-prompt results missing: run scripts/score_cellgemma_vcc.py first"
-    G, gname = g
-    vals = {}  # key -> Series of per-gene Pearson delta (all genes), indexed by gene
-    for m in ("no_change", "training_mean", "prompt_prior", "linear"):
-        vals[m] = G[G.method == m].set_index("gene").pearson_delta_all
-    vals["cg_global_1"] = G[G.method == gname].set_index("gene").pearson_delta_all
-    for key, (prompt, n) in {"cg_cell_1": ("cell", 1), "cg_cell_4": ("cell", 4)}.items():
-        r = per_gene(prompt, n)
-        if r is not None:
-            vals[key] = r[0][r[0].method == r[1]].set_index("gene").pearson_delta_all
-    V = pd.read_csv(RES / "vcc_per_gene.csv")
-    vals["split_half"] = V[V.method == "replicate_halves"].set_index("gene").pearson_delta_all
-    all100 = list(G[G.method == gname].gene)
+    assert RECON.exists(), f"missing {RECON}: run scripts/reconcile_report_scoring.py first"
+    G = pd.read_csv(RECON)
     rows = []
-    for panel, genes in (("all 100 test genes", all100), ("10 averaging-test genes", AVERAGING_GENES)):
+    for convention, _ in CONVENTIONS:
+        d = G[G.convention == convention]
         for key, label, kind in ROWS:
-            s = vals.get(key)
-            note = ""
-            if s is None:
-                note = "pending (averaging run)" if key == "cg_cell_4" else "not run"
-                m = lo = hi = np.nan; n = 0
-            elif not set(genes) <= set(s.index):
-                note = f"run on {s.index.isin(genes).sum()} of these genes only"
-                m = lo = hi = np.nan; n = 0
-            else:
-                m, lo, hi, n = bootstrap_mean(s.loc[genes].values)
-                if n == 0:
-                    note = "not defined (predicts zero change)"
-            rows.append(dict(panel=panel, method=key, label=label, kind=kind, mean=m, ci_low=lo, ci_high=hi,
-                             n_genes=n, note=note))
+            v = d[d.method == key].value.values
+            v = v[~np.isnan(v)] if len(v) else v
+            if len(v) == 0:
+                rows.append(dict(panel=convention, method=key, label=label, kind=kind, mean=np.nan,
+                                 ci_low=np.nan, ci_high=np.nan, n_genes=0,
+                                 note="not defined (predicts zero change)"))
+                continue
+            m, lo, hi, n = bootstrap_mean(v)
+            rows.append(dict(panel=convention, method=key, label=label, kind=kind, mean=m, ci_low=lo,
+                             ci_high=hi, n_genes=n, note=""))
     return pd.DataFrame(rows)
+
+
+def _dots(ax, d, y, size=5.5, lw=1.4, fs=7, gap=0.02):
+    ax.axvline(0, color=INK2, lw=0.6, zorder=1)
+    ax.grid(axis="x", color=GRID, lw=0.5, zorder=0)
+    ax.set_axisbelow(True)
+    for yi, (_, r) in zip(y, d.iterrows()):
+        ax.axhline(yi, color="#f3f3f3", lw=0.5, zorder=0)
+        if np.isnan(r["mean"]):
+            ax.text(0.01, yi, r.note, va="center", ha="left", fontsize=fs, color=INK2, style="italic")
+            continue
+        col = CG if r.kind == "cg" else BASE
+        ax.plot([r.ci_low, r.ci_high], [yi, yi], color=col, lw=lw, solid_capstyle="round", zorder=2)
+        ax.plot(r["mean"], yi, "o", ms=size, mfc="white" if r.kind == "ceiling" else col, mec=col,
+                mew=1.2 if size < 8 else 2.2, zorder=3)
+        ax.text(r.ci_high + gap, yi, f"{r['mean']:.2f}", va="center", fontsize=fs, color=INK2)
 
 
 def figure1():
     D = fig1_values()
     FIG.mkdir(exist_ok=True)
     D.to_csv(FIG / "fig1_pearson_delta_data.csv", index=False)
-    fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.9), sharey=True, gridspec_kw=dict(wspace=0.08))
-    fig.subplots_adjust(left=0.29, right=0.98, top=0.88, bottom=0.17)
+    fig, axes = plt.subplots(1, 2, figsize=(7.4, 2.9), sharey=True, gridspec_kw=dict(wspace=0.08))
+    fig.subplots_adjust(left=0.29, right=0.98, top=0.84, bottom=0.17)
     preliminary(fig)
     y = np.arange(len(ROWS))[::-1]
-    for ax, (panel, d) in zip(axes, D.groupby("panel", sort=False)):
-        ax.axvline(0, color=INK2, lw=0.6, zorder=1)
-        ax.grid(axis="x", color=GRID, lw=0.5, zorder=0)
-        ax.set_axisbelow(True)
-        for yi, (_, r) in zip(y, d.iterrows()):
-            ax.axhline(yi, color="#f3f3f3", lw=0.5, zorder=0)
-            if np.isnan(r["mean"]):
-                ax.text(0.01, yi, r.note, va="center", ha="left", fontsize=7, color=INK2, style="italic")
-                continue
-            col = CG if r.kind == "cg" else BASE
-            ax.plot([r.ci_low, r.ci_high], [yi, yi], color=col, lw=1.4, solid_capstyle="round", zorder=2)
-            face = "white" if r.kind == "ceiling" else col
-            ax.plot(r["mean"], yi, "o", ms=5.5, mfc=face, mec=col, mew=1.2, zorder=3)
-            ax.text(r.ci_high + 0.02, yi, f"{r['mean']:.2f}", va="center", fontsize=7, color=INK2)
+    for ax, (convention, title) in zip(axes, CONVENTIONS):
+        _dots(ax, D[D.panel == convention], y)
         ax.set_xlim(-0.05, 0.85)
         ax.set_xticks([0, 0.2, 0.4, 0.6, 0.8])
-        title = {"all 100 test genes": "All 100 VCC test genes",
-                 "10 averaging-test genes": "Same 10 averaging-test genes in every row"}[panel]
-        ax.set_title(title, loc="left", fontweight="bold")
-    fig.supxlabel(XLABEL, x=0.635, y=0.02, fontsize=8)
+        ax.set_title(title, loc="left", fontweight="bold", fontsize=7.5)
+    fig.supxlabel(XLABEL + ", all 100 VCC test knockdowns", x=0.635, y=0.02, fontsize=8)
     axes[0].set_yticks(y, [lab for _, lab, _ in ROWS])
     for t, (_, _, kind) in zip(axes[0].get_yticklabels(), ROWS):
         t.set_color(CG if kind == "cg" else INK)
@@ -159,41 +140,36 @@ def figure1():
 
 
 LINKEDIN_LABELS = {"prompt_prior": "Average change\n(given to CellGemma)", "training_mean": "Training mean",
-                   "linear": "Linear model", "cg_global_1": "CellGemma\nglobal prompt, 1 sample",
-                   "cg_cell_1": "CellGemma\ncell prompt, 1 sample", "cg_cell_4": "CellGemma\ncell prompt, average of 4",
+                   "linear": "Linear model", "cellgemma_global": "CellGemma\nglobal prompt",
+                   "cellgemma_cell": "CellGemma\ncell prompt",
                    "split_half": "Split-half agreement\n(noise ceiling)"}
 
 
-def figure1_linkedin(out=None, force=False):
-    """One panel (all 100 test genes), 4:5, phone-readable. Only rows measured on all 100 genes; no text-only rows."""
-    if per_gene("cell", 4) is None and not force:
-        raise SystemExit("figure 1 (LinkedIn) is made after the averaging results arrive; use --force for a preview")
+def figure1_linkedin(out=None):
+    """Both conventions stacked, 4:5, phone-readable. Only rows with a score in both panels."""
     D = fig1_values()
-    d = D[(D.panel == "all 100 test genes") & D["mean"].notna() & D.method.isin(LINKEDIN_LABELS)]
-    order = [k for k, _, _ in ROWS if k in set(d.method)]
-    d = d.set_index("method").loc[order]
-    fig, ax = plt.subplots(figsize=(5.4, 6.75), dpi=200)  # 1080 x 1350 px
-    fig.subplots_adjust(left=0.44, right=0.95, top=0.84, bottom=0.12)
-    fig.text(0.04, 0.965, "Predicting the effect of\ngene knockdowns", fontsize=17, fontweight="bold", va="top")
-    fig.text(0.04, 0.875, "100 test knockdowns (Virtual Cell Challenge)", fontsize=11, color=INK2, va="top")
+    D = D[D["mean"].notna() & D.method.isin(LINKEDIN_LABELS)]
+    order = [k for k, _, _ in ROWS if k in set(D.method)]
+    fig, axes = plt.subplots(2, 1, figsize=(5.4, 6.75), dpi=200, sharex=True,
+                             gridspec_kw=dict(hspace=0.22))
+    fig.subplots_adjust(left=0.42, right=0.95, top=0.80, bottom=0.11)
+    fig.text(0.04, 0.975, "Does CellGemma beat\nsimple baselines?", fontsize=17, fontweight="bold", va="top")
+    fig.text(0.04, 0.875, "100 knockdowns (Virtual Cell Challenge). Under both\nscorings it does not beat a linear model.",
+             fontsize=10.5, color=INK2, va="top")
     preliminary(fig, size=11)
-    y = np.arange(len(d))[::-1]
-    ax.axvline(0, color=INK2, lw=0.8)
-    ax.grid(axis="x", color=GRID, lw=0.7)
-    ax.set_axisbelow(True)
-    for yi, (k, r) in zip(y, d.iterrows()):
-        col = CG if r.kind == "cg" else BASE
-        ax.plot([r.ci_low, r.ci_high], [yi, yi], color=col, lw=3, solid_capstyle="round")
-        ax.plot(r["mean"], yi, "o", ms=11, mfc="white" if r.kind == "ceiling" else col, mec=col, mew=2.2)
-        ax.text(r.ci_high + 0.03, yi, f"{r['mean']:.2f}", va="center", fontsize=12, color=INK)
-    ax.set_yticks(y, [LINKEDIN_LABELS[k] for k in d.index], fontsize=12)
-    for t, kind in zip(ax.get_yticklabels(), d.kind):
-        t.set_color(CG if kind == "cg" else INK)
-    ax.set_ylim(-0.6, len(d) - 0.4)
-    ax.set_xlim(-0.05, 0.85)
-    ax.set_xticks([0, 0.2, 0.4, 0.6, 0.8])
-    ax.tick_params(axis="x", labelsize=11)
-    ax.set_xlabel(XLABEL.replace(" (", "\n("), fontsize=12)
+    y = np.arange(len(order))[::-1]
+    for ax, (convention, title) in zip(axes, CONVENTIONS):
+        d = D[D.panel == convention].set_index("method").loc[order].reset_index()
+        _dots(ax, d, y, size=9, lw=2.4, fs=10, gap=0.03)
+        ax.set_yticks(y, [LINKEDIN_LABELS[k] for k in order], fontsize=10)
+        for t, kind in zip(ax.get_yticklabels(), d.kind):
+            t.set_color(CG if kind == "cg" else INK)
+        ax.set_ylim(-0.6, len(order) - 0.4)
+        ax.set_xlim(-0.05, 0.85)
+        ax.set_xticks([0, 0.2, 0.4, 0.6, 0.8])
+        ax.set_title(SHORT_TITLE[convention], loc="left", fontsize=11, fontweight="bold")
+    axes[1].tick_params(axis="x", labelsize=11)
+    axes[1].set_xlabel(XLABEL.replace(" (", "\n("), fontsize=11)
     out = pathlib.Path(out) if out else FIG
     out.mkdir(exist_ok=True)
     fig.savefig(out / "fig1_pearson_delta_linkedin.png", dpi=200, facecolor="white")
@@ -500,15 +476,15 @@ def write_video(frames, fps, stem):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("which", choices=["all", "main", "quality", "animation", "linkedin"])
-    ap.add_argument("--force", action="store_true", help="linkedin: make it before the averaging results arrive")
+
     ap.add_argument("--run", default=None, choices=["global", "cell", "side_by_side"],
                     help="animation to make (default with 'all' or 'animation': all three)")
     ap.add_argument("--gene", default=None, help="gene for the animation (default: the most typical list)")
     a = ap.parse_args()
     if a.which in ("all", "main"):
         figure1()
-    if a.which == "linkedin" or (a.which == "all" and per_gene("cell", 4) is not None):
-        figure1_linkedin(force=a.force)
+    if a.which in ("linkedin", "all"):
+        figure1_linkedin()
     if a.which in ("all", "quality"):
         figure2()
     if a.which in ("all", "animation"):

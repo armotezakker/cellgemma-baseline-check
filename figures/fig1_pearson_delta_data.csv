@@ -1,17 +1,15 @@
 panel,method,label,kind,mean,ci_low,ci_high,n_genes,note
-all 100 test genes,no_change,No change,base,,,,0,not defined (predicts zero change)
-all 100 test genes,training_mean,Training mean,base,0.16264267864363885,0.1288380144989461,0.19753719050914703,100,
-all 100 test genes,prompt_prior,Mean shift in CellGemma's prompt,base,0.17192095369973992,0.13930066511837766,0.2056091709167028,100,
-all 100 test genes,linear,Linear model,base,0.22480389974430448,0.17053870253109385,0.28186018097683013,100,
-all 100 test genes,cg_global_1,"CellGemma, global prompt, 1 sample",cg,0.08389525353884139,0.06280878371284503,0.10651648337002383,100,
-all 100 test genes,cg_cell_1,"CellGemma, cell prompt, 1 sample",cg,0.0812092635842065,0.06051702667586265,0.10309944729633078,100,
-all 100 test genes,cg_cell_4,"CellGemma, cell prompt, average of 4",cg,,,,0,run on 10 of these genes only
-all 100 test genes,split_half,Split-half agreement (noise ceiling),ceiling,0.6389430073690449,0.5826322854849257,0.6930017832053554,100,
-10 averaging-test genes,no_change,No change,base,,,,0,not defined (predicts zero change)
-10 averaging-test genes,training_mean,Training mean,base,0.15340012971502126,0.06139366312628151,0.2593482540073546,10,
-10 averaging-test genes,prompt_prior,Mean shift in CellGemma's prompt,base,0.165404877805088,0.07582474096012913,0.26791810775850733,10,
-10 averaging-test genes,linear,Linear model,base,0.2314970852520954,0.10577827884720091,0.40265271722710794,10,
-10 averaging-test genes,cg_global_1,"CellGemma, global prompt, 1 sample",cg,0.07173941742607792,0.01859922332043819,0.13361863035223656,10,
-10 averaging-test genes,cg_cell_1,"CellGemma, cell prompt, 1 sample",cg,0.07443965460341906,0.022055907172430205,0.1372908674654585,10,
-10 averaging-test genes,cg_cell_4,"CellGemma, cell prompt, average of 4",cg,0.10622698999967975,0.026661675492573804,0.20190257232118836,10,
-10 averaging-test genes,split_half,Split-half agreement (noise ceiling),ceiling,0.6139383123972897,0.43226459723865157,0.7896543613699579,10,
+independent controls,no_change,No change,base,,,,0,not defined (predicts zero change)
+independent controls,training_mean,Training mean,base,0.16264269884268262,0.12883803235705774,0.19753720808193534,100,
+independent controls,prompt_prior,Mean shift in CellGemma's prompt,base,0.17192097094013192,0.13930068719714028,0.20560918531261424,100,
+independent controls,linear,Linear model,base,0.22480391799136354,0.17053872476743986,0.2818601981639266,100,
+independent controls,cellgemma_global,"CellGemma, global prompt, 1 sample",cg,0.08389525892554785,0.06280878944868358,0.10651648850365208,100,
+independent controls,cellgemma_cell,"CellGemma, cell prompt, 1 sample",cg,0.08120927120905766,0.06051703622054232,0.10309945424542098,100,
+independent controls,split_half,Split-half agreement (noise ceiling),ceiling,0.6389430061419723,0.5826322828731851,0.6930017822652992,100,
+shared control,no_change,No change,base,,,,0,not defined (predicts zero change)
+shared control,training_mean,Training mean,base,0.05491370716713167,0.03967238842376946,0.07008258319137795,100,
+shared control,prompt_prior,Mean shift in CellGemma's prompt,base,0.05565488928946837,0.04061805179211666,0.07057616545800764,100,
+shared control,linear,Linear model,base,0.08127184047271879,0.05977964785746069,0.10470503004632147,100,
+shared control,cellgemma_global,"CellGemma, global prompt, 1 sample",cg,0.06725085553466574,0.05855129009433947,0.07663695678398362,100,
+shared control,cellgemma_cell,"CellGemma, cell prompt, 1 sample",cg,0.07139805579852987,0.06334745298594469,0.08040019312168416,100,
+shared control,split_half,Split-half agreement (noise ceiling),ceiling,0.654857573837478,0.6010406729729918,0.7064758534005612,100,

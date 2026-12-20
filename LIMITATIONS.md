@@ -40,11 +40,16 @@ A running list. Add to it whenever something could change how a result should be
     were in the training set (for example MED and TAF genes). The typical gene gains almost nothing.
 
 ## Comparing with published CellGemma numbers
-16. **Numbers in the CellGemma report are not directly comparable with ours.** The report's Pearson Δ subtracts the
-    same control from prediction and truth (Section M.3.3.2); ours measures the truth from the mean of all test
-    controls. Re-scoring our outputs under the report's definition gives 0.071, not its 0.156, and our split-half
-    ceiling is 0.655 against its 0.923, so its ground truth is much less noisy than ours. The no-change baseline does
-    match (−0.002 against −0.004). See the reconciliation section in `results/NOTES.md`.
+16. **Our headline number depends on a scoring choice, and so does the report's.** The report's Pearson Δ subtracts
+    the same control from prediction and truth (Section M.3.3.2); ours counts the measured change from control cells
+    the prompt never saw. Scoring our own outputs both ways on the same 100 knockdowns: CellGemma 0.081 against 0.071,
+    but the baselines fall from 0.16-0.23 to 0.055-0.081, so the order changes. Sharing a control inflates such
+    correlations (Pearson 1897; Nicol, Shivakumar & Irizarry 2026, doi:10.64898/2026.05.07.723486, who report above
+    0.75 between two groups of untreated cells), and we therefore keep the independent-control version as our main
+    scoring and report both. Neither reproduces the report's 0.156, and our split-half ceiling is 0.655 against its
+    0.923; the report's own control-cell baseline does match ours (−0.004 against −0.002). Rebuilding the truth the
+    report's way (k-means pseudobulks, OT-paired controls) moves the ceiling the wrong way, to 0.559
+    (`scripts/truth_construction_test.py`), so the 0.923 is unaccounted for. See the reconciliation section in `results/NOTES.md`.
 17. **T cell gene filter.** We keep test genes with a working knockdown, no off-target flag and at least 20 cells in
     every donor. The cutoff was lowered from 50 after seeing that 50 left only 28-32 genes per condition. This was
     decided before any CellGemma run.

@@ -1,8 +1,45 @@
 # CellGemma baseline check
 
 An independent test of whether CellGemma beats simple baselines at predicting how gene expression changes after a
-perturbation. **Status: baselines done on CPU. CellGemma runs on Kaggle (2×T4) are preliminary and complete: both prompt wordings on
-all 100 VCC test genes, 1 output per gene, plus a 4-output averaging test on 10 genes.**
+perturbation.
+
+**Main findings so far (preliminary).**
+
+**1. CellGemma does not beat the linear model under either scoring convention.** That is the result that survives the
+choice of metric: clearly below it when the measured change is counted from separate control cells
+(−0.144 [−0.188, −0.102], paired over 100 knockdowns), and no better than it when the same control is subtracted from
+prediction and truth (−0.010 [−0.028, +0.008]).
+
+**2. Everything else about the ranking depends on the convention.** On the same 100 VCC test knockdowns, with the same
+CellGemma outputs:
+
+| | Separate control cells (ours) | Shared control (the report's metric) |
+|---|---|---|
+| Training mean | 0.163 | 0.055 |
+| Mean shift given in CellGemma's prompt | 0.172 | 0.056 |
+| Linear model | 0.225 | 0.081 |
+| CellGemma, cell prompt, 1 output | 0.081 | 0.071 |
+| Split-half ceiling | 0.639 | 0.655 |
+
+Counting the measured change from control cells the prompt never saw, CellGemma is below every baseline. Subtracting
+the same control from prediction and truth costs the baselines 0.11 to 0.14 and CellGemma about 0.01, so CellGemma
+moves above the two mean baselines (+0.016 [+0.003, +0.028]) and level with the linear model.
+
+**3. The shared-control metric is not neutral between these methods.** It rewards predictions that stay close to the
+control profile they were given. A baseline's predicted change *is* the shift it was handed, so the control cancels out
+of its prediction exactly and only its truth carries that control's noise. CellGemma predicts an absolute profile
+conditioned on the same control profile, so that noise appears on both sides and partly cancels. The asymmetry is
+structural: it follows from how each method uses the control, not from anything about the model's biology.
+
+**4. We cannot account for the report's noise ceiling, and that is a result in itself.** The report gives a split-half
+upper bound of 0.923 on VCC; we get 0.655. Rebuilding the ground truth the way the report describes moves it the wrong
+way: k-means pseudobulks add +0.008 [+0.003, +0.012] and optimal-transport control pairing subtracts
+0.107 [0.098, 0.116], giving 0.559 with both. Since the ceiling compares two halves of the same measured cells with no
+model involved, the difference is in how the ground truth is built, somewhere the report does not describe. The
+report's own VCC number of 0.156 is likewise not reproduced here. Read [results/NOTES.md](results/NOTES.md) before quoting anything.
+
+**Status:** baselines done on CPU; CellGemma runs on Kaggle (2×T4) complete for both prompt wordings on all 100 VCC
+test genes, 1 output per gene, plus a 4-output averaging test on 10 genes. All of it preliminary.
 
 `baselinefirst` (in `src/`) is the small reusable part: baselines, metrics and pseudobulk tools.
 
@@ -46,21 +83,38 @@ All figures are **preliminary**: the CellGemma setup is not settled yet (see `re
 
 ![Figure 1](figures/fig1_pearson_delta.png)
 
-**Figure 1. CellGemma and simple baselines on the Virtual Cell Challenge (VCC) test knockdowns (preliminary).**
-For each test knockdown, the score is the Pearson correlation between predicted and measured expression change over all
-measured genes (Pearson Δ). Dots show the mean over knockdowns, and lines the 95% bootstrap interval over knockdowns.
-*Left:* all 100 test knockdowns. *Right:* the 10 knockdowns of the averaging test, with the same knockdowns in every row,
-so rows can be compared directly. CellGemma rows give the prompt wording (global or cell line) and the samples per
-knockdown: one sampled output, or the average of 4 sampled outputs. CellGemma (google/cellgemma-e4b) ran in bf16 on
-Kaggle T4 GPUs and was sampled at temperature 0.7. "Mean shift in CellGemma's prompt" is the average change CellGemma
-is given in its own prompt. "No change" has no score, because a prediction of zero change everywhere has no
-correlation. Split-half agreement compares two halves of each knockdown's cells with each other, a rough noise
-ceiling. Rows marked "run on N of these genes only" have no score on that panel's knockdowns. On the 10 knockdowns,
-averaging 4 outputs raised CellGemma's mean from 0.074 to 0.106 (paired difference +0.032 [−0.002, +0.069]): small,
-not clearly above zero, and still below every baseline.
+**Figure 1. The ranking depends on the scoring convention (preliminary).** All 100 VCC test knockdowns, both panels,
+same CellGemma outputs. For each knockdown the score is the Pearson correlation between predicted and measured
+expression change over all measured genes (Pearson Δ); dots are the mean over knockdowns and lines the 95% bootstrap
+interval. The panels differ in one thing: which control cells the **measured** change is counted from.
+*Left (ours):* the truth is measured from control cells the prompt never saw, so no control cells are shared between
+prediction and truth. *Right (the report's):* the same control profile is subtracted from the prediction and from the
+truth, as in the report's definition of Pearson Δ (Section M.3.3.2).
 
-`figures/fig1_pearson_delta_linkedin.png`: one-panel 4:5 version for social media, all 100 knockdowns, rows measured on
-all 100 only (so the average-of-4 row is not in it).
+**What survives both panels:** CellGemma does not beat the linear model either way — clearly below it on the left
+(−0.144 [−0.188, −0.102], paired) and no better than it on the right (−0.010 [−0.028, +0.008]).
+
+**What changes, and why.** Sharing the control costs the baselines 0.11 to 0.14 and CellGemma about 0.01, so on the
+right CellGemma passes the two mean baselines (+0.016 [+0.003, +0.028]). The asymmetry is structural rather than
+biological: the right-hand metric rewards a prediction that stays close to the control profile it was given. A
+baseline's predicted change *is* the shift it was handed, so the control cancels out of its prediction exactly and only
+its truth carries that control's noise; CellGemma predicts an absolute profile conditioned on the same control profile,
+so that noise sits on both sides and partly cancels. The metric is therefore not neutral between methods that condition
+on the control and methods that do not. Putting one noisy control on both sides of a correlation inflates it in general
+— Pearson showed this in 1897 for quantities sharing a term, and
+[Nicol, Shivakumar and Irizarry (2026)](https://doi.org/10.64898/2026.05.07.723486) show it for this exact metric in
+perturbation prediction: two groups of *untreated* cells, with no perturbation at all, can correlate above 0.75, with
+the inflation largest for predictions that sit close to the control cells. Their recommended fix, two independent
+groups of control cells, is what the left panel does.
+
+CellGemma (google/cellgemma-e4b) ran in bf16 on Kaggle T4 GPUs, sampled at temperature 0.7, one output per knockdown,
+with the prompt wording given per row. "Mean shift in CellGemma's prompt" is the average change CellGemma is handed in
+its own prompt. "No change" has no score in either panel, because a prediction of zero change everywhere has no
+correlation. Split-half agreement compares two halves of each knockdown's cells, a rough noise ceiling. Numbers in
+`figures/fig1_pearson_delta_data.csv`; the full reconciliation with the report's own VCC numbers, including what we
+could and could not reproduce, is in [results/NOTES.md](results/NOTES.md).
+
+`figures/fig1_pearson_delta_linkedin.png`: 4:5 version for social media, same two panels stacked, all 100 knockdowns.
 
 ![Figure 2](figures/fig2_list_quality.png)
 
@@ -95,8 +149,10 @@ On VCC, every method is scored on the same genes, against the same truth, from t
 - **Same starting profile.** Each test gene has one control profile (an average of 3 control cells). It is in CellGemma's
   prompt, and every baseline's shift is applied to that same profile, floored at zero expression, then measured from it.
   The scoring script stops if the profiles differ.
-- **Same truth.** Knockdown cells minus the average of all test control groups. The single prompt profile is not used for
-  the truth, because noise shared by prediction and truth would inflate every score.
+- **Same truth.** Knockdown cells minus the average of all test control groups. The prompt's own control profile is
+  **not** used for the truth: its cells are a disjoint set. Putting the same control on both sides lets its noise
+  inflate the correlation, which is the difference between the two panels of Figure 1 and is measured in
+  `results/reconcile_report_scoring.csv`. The report's Pearson Δ does share the control, so we report both.
 - **Not identical:** CellGemma sees the control profile and can react to it, while the baselines' shifts are learned from
   the training genes only. CellGemma is also given its own shipped training mean, not ours (r = 0.979), so that mean is
   scored separately as `prompt_prior`.
