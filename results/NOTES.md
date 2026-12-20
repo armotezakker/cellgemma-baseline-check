@@ -234,6 +234,54 @@ perturbation prediction.* bioRxiv 2026, doi:10.64898/2026.05.07.723486 (preprint
 10.64898 is openRxiv's). Pearson K. *On a form of spurious correlation which may arise when indices are used in the
 measurement of organs.* Proc. R. Soc. Lond. 1897.
 
+## Pre-registered: averaging run 2 (cell prompt, 4 outputs per knockdown, 20 more knockdowns)
+Written before the run, so the decision rule cannot follow the result.
+
+**Question.** Under the changed-gene reading of Pearson Δ (shared control, FDR < 0.05), does CellGemma averaged over 4
+outputs beat the linear model? On the first 10 knockdowns it scores 0.174 against the linear model's 0.144 on the same
+knockdowns: +0.030 [−0.004, +0.064], higher on 7 of 10. Ten knockdowns cannot decide it.
+
+**Why 4 outputs per knockdown rather than more knockdowns with fewer.** The quantity being measured grows with the
+number of outputs averaged, because averaging raises CellGemma's score; with fewer outputs there is less to detect.
+Fitting score against 1/sqrt(outputs) on the 10 knockdowns we already have, and spending the same ~58 extra outputs:
+
+| Design | New knockdowns | Total n | Expected gap vs linear | sd | Chance of a conclusive interval |
+|---|---|---|---|---|---|
+| 2 outputs each | 58 | 68 | +0.005 | 0.073 | 9% |
+| 3 outputs each | 29 | 39 | +0.021 | 0.060 | 59% |
+| **4 outputs each** | **19-20** | **29-30** | **+0.030** | **0.058** | **80%** |
+| 8 outputs each | 2 (after upgrading the 10) | 12 | +0.048 | 0.067 | 70% |
+
+If the spread on new knockdowns is twice as wide as on these 10, which the 97-knockdown 1-output data allows, the
+chance falls to about 27% for the chosen design. The run may therefore end inconclusive, and that outcome is reported.
+
+**Knockdowns.** 20 drawn without replacement from the 90 cell-prompt test knockdowns that are not already averaged,
+with `numpy.random.default_rng(zlib.crc32(b"averaging_test_v2"))`, seed 3634105808, chosen before the run:
+APOE, ASF1A, COASY, CTNNB1, DCK, HSP90B1, INO80B, MED25, MFSD10, NCKAP1, NDUFB9, NFX1, NGRN, NUDT9, OSTC, PGAM1,
+TRAFD1, UGDH, ZFP62, ZNF850. Output 1 for each comes from the finished cell-prompt run; outputs 2-4 are generated with
+their own seeds, `crc32("<gene>|sample<k>")`, as in the first averaging run.
+
+**Decision rule, fixed now (written before the run).**
+- **Primary analysis: the fresh 20 knockdowns only.** The first 10 are where the +0.030 was observed, so they
+  generated the hypothesis and cannot also test it. The primary comparison is CellGemma averaged over 4 outputs minus
+  the linear model, paired per knockdown, under the changed-gene reading, over the fresh knockdowns that finish with 4
+  outputs.
+- **Secondary: the pooled 30**, reported alongside and labelled as including the knockdowns that generated the
+  hypothesis.
+- 95% bootstrap interval over knockdowns, 10,000 resamples, seed 0, as everywhere else in this repo.
+- **Above zero:** we report that averaging 4 outputs puts CellGemma above the linear model under that reading, while
+  stating that it is below it under the other two readings and with one output.
+- **Below zero:** we report that it does not beat the linear model under any reading.
+- **Interval spanning zero:** we report no clear difference, give the interval, and say the question is unresolved.
+- All three outcomes are published, in the README, the notes and the figures, whichever way it falls. The other
+  readings are reported unchanged alongside, and the result does not change our main scoring.
+- Knockdowns that do not finish 4 outputs are left out and counted in the report of what ran.
+
+**Power of the primary analysis is lower than the pooled, and that is the price of a clean test.** If the spread holds
+at the sd of 0.058 seen on the first 10, the fresh 20 give about a 64% chance of an interval clear of zero, against
+81% for the pooled 30; if the spread is twice as wide, 20% against 28%. The interval half-width would be about ±0.025
+on the fresh 20. An inconclusive primary result is a likely outcome and will be reported as such.
+
 ## Open questions before any conclusion
 1. **Prompt wording.** The report does not say which wording it used for VCC. Its Table M.2 links the "cell line" wording to
    unseen perturbations, and a community rerun used it with a "Cell name: H1" line. Running all 100 test genes with that
