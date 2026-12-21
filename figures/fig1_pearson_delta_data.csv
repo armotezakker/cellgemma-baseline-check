@@ -5,6 +5,8 @@ independent controls,prompt_prior,Mean shift in CellGemma's prompt,base,0.171920
 independent controls,linear,Linear model,base,0.22480391799136354,0.17053872476743986,0.2818601981639266,100,
 independent controls,cellgemma_global,"CellGemma, global prompt, 1 sample",cg,0.08389525892554785,0.06280878944868358,0.10651648850365208,100,
 independent controls,cellgemma_cell,"CellGemma, cell prompt, 1 sample",cg,0.08120927120905766,0.06051703622054232,0.10309945424542098,100,
+independent controls,cellgemma_cell_4,"CellGemma, cell prompt, 4 samples
+(30 knockdowns)",cg,,,,0,not scored under this reading
 independent controls,split_half,Split-half agreement (noise ceiling),ceiling,0.6389430061419723,0.5826322828731851,0.6930017822652992,100,
 shared control,no_change,No change,base,,,,0,not defined (predicts zero change)
 shared control,training_mean,Training mean,base,0.05491370716713167,0.03967238842376946,0.07008258319137795,100,
@@ -12,6 +14,8 @@ shared control,prompt_prior,Mean shift in CellGemma's prompt,base,0.055654889289
 shared control,linear,Linear model,base,0.08127184047271879,0.05977964785746069,0.10470503004632147,100,
 shared control,cellgemma_global,"CellGemma, global prompt, 1 sample",cg,0.06725085553466574,0.05855129009433947,0.07663695678398362,100,
 shared control,cellgemma_cell,"CellGemma, cell prompt, 1 sample",cg,0.07139805579852987,0.06334745298594469,0.08040019312168416,100,
+shared control,cellgemma_cell_4,"CellGemma, cell prompt, 4 samples
+(30 knockdowns)",cg,,,,0,not scored under this reading
 shared control,split_half,Split-half agreement (noise ceiling),ceiling,0.654857573837478,0.6010406729729918,0.7064758534005612,100,
 "DEGs, shared control",no_change,No change,base,,,,0,not defined (predicts zero change)
 "DEGs, shared control",training_mean,Training mean,base,0.1273246489463581,0.09552395199074887,0.15837528100030834,97,
@@ -19,4 +23,6 @@ shared control,split_half,Split-half agreement (noise ceiling),ceiling,0.6548575
 "DEGs, shared control",linear,Linear model,base,0.15605719477927207,0.11394458285099393,0.19679557492170668,97,
 "DEGs, shared control",cellgemma_global,"CellGemma, global prompt, 1 sample",cg,0.10907600937905836,0.08306825141588829,0.13767971954915237,97,
 "DEGs, shared control",cellgemma_cell,"CellGemma, cell prompt, 1 sample",cg,0.11813572910453711,0.08175906331862964,0.15407642296143575,97,
+"DEGs, shared control",cellgemma_cell_4,"CellGemma, cell prompt, 4 samples
+(30 knockdowns)",cg,0.14682666666666666,0.09969533333333333,0.19030049999999998,30,
 "DEGs, shared control",split_half,Split-half agreement (noise ceiling),ceiling,0.9604120568200453,0.9550575577473427,0.9655681029441535,97,

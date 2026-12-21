@@ -1,22 +1,36 @@
 # Results notes: CellGemma on VCC
 
 **Status: preliminary.** CellGemma was run twice over all 100 VCC test genes, **1 sampled output per gene**, bf16 on
-free Kaggle T4 GPUs: once with the "global" prompt wording and once with the "cell line" wording. A 10-gene averaging
-test (cell prompt, 4 outputs per gene) is also below.
+free Kaggle T4 GPUs: once with the "global" prompt wording and once with the "cell line" wording. A 30-gene averaging
+test (cell prompt, 4 outputs per gene) is also below: 10 exploratory, then 20 pre-registered.
 
-**What survives every reading of the metric, with one output per knockdown:** CellGemma does not beat the linear
-model under any of the three ways the report's Pearson Δ can be read. Paired over the same knockdowns:
-−0.144 [−0.188, −0.102] over all genes with separate control cells, −0.010 [−0.028, +0.008] over all genes with a
-shared control, and −0.038 [−0.083, +0.014] over changed genes with a shared control.
+**Read this first: how the metric is defined moves the scores more than the methods differ from each other.** The
+report defines Pearson Δ twice — over changed genes (Section 2.2) and over all measured genes (Section M.3.3.2) — and
+there is a third choice, whether the measured change is counted from the same control cells the prompt showed or from
+a disjoint set. Across those three readings, the split-half noise ceiling moves by 0.32 (0.64 → 0.96), the linear
+model by 0.14 (0.08 → 0.23), the training mean by 0.11, and CellGemma by only 0.05 (0.07 → 0.12). The gaps between
+methods are 0.03 to 0.14, so the definition is the larger effect — and because it does not move every method equally,
+**it can flip the ranking.** No number from this repo or from the report means anything without saying which reading
+produced it. See "Reconciliation" below.
 
-**Unsettled: the averaged model under the changed-gene reading.** On the 10 knockdowns with 4 outputs each, averaging
-gives 0.174 against the linear model's 0.144 on the same knockdowns, +0.030 [−0.004, +0.064], higher on 7 of 10. Ten
-knockdowns cannot decide this, so no claim is made about averaged CellGemma under that reading.
+**Why CellGemma moves least.** A baseline predicts `control + shift`, so the control cancels out of its prediction
+exactly and only its truth carries that control's noise. CellGemma predicts an absolute profile conditioned on the
+same control profile, so the noise sits on both sides and partly cancels. A metric that subtracts one noisy control
+from prediction and truth therefore rewards conditioning on the control profile, which CellGemma does and the
+baselines do not. Structural, not a statement about the model's biology.
 
-**Everything else about the ranking depends on the reading**, and so does the comparison with the report's own number.
-The report defines Pearson Δ twice: over changed genes (Section 2.2) and over all measured genes (Section M.3.3.2).
-Only the changed-gene reading comes close to its published VCC values, and under that reading our noise ceiling is
-0.960 against its 0.923. See "Reconciliation" below; it is the section to read first.
+**With one output per knockdown, CellGemma is below the linear model under all three readings.** Paired over the same
+knockdowns: −0.144 [−0.188, −0.102] over all genes with separate control cells, −0.010 [−0.028, +0.008] over all genes
+with a shared control, and −0.038 [−0.083, +0.014] over changed genes with a shared control. Only the first is clear
+of zero.
+
+**Averaging several outputs helps.** Under the changed-gene reading, 4 outputs beat 1 output by +0.036 [+0.001, +0.072]
+on the 20 pre-registered knockdowns and +0.045 [+0.015, +0.078] on all 30 averaged.
+
+**Whether averaged CellGemma beats the linear model is unresolved, and the test was underpowered.** The pre-registered
+primary comparison gives +0.022 [−0.032, +0.081], higher on 10 of 20; the pooled 30 give +0.025 [−0.012, +0.064]. Both
+span zero. The spread came in at more than twice what the pre-registration assumed, so 20 knockdowns could not decide
+it. See "Result: averaging run 2" below.
 
 Files: `cellgemma_vcc_bf16_global_prompt_1sample_preliminary_{summary,per_gene,by_cutoff,output_checks}.csv`.
 
@@ -115,7 +129,9 @@ Mean over the 100 genes; differences are paired, 95% bootstrap interval.
 - Error (MAE) is smaller with the cell prompt but still about 1.7 times the baselines'.
 - This replaces an earlier 20-gene comparison, whose point estimates were noisier but pointed the same way.
 
-## Averaging test: cell prompt, 4 samples vs 1 sample, preliminary (same 10 test genes)
+## Averaging test round 1: cell prompt, 4 samples vs 1 sample, preliminary (10 test genes)
+**This round generated the hypothesis that averaging might close the gap to the linear model; it does not test it.**
+The test is "Pre-registered: averaging run 2" and "Result: averaging run 2" below, on 20 fresh knockdowns.
 Ten genes from the cell-prompt rerun (ADNP, CD276, FIBP, LBR, MED15, RRM2, SCCPDH, SETDB1, TOR1A, ZNF32). Output 1 is
 the existing cell-prompt output; outputs 2–4 were generated one after another with the same prompt, control profile and
 settings, and their own seeds (crc32 of `"<gene>|sample<k>"`). Each output is decoded, and the 4 decoded profiles are
@@ -282,17 +298,70 @@ at the sd of 0.058 seen on the first 10, the fresh 20 give about a 64% chance of
 81% for the pooled 30; if the spread is twice as wide, 20% against 28%. The interval half-width would be about ±0.025
 on the fresh 20. An inconclusive primary result is a likely outcome and will be reported as such.
 
+## Result: averaging run 2 (the pre-registered test above)
+Run on Kaggle versions 13 and 14, 20 December 2026, cell prompt, bf16 on 2x T4, no 4-bit anywhere. **All 20
+pre-registered knockdowns finished 4 outputs each, so none was excluded.** Reading, groups, interval and decision rule
+are exactly as pre-registered in the section above; nothing here was chosen after seeing the numbers.
+Scored by `scripts/averaging_test_v2.py`, written to `results/averaging_test_v2.csv` and `..._per_gene.csv`.
+
+**Primary: the fresh 20 knockdowns.** 14 of their 80 outputs ran to the 8,192-token cap.
+
+| | Pearson Δ, changed genes, shared control |
+|---|---|
+| CellGemma, 4 outputs | **0.133 [0.066, 0.191]** |
+| CellGemma, 1 output | 0.097 [0.015, 0.159] |
+| Linear model | 0.111 [0.005, 0.202] |
+| Training mean | 0.086 [−0.006, 0.163] |
+
+| Paired difference | | | Outcome |
+|---|---|---|---|
+| **CellGemma-4 − linear** | **+0.022 [−0.032, +0.081]** | higher on 10/20, sd 0.130 | **spans zero** |
+| CellGemma-4 − CellGemma-1 | +0.036 [+0.001, +0.072] | 15/20, sd 0.081 | above zero |
+| CellGemma-4 − training mean | +0.047 [+0.007, +0.088] | 12/20, sd 0.094 | above zero |
+
+**The pre-registered outcome is the third one: no clear difference, the question unresolved.** By the rule fixed
+before the run we report the interval and say so; we do not call it a win and we do not call it a loss.
+
+**The test was underpowered, and that is a result too.** The point estimate landed close to the pilot's +0.030, but
+the spread came in at sd 0.130 where the pre-registration assumed 0.058 — more than double, which is the pessimistic
+case the plan named as giving about 20% power. Settling the question at this effect size would need roughly 100
+knockdowns with 4 outputs each, about 90 GPU hours. The pilot's sd was estimated from 10 knockdowns and was too
+optimistic; that is the lesson for the next design, not a reason to reinterpret this one.
+
+**Secondary: the pooled 30**, which contains the 10 knockdowns that generated the hypothesis and therefore cannot
+confirm it. 24 of 120 outputs cut off. CellGemma-4 0.147 [0.100, 0.190]; linear 0.122 [0.049, 0.185]; CellGemma-1
+0.102 [0.045, 0.146]; training mean 0.084 [0.021, 0.139]. **CellGemma-4 − linear = +0.025 [−0.012, +0.064]**, higher
+on 17 of 30, sd 0.110 — also spans zero. Adding the hypothesis-generating knockdowns back does not push it clear.
+
+**Exploratory, post-hoc: dropping the degenerate outputs.** Requested after the result was known, and labelled
+exploratory because both the definition and its threshold were chosen with the numbers in view. A "degenerate" output
+is one that hit the token cap *and* repeated more than 12% of its list; 21 such outputs span 11 of the 30 knockdowns,
+leaving 13 of the fresh 20 clean. On those 13: CellGemma-4 0.103, linear 0.050, **difference +0.053 [−0.014, +0.124]**,
+higher on 7 of 13. So the estimate roughly doubles without the degenerate outputs, but the interval still spans zero
+and is wider than the primary's. **The primary result does not depend on them.** Two cautions: every baseline drops on
+that subset as well, so those 13 knockdowns are easier for CellGemma *and* harder for everything else, which is a
+selection effect rather than a correction; and the sign of the shift is a hint that the 8,192-token cap costs CellGemma
+real performance, which belongs in the open questions below, not in the conclusion.
+
 ## Open questions before any conclusion
 1. **Prompt wording.** The report does not say which wording it used for VCC. Its Table M.2 links the "cell line" wording to
    unseen perturbations, and a community rerun used it with a "Cell name: H1" line. Running all 100 test genes with that
    prompt (above) cut cut-offs from 74 to 16 but left the scores the same within noise, so the wording is no longer an
    open question for the scores. Which wording the report used is still unknown.
-2. **One output vs an average.** The report scores averaged predictions; the community averages 16 outputs per gene. A single
-   sampled output is noisier. The 10-gene test with 4 outputs per gene (above) gave +0.03 Pearson Δ [−0.002, +0.069]:
-   small and not clearly above zero, still below all baselines. Both 100-gene runs use 1 output per gene, so their
-   scores may be slightly lower than an averaged run would give. 16 outputs per gene was not tested.
+2. **One output vs an average.** The report scores averaged predictions; the community averages 16 outputs per gene. A
+   single sampled output is noisier. Averaging 4 outputs gains +0.036 [+0.001, +0.072] under the changed-gene reading
+   on the 20 pre-registered knockdowns, so both 100-gene runs, at 1 output per gene, score below what an averaged run
+   would give — plausibly by about the size of the remaining gap to the report's 0.156, though that is not confirmed.
+   Whether the averaged model passes the linear model is **unresolved** (see "Result: averaging run 2"). 16 outputs per
+   gene was not tested.
 3. **Cut-offs.** 74% with the global prompt against 19.5% in the community rerun. With the cell prompt, 16 of 100 (16%),
    in line with the community. The prompt wording is the main cause. Cut-off and complete outputs score about the same
    (0.079 against 0.082 Pearson Δ with the cell prompt), so cut-offs do not explain CellGemma's scores.
+4. **Degenerate long outputs, new and unresolved.** In the 4-output runs, outputs that hit the cap often also repeat
+   themselves heavily (21 of 120 outputs are cut off with a repeated share above 0.12). Dropping the knockdowns that
+   have one roughly doubles the averaged model's lead over the linear model, +0.053 [−0.014, +0.124] on the 13 clean
+   knockdowns of the fresh 20 — still spanning zero, and confounded because every baseline drops on that subset too.
+   This is exploratory and post-hoc (see "Result: averaging run 2"). It raises a question worth asking: whether the
+   token cap, not the model, is holding the 4-output average down. A run with a larger cap would test it.
 
 See `LIMITATIONS.md` for the full list.

@@ -1,0 +1,22 @@
+group,kind,method,mean,ci_low,ci_high,n,exploratory,higher,sd,verdict
+primary: fresh 20,score,cellgemma_4,0.13312645182367946,0.06637863622782168,0.19139807292982156,20,False,,,
+primary: fresh 20,score,cellgemma_1,0.09696574047880047,0.014559467234458986,0.15934091257120406,20,False,,,
+primary: fresh 20,score,linear,0.11072966997605597,0.005212534474999578,0.20171490797386132,20,False,,,
+primary: fresh 20,score,training_mean,0.08648501641408392,-0.006319895538251781,0.16335769647075887,20,False,,,
+primary: fresh 20,paired,cellgemma_4 - linear,0.022396781847623483,-0.031635880903380736,0.08097657255853079,20,False,10.0,0.1295916474874979,spans zero
+primary: fresh 20,paired,cellgemma_4 - cellgemma_1,0.036160711344878985,0.001204516203752556,0.07163721327231767,20,False,15.0,0.08134179041565294,above zero
+primary: fresh 20,paired,cellgemma_4 - training_mean,0.04664143540959555,0.006789354724919333,0.08802965245878734,20,False,12.0,0.09374566616848772,above zero
+secondary: pooled 30 (includes the 10 that generated the hypothesis),score,cellgemma_4,0.14681743808504003,0.09968312104172795,0.1902855721318116,30,False,,,
+secondary: pooled 30 (includes the 10 that generated the hypothesis),score,cellgemma_1,0.10221411787926904,0.045236843529154705,0.14609705241912502,30,False,,,
+secondary: pooled 30 (includes the 10 that generated the hypothesis),score,linear,0.12178176605075154,0.04909034760900671,0.18542770891060306,30,False,,,
+secondary: pooled 30 (includes the 10 that generated the hypothesis),score,training_mean,0.08386822961967967,0.0206239871518525,0.13927052020803463,30,False,,,
+secondary: pooled 30 (includes the 10 that generated the hypothesis),paired,cellgemma_4 - linear,0.025035672034288463,-0.012437874053443928,0.0638210391912796,30,False,17.0,0.1098804193877579,spans zero
+secondary: pooled 30 (includes the 10 that generated the hypothesis),paired,cellgemma_4 - cellgemma_1,0.04460332020577096,0.014973214924231317,0.0781396158226133,30,False,22.0,0.08971886411270463,above zero
+secondary: pooled 30 (includes the 10 that generated the hypothesis),paired,cellgemma_4 - training_mean,0.06294920846536033,0.028943938912457723,0.09934856229456136,30,False,22.0,0.10051455114008757,above zero
+exploratory: fresh 20 with no degenerate output,score,cellgemma_4,0.1026262748391186,0.01109682041866001,0.1833795904981154,13,True,,,
+exploratory: fresh 20 with no degenerate output,score,cellgemma_1,0.05930042313506389,-0.056011308305734454,0.14256843495414567,13,True,,,
+exploratory: fresh 20 with no degenerate output,score,linear,0.04967816053863804,-0.08623359326029144,0.16926371368072893,13,True,,,
+exploratory: fresh 20 with no degenerate output,score,training_mean,0.05229344029872745,-0.07398303919680245,0.16094941094683346,13,True,,,
+exploratory: fresh 20 with no degenerate output,paired,cellgemma_4 - linear,0.05294811430048056,-0.013975018683654873,0.12355919632080553,13,True,7.0,0.1309637940189519,spans zero
+exploratory: fresh 20 with no degenerate output,paired,cellgemma_4 - cellgemma_1,0.04332585170405471,0.003612855356589371,0.0882233226455574,13,True,9.0,0.08252876812063559,above zero
+exploratory: fresh 20 with no degenerate output,paired,cellgemma_4 - training_mean,0.050332834540391155,-0.003804261531474449,0.10449604455390742,13,True,8.0,0.1041709359617191,spans zero

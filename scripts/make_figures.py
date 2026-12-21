@@ -78,9 +78,15 @@ ROWS = [  # (key in the reconciliation file, label, kind)
     ("linear", "Linear model", "base"),
     ("cellgemma_global", "CellGemma, global prompt, 1 sample", "cg"),
     ("cellgemma_cell", "CellGemma, cell prompt, 1 sample", "cg"),
+    ("cellgemma_cell_4", "CellGemma, cell prompt, 4 samples\n(30 knockdowns)", "cg"),
     ("split_half", "Split-half agreement (noise ceiling)", "ceiling"),
 ]
 RECON = RES / "reconcile_report_scoring_per_gene.csv"
+# The 4-output run covers 30 knockdowns and was pre-registered under the changed-gene reading only,
+# so that row is drawn in the right-hand panel and left blank in the other two rather than re-scored
+# under readings its decision rule never named.
+AVG4 = RES / "averaging_test_v2_per_gene.csv"
+AVG4_PANEL = "DEGs, shared control"
 
 
 def fig1_values():
@@ -90,7 +96,15 @@ def fig1_values():
     for convention, _ in CONVENTIONS:
         d = G[G.convention == convention]
         for key, label, kind in ROWS:
-            v = d[d.method == key].value.values
+            if key == "cellgemma_cell_4":
+                if convention != AVG4_PANEL or not AVG4.exists():
+                    rows.append(dict(panel=convention, method=key, label=label, kind=kind, mean=np.nan,
+                                     ci_low=np.nan, ci_high=np.nan, n_genes=0,
+                                     note="not scored under this reading"))
+                    continue
+                v = pd.read_csv(AVG4)["cellgemma_4"].values
+            else:
+                v = d[d.method == key].value.values
             v = v[~np.isnan(v)] if len(v) else v
             if len(v) == 0:
                 rows.append(dict(panel=convention, method=key, label=label, kind=kind, mean=np.nan,
@@ -155,8 +169,9 @@ def figure1_linkedin(out=None):
     fig, axes = plt.subplots(3, 1, figsize=(5.4, 6.75), dpi=200, sharex=True,
                              gridspec_kw=dict(hspace=0.30))
     fig.subplots_adjust(left=0.40, right=0.93, top=0.82, bottom=0.095)
-    fig.text(0.035, 0.985, "Does CellGemma beat\nsimple baselines?", fontsize=16, fontweight="bold", va="top")
-    fig.text(0.035, 0.895, "Virtual Cell Challenge test knockdowns, one output each.\nUnder all three ways of scoring it, no.",
+    fig.text(0.035, 0.985, "One model, one set of\npredictions, three scores", fontsize=16, fontweight="bold", va="top")
+    fig.text(0.035, 0.895, "Virtual Cell Challenge test knockdowns, one output each. The\n"
+             "metric's definition moves scores more than the methods differ.",
              fontsize=9.5, color=INK2, va="top")
     preliminary(fig, size=11)
     y = np.arange(len(order))[::-1]

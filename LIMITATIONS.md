@@ -48,11 +48,16 @@ A running list. Add to it whenever something could change how a result should be
     the changed-gene reading approaches the report's published VCC scale (its ceiling 0.923, mean shift 0.108), so we
     report all three and keep the independent-control version as the main one, since sharing a control inflates such
     correlations (Pearson 1897; Nicol, Shivakumar & Irizarry 2026, doi:10.64898/2026.05.07.723486, who report above
-    0.75 between two groups of untreated cells). With one output per knockdown CellGemma does not beat the linear model
-    under any of the three; with 4 outputs averaged this is unsettled under the changed-gene reading
-    (+0.030 [−0.004, +0.064] against linear on the 10 knockdowns measured).
+    0.75 between two groups of untreated cells). The choice of reading moves a
+    method's score by up to 0.32 (the ceiling) and the baselines by 0.11-0.14, against 0.05 for CellGemma and gaps
+    between methods of 0.03-0.14, so the definition matters more than the methods do and can flip the ranking.
+    With one output per knockdown CellGemma does not beat the linear model under any of the three. With 4 outputs
+    averaged, under the changed-gene reading, this is **unresolved**: the pre-registered test on 20 fresh knockdowns
+    gives +0.022 [−0.032, +0.081] against linear, and the pooled 30 give +0.025 [−0.012, +0.064]. Both span zero and
+    the test was underpowered (observed sd 0.130 against the 0.058 assumed).
     What remains unexplained is CellGemma's own 0.118 against the report's 0.156; outputs per perturbation is the
-    leading candidate (averaging 4 gives +0.061 [+0.011, +0.132] on 10 knockdowns). Rebuilding the truth the report's
+    leading candidate (averaging 4 gives +0.036 [+0.001, +0.072] on the 20 pre-registered knockdowns, about the size of
+    the gap, but not confirmed). Rebuilding the truth the report's
     way (k-means pseudobulks, OT-paired controls) does not explain anything: it moves the all-genes ceiling to 0.559
     (`scripts/truth_construction_test.py`). See the reconciliation section in `results/NOTES.md`.
 17. **T cell gene filter.** We keep test genes with a working knockdown, no off-target flag and at least 20 cells in
@@ -93,9 +98,10 @@ A running list. Add to it whenever something could change how a result should be
 24. **One output per gene, not an average.** The report scores "averaged predicted profiles", and the community rerun averages
     16 outputs per gene. We generate one sampled output per gene (to fit free GPU time), and every baseline gives one fixed
     answer. Sampling noise in a single output lowers CellGemma's correlation scores, so our scores may understate what
-    averaging would give. A 10-gene test with 4 outputs per gene (cell prompt, same control profile for all 4) measured it:
-    +0.032 Pearson Δ [−0.002, +0.069] over one output, small and not clearly above zero, and the average was still below
-    all baselines. We did not test 16 outputs, so the gain from 4 to 16 is unknown.
+    averaging would give. Measured with 4 outputs per gene (cell prompt, same control profile for all 4) on 30
+    knockdowns, 20 of them pre-registered: averaging gains +0.036 [+0.001, +0.072] over one output under the
+    changed-gene reading, so the gain is real but small. Whether it carries the average past the linear model is
+    unresolved (item 16). We did not test 16 outputs, so the gain from 4 to 16 is unknown.
 25. **Other differences from the community rerun's VCC setup.** It adds a "Cell name: H1" line to the prompt (the report's
     Table M.3 has such lines; the model card's example does not; our "cell" prompt now adds it, our "global" run did not), builds its own cell line mean from the 150 training genes
     (ours is the mean shipped with the decoder, which matches the training-gene mean at r = 0.98 and the test-gene mean at

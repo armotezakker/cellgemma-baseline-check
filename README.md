@@ -5,8 +5,29 @@ perturbation.
 
 **Main findings so far (preliminary).**
 
-**1. With one output per knockdown, CellGemma does not beat the linear model under any reading of the metric.** The
-report's Pearson Δ can be read three ways, and that holds in all of them. Paired over the same knockdowns:
+**1. How the metric is defined moves the scores more than the methods differ from each other.** The report's Pearson Δ
+can be read three ways, and the same CellGemma outputs and the same baselines score very differently in each. Across
+the three readings, each method's score moves by:
+
+| | moves by | from → to |
+|---|---|---|
+| Split-half noise ceiling | **0.32** | 0.64 → 0.96 |
+| Linear model | **0.14** | 0.08 → 0.23 |
+| Mean shift given to CellGemma | 0.12 | 0.06 → 0.17 |
+| Training mean | 0.11 | 0.06 → 0.16 |
+| CellGemma, 1 output | **0.05** | 0.07 → 0.12 |
+
+The gaps between methods are 0.03 to 0.14, so the choice of definition is the larger effect, **and it does not move
+every method by the same amount — it can flip the ranking.** CellGemma moves least of all, which is the mechanism: a
+baseline predicts `control + shift`, so the control cancels out of its prediction exactly and only its truth carries
+that control's noise. CellGemma predicts an absolute profile conditioned on the same control profile, so the noise sits
+on both sides and partly cancels. A metric that subtracts one noisy control from prediction and truth therefore rewards
+conditioning on the control profile, which CellGemma does and the baselines do not. This is a structural property of the
+comparison, not a claim about the model's biology. Before quoting any number from this repo or from the report, say
+which reading it comes from.
+
+**2. With one output per knockdown, CellGemma is below the linear model under all three readings.** Paired over the
+same knockdowns:
 
 | Reading | CellGemma (1 output) − linear |
 |---|---|
@@ -14,12 +35,37 @@ report's Pearson Δ can be read three ways, and that holds in all of them. Paire
 | All genes, shared control (report, Section M.3.3.2) | −0.010 [−0.028, +0.008] |
 | Changed genes, shared control (report, Section 2.2) | −0.038 [−0.083, +0.014] |
 
-**This does not settle the averaged model.** On the 10 knockdowns where we have 4 outputs per gene, under the
-changed-gene reading, averaging puts CellGemma at 0.174 against the linear model's 0.144 on those same knockdowns:
-**+0.030 [−0.004, +0.064]**, higher on 7 of 10. The interval touches zero, and 10 knockdowns cannot decide it. Until a
-larger averaging run is done, we do not claim either way for averaged CellGemma under that reading.
+Only the first interval is clear of zero; the other two are below zero but touch it.
 
-**2. Everything else about the ranking depends on the reading.** Same 100 VCC test knockdowns, same CellGemma outputs:
+**3. Averaging several outputs helps, and that is now measured on fresh knockdowns.** CellGemma samples its gene list
+at temperature 0.7, so each run differs. Averaging 4 outputs per knockdown, under the changed-gene reading, gains
+**+0.036 [+0.001, +0.072]** over a single output on 20 knockdowns held back for the purpose (**+0.045 [+0.015, +0.078]**
+over all 30 knockdowns we have averaged). Averaged CellGemma is also clearly above the training-mean baseline,
++0.047 [+0.007, +0.088].
+
+**4. Whether averaged CellGemma beats the linear model is unresolved, and our test was underpowered.** This was
+[pre-registered](results/NOTES.md) before the run: 20 fresh knockdowns, 4 outputs each, the decision rule and the three
+possible outcomes all fixed in advance.
+
+| | CellGemma-4 − linear | | |
+|---|---|---|---|
+| **Primary: fresh 20** | **+0.022 [−0.032, +0.081]** | higher on 10/20 | **spans zero** |
+| Secondary: pooled 30 (contains the 10 that generated the hypothesis) | +0.025 [−0.012, +0.064] | 17/30 | spans zero |
+
+The point estimate landed where the pilot predicted (+0.022 against a projected +0.030), but the spread came in at
+sd 0.130 where the pre-registration assumed 0.058 — more than double, the pessimistic case the plan flagged as giving
+only about 20% power. So **20 knockdowns could not settle it**, and we report that rather than reading a direction into
+an interval that spans zero. Settling it would need roughly 100 knockdowns at 4 outputs each, about 90 GPU hours.
+
+**5. The report defines Pearson Δ twice, and only one reading reproduces its numbers.** Section 2.2 calls it "Pearson
+correlation on differentially expressed genes"; Section M.3.3.2 defines it "across all G measured genes". Scoring
+changed genes only takes our noise ceiling from 0.655 to 0.960, against the report's 0.923, and the mean shift from
+0.056 to 0.133 against its 0.108. The gene set, not the control, is what separated us from the report's scale. What
+remains unexplained is CellGemma's own score, 0.118 against the report's 0.156 under the matching reading, while our
+ceiling and mean shift sit slightly *above* the report's. Outputs per perturbation is the leading candidate and is
+roughly the right size, but it is not confirmed. Read [results/NOTES.md](results/NOTES.md) before quoting anything.
+
+**Same 100 VCC test knockdowns, same CellGemma outputs, three readings:**
 
 | | All genes, separate controls | All genes, shared control | Changed genes, shared control | Report |
 |---|---|---|---|---|
@@ -27,25 +73,12 @@ larger averaging run is done, we do not claim either way for averaged CellGemma 
 | Mean shift given to CellGemma | 0.172 | 0.056 | 0.133 | **0.108** |
 | Linear model | 0.225 | 0.081 | 0.156 | — |
 | CellGemma, cell prompt, 1 output | 0.081 | 0.071 | 0.118 | **0.156** |
+| CellGemma, cell prompt, 4 outputs (30 knockdowns) | — | — | 0.147 | — |
 | Split-half ceiling | 0.639 | 0.655 | **0.960** | **0.923** |
 
-**3. The report defines Pearson Δ twice, and only one reading reproduces its numbers.** Section 2.2 calls it "Pearson
-correlation on differentially expressed genes"; Section M.3.3.2 defines it "across all G measured genes". Scoring
-changed genes only takes our noise ceiling from 0.655 to 0.960, against the report's 0.923, and the mean shift from
-0.056 to 0.133 against its 0.108. The gene set, not the control, is what separated us from the report's scale.
-
-**4. The shared-control readings are not neutral between these methods.** A baseline predicts `control + shift`, so the
-control cancels out of its prediction and only its truth carries that control's noise. CellGemma predicts an absolute
-profile conditioned on the same control profile, so the noise is on both sides and partly cancels. The asymmetry
-follows from how each method uses the control, not from anything about the model's biology.
-
-**5. What is still unexplained is CellGemma's own score**, 0.118 against the report's 0.156 under the matching reading,
-while our ceiling and mean shift sit slightly *above* the report's. The leading candidate is outputs per perturbation:
-averaging 4 outputs on 10 knockdowns gives +0.061 [+0.011, +0.132], more than the gap. Read
-[results/NOTES.md](results/NOTES.md) before quoting anything.
-
 **Status:** baselines done on CPU; CellGemma runs on Kaggle (2×T4) complete for both prompt wordings on all 100 VCC
-test genes, 1 output per gene, plus a 4-output averaging test on 10 genes. All of it preliminary.
+test genes, 1 output per gene, plus a 4-output averaging test on 30 genes (10 exploratory, then 20 pre-registered).
+All of it preliminary.
 
 `baselinefirst` (in `src/`) is the small reusable part: baselines, metrics and pseudobulk tools.
 
@@ -104,10 +137,20 @@ Section M.3.3.2). *Right:* the same shared control, restricted to genes called c
 which is the report's Section 2.2 wording and the only reading that reproduces its published VCC scale (our ceiling
 0.96 against its 0.923, mean shift 0.13 against its 0.108).
 
-**What survives all three, for one output per knockdown:** CellGemma does not beat the linear model in any panel
-(−0.144 [−0.188, −0.102], −0.010 [−0.028, +0.008], −0.038 [−0.083, +0.014]). Every CellGemma row in this figure is a
-single output. With 4 outputs averaged, measured on 10 knockdowns only, the right-hand panel's comparison reverses to
-+0.030 [−0.004, +0.064] and is unsettled.
+**Read the figure across the panels first, not down them.** The same method moves by up to 0.32 between panels, more
+than any two methods differ within one. The noise ceiling goes 0.64 → 0.65 → 0.96, the linear model 0.22 → 0.08 → 0.16,
+CellGemma 0.08 → 0.07 → 0.12. Because the panels do not move every method by the same amount, the ranking itself
+changes: the linear model is nearly three times CellGemma on the left and the two nearly meet in the middle.
+
+**With one output per knockdown, CellGemma is below the linear model in all three panels** (−0.144 [−0.188, −0.102],
+−0.010 [−0.028, +0.008], −0.038 [−0.083, +0.014], paired per knockdown).
+
+**The 4-sample row (right panel only) is the pre-registered averaging test.** It is drawn only there because the
+decision rule, fixed before the run, named that reading; re-scoring it under readings the rule never mentioned would
+undo the point of writing the rule down. It covers 30 knockdowns, not 100, so it is not comparable by eye to the rows
+above it — the linear model on those same 30 scores 0.122. The paired difference is **+0.022 [−0.032, +0.081]** on the
+20 pre-registered knockdowns and +0.025 [−0.012, +0.064] on all 30: both span zero, so **whether averaged CellGemma
+beats the linear model is unresolved.** Averaging does clearly help CellGemma against itself, +0.036 [+0.001, +0.072].
 
 **What changes, and why.** Moving from the left panel to the middle costs the baselines 0.11 to 0.14 and CellGemma
 about 0.01. A baseline's predicted change *is* the shift it was handed, so the control cancels out of its prediction
@@ -120,7 +163,8 @@ for quantities sharing a term, and [Nicol, Shivakumar and Irizarry
 correlating above 0.75 and the inflation largest for predictions close to the control cells. Their recommended fix, two
 independent groups of control cells, is what the left panel does.
 
-CellGemma (google/cellgemma-e4b) ran in bf16 on Kaggle T4 GPUs, sampled at temperature 0.7, one output per knockdown.
+CellGemma (google/cellgemma-e4b) ran in bf16 on Kaggle T4 GPUs, sampled at temperature 0.7, one output per knockdown
+except the 4-sample row.
 "Mean shift in CellGemma's prompt" is the average change it is handed in its own prompt. "No change" has no score in
 any panel, because a prediction of zero change everywhere has no correlation. Split-half agreement compares two halves
 of each knockdown's cells. The right-hand panel scores 97 knockdowns; the other two score all 100. Numbers in
