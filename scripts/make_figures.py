@@ -194,6 +194,78 @@ def figure1_linkedin(out=None):
     print(f"wrote {out}/fig1_pearson_delta_linkedin.png (1080 x 1350)")
 
 
+# ---------------------------------------------------------------- figure 4
+# The pre-registered averaging test. Two panels on purpose: the left shows each method's score with its
+# own interval, the right shows the paired difference that the decision rule was written about. Overlapping
+# intervals on the left are NOT the test -- the methods are compared on the same knockdowns, so the paired
+# interval on the right is the one that decides, and it is drawn with the per-knockdown differences behind it.
+AVG_RESULT = RES / "averaging_test_v2.csv"
+AVG_PER_GENE = RES / "averaging_test_v2_per_gene.csv"
+FIG4_ROWS = [("linear", "Linear model", "base"),
+             ("cellgemma_1", "CellGemma, 1 output", "cg"),
+             ("cellgemma_4", "CellGemma, 4 outputs averaged", "cg")]
+FIG4_GROUP = "primary: fresh 20"
+
+
+def figure4():
+    assert AVG_RESULT.exists(), f"missing {AVG_RESULT}: run scripts/averaging_test_v2.py first"
+    R = pd.read_csv(AVG_RESULT)
+    R = R[R.group == FIG4_GROUP]
+    S = R[R.kind == "score"].set_index("method")
+    d = R[(R.kind == "paired") & (R.method == "cellgemma_4 - linear")].iloc[0]
+    G = pd.read_csv(AVG_PER_GENE)
+    diffs = (G.cellgemma_4 - G.linear).values
+    n = int(d["n"])
+
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(7.4, 2.35),
+                                 gridspec_kw=dict(width_ratios=[1.25, 1], wspace=0.42))
+    fig.subplots_adjust(left=0.245, right=0.985, top=0.80, bottom=0.26)
+    preliminary(fig)
+
+    y = np.arange(len(FIG4_ROWS))[::-1]
+    ax.axvline(0, color=INK2, lw=0.6, zorder=1)
+    ax.grid(axis="x", color=GRID, lw=0.5, zorder=0)
+    ax.set_axisbelow(True)
+    for yi, (key, _, kind) in zip(y, FIG4_ROWS):
+        r = S.loc[key]
+        col = CG if kind == "cg" else BASE
+        ax.plot([r.ci_low, r.ci_high], [yi, yi], color=col, lw=1.6, solid_capstyle="round", zorder=2)
+        ax.plot(r["mean"], yi, "o", ms=6, color=col, zorder=3)
+        ax.text(r.ci_high + 0.012, yi, f"{r['mean']:.2f}", va="center", fontsize=7.5, color=INK2)
+    ax.set_yticks(y, [lab for _, lab, _ in FIG4_ROWS])
+    for t, (_, _, kind) in zip(ax.get_yticklabels(), FIG4_ROWS):
+        t.set_color(CG if kind == "cg" else INK)
+    ax.set_ylim(-0.6, len(FIG4_ROWS) - 0.4)
+    ax.set_xlim(-0.08, 0.30)
+    ax.set_xticks([0, 0.1, 0.2])
+    ax.set_title(f"Score on the same {n} knockdowns", loc="left", fontweight="bold", fontsize=8)
+    ax.set_xlabel(XLABEL.replace("Correlation with", "Correlation with\n"), fontsize=7.5)
+
+    # the paired difference: every knockdown's own difference, then the mean and its interval
+    bx.axvline(0, color=INK2, lw=0.9, zorder=1)
+    bx.grid(axis="x", color=GRID, lw=0.5, zorder=0)
+    bx.set_axisbelow(True)
+    rng = np.random.default_rng(0)
+    bx.scatter(diffs, 0.42 + rng.uniform(-0.1, 0.1, len(diffs)), s=11, facecolor=NEUTRAL,
+               edgecolor="white", linewidth=0.4, zorder=2)
+    bx.plot([d.ci_low, d.ci_high], [0, 0], color=CG, lw=2.0, solid_capstyle="round", zorder=3)
+    bx.plot(d["mean"], 0, "o", ms=7, color=CG, zorder=4)
+    bx.text(-0.315, -0.34, f"{d['mean']:+.3f}  [{d.ci_low:+.3f}, {d.ci_high:+.3f}]",
+            ha="left", va="top", fontsize=7.5, color=INK)
+    bx.text(-0.315, -0.58, f"spans zero: higher on {int(d.higher)} of {n} knockdowns", ha="left",
+            va="top", fontsize=7.5, color=INK2, style="italic")
+    bx.set_yticks([])
+    bx.set_ylim(-0.95, 0.75)
+    bx.set_xlim(-0.33, 0.33)
+    bx.set_title("CellGemma (4) \u2212 linear, paired", loc="left", fontweight="bold", fontsize=8)
+    bx.set_xlabel("Difference per knockdown", fontsize=7.5)
+    bx.spines["left"].set_visible(False)
+
+    save(fig, "fig4_averaging_test", tight=False)
+    pd.concat([S.reset_index(), R[R.kind == "paired"]]).to_csv(FIG / "fig4_averaging_test_data.csv", index=False)
+    print(R.round(3).to_string(index=False))
+
+
 # ---------------------------------------------------------------- list parsing (shared by figures 2 and 3)
 def output_dir(folder):
     hits = sorted(ROOT.glob(f"data/kaggle_output*/cellgemma_outputs/{folder}"))
@@ -492,7 +564,7 @@ def write_video(frames, fps, stem):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("which", choices=["all", "main", "quality", "animation", "linkedin"])
+    ap.add_argument("which", choices=["all", "main", "quality", "animation", "linkedin", "averaging"])
 
     ap.add_argument("--run", default=None, choices=["global", "cell", "side_by_side"],
                     help="animation to make (default with 'all' or 'animation': all three)")
@@ -500,6 +572,8 @@ def main():
     a = ap.parse_args()
     if a.which in ("all", "main"):
         figure1()
+    if a.which in ("averaging", "all"):
+        figure4()
     if a.which in ("linkedin", "all"):
         figure1_linkedin()
     if a.which in ("all", "quality"):

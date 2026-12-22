@@ -50,8 +50,11 @@ A running list. Add to it whenever something could change how a result should be
     correlations (Pearson 1897; Nicol, Shivakumar & Irizarry 2026, doi:10.64898/2026.05.07.723486, who report above
     0.75 between two groups of untreated cells). The choice of reading moves a
     method's score by up to 0.32 (the ceiling) and the baselines by 0.11-0.14, against 0.05 for CellGemma and gaps
-    between methods of 0.03-0.14, so the definition matters more than the methods do and can flip the ranking.
-    With one output per knockdown CellGemma does not beat the linear model under any of the three. With 4 outputs
+    between methods of 0.01-0.14, so the definition matters more than the methods do, and one ranking does reverse:
+    CellGemma is -0.081 [-0.105, -0.057] against the training mean under our reading and +0.016 [+0.004, +0.030]
+    against it under the report's all-genes reading.
+    With one output per knockdown CellGemma's point estimate is below the linear model in all three readings, but only
+    the separate-control interval is clear of zero; under the report's two readings the two are not distinguishable. With 4 outputs
     averaged, under the changed-gene reading, this is **unresolved**: the pre-registered test on 20 fresh knockdowns
     gives +0.022 [−0.032, +0.081] against linear, and the pooled 30 give +0.025 [−0.012, +0.064]. Both span zero and
     the test was underpowered (observed sd 0.130 against the 0.058 assumed).

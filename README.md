@@ -17,8 +17,13 @@ the three readings, each method's score moves by:
 | Training mean | 0.11 | 0.06 → 0.16 |
 | CellGemma, 1 output | **0.05** | 0.07 → 0.12 |
 
-The gaps between methods are 0.03 to 0.14, so the choice of definition is the larger effect, **and it does not move
-every method by the same amount — it can flip the ranking.** CellGemma moves least of all, which is the mechanism: a
+The gaps between methods are 0.01 to 0.14, so the choice of definition is the larger effect, **and it does not move
+every method by the same amount, so a ranking can reverse.** It does here: paired per knockdown, CellGemma scores
+−0.081 [−0.105, −0.057] against the training mean under our reading and **+0.016 [+0.004, +0.030] against the same
+baseline** under the report's all-genes reading. Both intervals are clear of zero and they point opposite ways, so
+which of the two methods is "better" is decided by the metric, not by the predictions. (The linear model stays ahead of
+CellGemma in all three readings, so that particular ordering does not reverse — the margin does, from 0.14 to 0.01.)
+CellGemma moves least of all, which is the mechanism: a
 baseline predicts `control + shift`, so the control cancels out of its prediction exactly and only its truth carries
 that control's noise. CellGemma predicts an absolute profile conditioned on the same control profile, so the noise sits
 on both sides and partly cancels. A metric that subtracts one noisy control from prediction and truth therefore rewards
@@ -26,8 +31,8 @@ conditioning on the control profile, which CellGemma does and the baselines do n
 comparison, not a claim about the model's biology. Before quoting any number from this repo or from the report, say
 which reading it comes from.
 
-**2. With one output per knockdown, CellGemma is below the linear model under all three readings.** Paired over the
-same knockdowns:
+**2. With one output per knockdown, CellGemma scores below the linear model in all three readings, clearly in one of
+them.** Paired over the same knockdowns:
 
 | Reading | CellGemma (1 output) − linear |
 |---|---|
@@ -35,13 +40,15 @@ same knockdowns:
 | All genes, shared control (report, Section M.3.3.2) | −0.010 [−0.028, +0.008] |
 | Changed genes, shared control (report, Section 2.2) | −0.038 [−0.083, +0.014] |
 
-Only the first interval is clear of zero; the other two are below zero but touch it.
+Only the first interval is clear of zero. The other two have a negative point estimate but include zero, so under the
+report's two readings the honest statement is that CellGemma and the linear model are **not distinguishable** with one
+output per knockdown, not that CellGemma is behind.
 
 **3. Averaging several outputs helps, and that is now measured on fresh knockdowns.** CellGemma samples its gene list
 at temperature 0.7, so each run differs. Averaging 4 outputs per knockdown, under the changed-gene reading, gains
 **+0.036 [+0.001, +0.072]** over a single output on 20 knockdowns held back for the purpose (**+0.045 [+0.015, +0.078]**
-over all 30 knockdowns we have averaged). Averaged CellGemma is also clearly above the training-mean baseline,
-+0.047 [+0.007, +0.088].
+over all 30 knockdowns we have averaged). Averaged CellGemma is also above the training-mean baseline on those 20,
++0.047 [+0.007, +0.088], though that interval comes close to zero.
 
 **4. Whether averaged CellGemma beats the linear model is unresolved, and our test was underpowered.** This was
 [pre-registered](results/NOTES.md) before the run: 20 fresh knockdowns, 4 outputs each, the decision rule and the three
@@ -52,12 +59,15 @@ possible outcomes all fixed in advance.
 | **Primary: fresh 20** | **+0.022 [−0.032, +0.081]** | higher on 10/20 | **spans zero** |
 | Secondary: pooled 30 (contains the 10 that generated the hypothesis) | +0.025 [−0.012, +0.064] | 17/30 | spans zero |
 
-The point estimate landed where the pilot predicted (+0.022 against a projected +0.030), but the spread came in at
+The point estimate came out somewhat below the pilot's projection (+0.022 against +0.030), and the spread came in at
 sd 0.130 where the pre-registration assumed 0.058 — more than double, the pessimistic case the plan flagged as giving
 only about 20% power. So **20 knockdowns could not settle it**, and we report that rather than reading a direction into
-an interval that spans zero. Settling it would need roughly 100 knockdowns at 4 outputs each, about 90 GPU hours.
+an interval that spans zero. At the observed effect and spread, 80% power would need about 260 knockdowns at 4
+outputs each (~230 GPU hours) — **more knockdowns than the VCC test set has**, so this question cannot be settled on
+this test set at this effect size. It would take a larger held-out set, or an effect that turns out to be bigger than
++0.022.
 
-**5. The report defines Pearson Δ twice, and only one reading reproduces its numbers.** Section 2.2 calls it "Pearson
+**5. The report defines Pearson Δ twice, and only one reading comes close to its published scale.** Section 2.2 calls it "Pearson
 correlation on differentially expressed genes"; Section M.3.3.2 defines it "across all G measured genes". Scoring
 changed genes only takes our noise ceiling from 0.655 to 0.960, against the report's 0.923, and the mean shift from
 0.056 to 0.133 against its 0.108. The gene set, not the control, is what separated us from the report's scale. What
@@ -65,7 +75,9 @@ remains unexplained is CellGemma's own score, 0.118 against the report's 0.156 u
 ceiling and mean shift sit slightly *above* the report's. Outputs per perturbation is the leading candidate and is
 roughly the right size, but it is not confirmed. Read [results/NOTES.md](results/NOTES.md) before quoting anything.
 
-**Same 100 VCC test knockdowns, same CellGemma outputs, three readings:**
+**Same CellGemma outputs, three readings.** Every row is all 100 VCC test knockdowns (97 in the changed-gene column,
+where three knockdowns have fewer than 10 changed genes) except the 4-output row, which is the 30 knockdowns we
+averaged and so is **not comparable by eye to the rows above it**; the linear model on those same 30 scores 0.122.
 
 | | All genes, separate controls | All genes, shared control | Changed genes, shared control | Report |
 |---|---|---|---|---|
@@ -199,6 +211,22 @@ Cell prompt: 2,372 genes, stopped by itself, 74% of signs right. This is one kno
 an illustration, not a comparison of the prompts (see Figures 1 and 2). Single-prompt versions:
 `figures/fig3_list_animation_global` (CYFIP1) and `figures/fig3_list_animation_cell` (RBPJ, the most typical
 cell-prompt list) (MP4 and GIF, 15 s each).
+
+![Figure 4](figures/fig4_averaging_test.png)
+
+**Figure 4. The pre-registered averaging test, cell prompt, 4 outputs per knockdown (preliminary).** The 20 knockdowns
+drawn and written down *before* any of their outputs existed, scored under the changed-gene, shared-control reading
+that the decision rule named. *Left:* each method's score on those same 20 knockdowns, with 95% bootstrap intervals.
+*Right:* the quantity the rule was written about — CellGemma-4 minus the linear model **paired per knockdown**, with
+every knockdown's own difference as a grey dot above it. The two panels answer different questions, and the right one
+is the test: overlapping intervals on the left would not settle anything either way, because the methods are scored on
+the same knockdowns and their errors move together. The paired interval is +0.022 [−0.032, +0.081] and spans zero, so
+**the pre-registered outcome is "no clear difference, unresolved"**. The spread came in at sd 0.130 against the 0.058
+the pre-registration assumed, so the test was underpowered; settling it at this effect size needs roughly 100
+knockdowns at 4 outputs each. Averaging does clearly help CellGemma against itself (+0.036 [+0.001, +0.072]) and beat
+the training mean (+0.047 [+0.007, +0.088]). 14 of these 80 outputs ran to the 8,192-token cap. The rule, the power
+calculation and the pooled-30 secondary analysis are in [results/NOTES.md](results/NOTES.md); numbers in
+`figures/fig4_averaging_test_data.csv`.
 
 ## Is the comparison fair?
 On VCC, every method is scored on the same genes, against the same truth, from the same control cells:

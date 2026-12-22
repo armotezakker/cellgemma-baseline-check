@@ -9,9 +9,12 @@ report defines Pearson Δ twice — over changed genes (Section 2.2) and over al
 there is a third choice, whether the measured change is counted from the same control cells the prompt showed or from
 a disjoint set. Across those three readings, the split-half noise ceiling moves by 0.32 (0.64 → 0.96), the linear
 model by 0.14 (0.08 → 0.23), the training mean by 0.11, and CellGemma by only 0.05 (0.07 → 0.12). The gaps between
-methods are 0.03 to 0.14, so the definition is the larger effect — and because it does not move every method equally,
-**it can flip the ranking.** No number from this repo or from the report means anything without saying which reading
-produced it. See "Reconciliation" below.
+methods are 0.01 to 0.14, so the definition is the larger effect — and because it does not move every method equally,
+**a ranking can reverse.** It does here: paired per knockdown, CellGemma scores −0.081 [−0.105, −0.057] against the
+training mean under our reading and +0.016 [+0.004, +0.030] against the same baseline under the report's all-genes
+reading — both clear of zero, opposite signs. The linear model stays ahead of CellGemma in all three readings, so that
+ordering does not reverse, but its margin goes from 0.144 to 0.010. No number from this repo or from the report means
+anything without saying which reading produced it. See "Reconciliation" below.
 
 **Why CellGemma moves least.** A baseline predicts `control + shift`, so the control cancels out of its prediction
 exactly and only its truth carries that control's noise. CellGemma predicts an absolute profile conditioned on the
@@ -19,13 +22,15 @@ same control profile, so the noise sits on both sides and partly cancels. A metr
 from prediction and truth therefore rewards conditioning on the control profile, which CellGemma does and the
 baselines do not. Structural, not a statement about the model's biology.
 
-**With one output per knockdown, CellGemma is below the linear model under all three readings.** Paired over the same
-knockdowns: −0.144 [−0.188, −0.102] over all genes with separate control cells, −0.010 [−0.028, +0.008] over all genes
-with a shared control, and −0.038 [−0.083, +0.014] over changed genes with a shared control. Only the first is clear
-of zero.
+**With one output per knockdown, CellGemma scores below the linear model in all three readings, clearly in one.**
+Paired over the same knockdowns: −0.144 [−0.188, −0.102] over all genes with separate control cells,
+−0.010 [−0.028, +0.008] over all genes with a shared control, and −0.038 [−0.083, +0.014] over changed genes with a
+shared control. Only the first is clear of zero; under the report's two readings the two methods are **not
+distinguishable** with one output each, which is a weaker statement than "CellGemma is behind" and the one we make.
 
 **Averaging several outputs helps.** Under the changed-gene reading, 4 outputs beat 1 output by +0.036 [+0.001, +0.072]
-on the 20 pre-registered knockdowns and +0.045 [+0.015, +0.078] on all 30 averaged.
+on the 20 pre-registered knockdowns and +0.045 [+0.015, +0.078] on all 30 averaged. The 20-knockdown interval only just
+clears zero; the 30-knockdown one is firmer but includes the knockdowns that motivated the test.
 
 **Whether averaged CellGemma beats the linear model is unresolved, and the test was underpowered.** The pre-registered
 primary comparison gives +0.022 [−0.032, +0.081], higher on 10 of 20; the pooled 30 give +0.025 [−0.012, +0.064]. Both
@@ -324,8 +329,10 @@ before the run we report the interval and say so; we do not call it a win and we
 
 **The test was underpowered, and that is a result too.** The point estimate landed close to the pilot's +0.030, but
 the spread came in at sd 0.130 where the pre-registration assumed 0.058 — more than double, which is the pessimistic
-case the plan named as giving about 20% power. Settling the question at this effect size would need roughly 100
-knockdowns with 4 outputs each, about 90 GPU hours. The pilot's sd was estimated from 10 knockdowns and was too
+case the plan named as giving about 20% power. At the observed effect (+0.022) and spread (sd 0.130), 80% power
+would need about 260 knockdowns with 4 outputs each, roughly 230 GPU hours — more knockdowns than the VCC test set
+contains. **This question cannot be settled on the VCC test set at this effect size**; it needs a larger held-out set.
+(The pooled 30's effect and spread give about 150 knockdowns, which is still more than the 100 available.) The pilot's sd was estimated from 10 knockdowns and was too
 optimistic; that is the lesson for the next design, not a reason to reinterpret this one.
 
 **Secondary: the pooled 30**, which contains the 10 knockdowns that generated the hypothesis and therefore cannot
